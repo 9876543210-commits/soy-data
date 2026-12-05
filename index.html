@@ -71,6 +71,17 @@
   .bar.md{top:29px;height:4px;background:var(--bar-mid);}
   .pg-foot{margin-top:11px;font-size:11px;line-height:1.6;}
   .star{font-style:normal;color:#c08a2e;margin-right:3px;font-size:11px;}
+  /* 核心州名称旁的风险指示标签 */
+  .rtags{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+  .rtag{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:9.5px;font-weight:600;
+    letter-spacing:0;padding:0 4px;border-radius:2px;line-height:15px;white-space:nowrap;}
+  .rtag svg{width:9px;height:9px;display:block;}
+  .rtag.heat{background:#f7eae9;color:#9a453f;}
+  .rtag.dryheat{background:#f8f0e5;color:#8c5f2c;}
+  .rtag.rain{background:#e9f0f7;color:#2f5c85;}
+  .rtag.waterlog{background:#e8f1f2;color:#3c6b72;}
+  .rtag.flood{background:#e6edf6;color:#28517e;}
+  .rzx{font-style:normal;font-size:9.5px;font-weight:600;color:#8a8f98;line-height:15px;}
 
   /* 物候堆叠条 */
   .stack-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;letter-spacing:.5px;margin-bottom:10px;}
@@ -402,6 +413,28 @@ function renderKpis(rows) {
 }
 
 /* ---------- 播种早晚 ---------- */
+const RISK_ORDER = ["heat","dryheat","rain","waterlog","flood"];
+const RISK_NAME  = { heat:"高温", dryheat:"干热", rain:"强降水", waterlog:"内涝", flood:"洪水" };
+
+/* 取该州在 12/05 当天窗口的风险类型 */
+function risksOf(st) {
+  const hz = DATA.hazards;
+  if (!hz || !hz.rows) return [];
+  return hz.rows.filter(r => r.key && r.states && r.states[0] && r.states[0].indexOf(st) > -1)
+    .sort((a, b) => RISK_ORDER.indexOf(a.key) - RISK_ORDER.indexOf(b.key))
+    .map(r => r.key);
+}
+
+function riskTags(st) {
+  const ks = risksOf(st);
+  if (!ks.length) return "";
+  const shown = ks.slice(0, 2);
+  const rest = ks.length - shown.length;
+  return `<span class="rtags" title="12/05 风险：${ks.map(k => RISK_NAME[k]).join("、")}">${
+    shown.map(k => `<em class="rtag ${k}"><i>${ICON[k] || ""}</i>${RISK_NAME[k]}</em>`).join("")
+  }${rest > 0 ? `<b class="rzx">+${rest}</b>` : ""}</span>`;
+}
+
 function renderProgress(rows) {
   const sorted = orderRows(rows);
   const MAX = 100;
@@ -412,7 +445,7 @@ function renderProgress(rows) {
     const label = j.key === "early" ? "偏早" : (j.key === "late" ? "偏晚" : "接近常态");
     const star = isCore(r) ? `<em class="star">★</em>` : "";
     return `<div class="pg-row${isCore(r) ? " core" : ""}">
-      <span class="nm">${star}${esc(r.st)}<i>${esc(CN[r.st] || "")}</i></span>
+      <span class="nm">${star}${esc(r.st)}<i>${esc(CN[r.st] || "")}</i>${isCore(r) ? riskTags(r.st) : ""}</span>
       <div class="tr">
         <div class="bar act" style="width:${Math.min(act / MAX * 100, 100)}%"></div>
         <div class="bar fc" style="width:${Math.min(fc / MAX * 100, 100)}%"></div>
@@ -434,7 +467,7 @@ function renderProgress(rows) {
       <span>州</span><span>播种进度 0–100%</span><span>11/27</span><span>12/4 预测</span><span style="text-align:right">早晚</span>
     </div>
     ${body}
-    <div class="pg-foot">★ 6 个核心州置顶 ｜ 组内按 12/4 预测较官方五年同期由早到晚排列 ｜ 条越靠右表示播种越早</div>`;
+    <div class="pg-foot">★ 6 个核心州置顶 ｜ 名称旁标签为 12/05 天气风险（高温 / 干热 / 强降水 / 内涝 / 洪水，超出以 +N 计）｜ 组内按 12/4 预测较官方五年同期由早到晚排列</div>`;
 }
 
 /* ---------- 物候：总进度堆叠条 ---------- */
@@ -492,7 +525,7 @@ function renderPheno(rows) {
       <td class="lead">${esc(r.stage)}</td>
       <td class="grp-start">${r.act}%</td>
       <td>${r.last}%</td>
-      <td class="num${Math.abs(err) >= 2 ? " em" : ""}">${fmt(err)}</td>
+      <td>${fmt(err)}</td>
       <td class="grp-start">${r.avg}%</td>
       <td>${fmt(vs)}</td>
     </tr>`;
@@ -504,7 +537,6 @@ function renderSowing(rows) {
   document.getElementById("tb-sowing").innerHTML = orderRows(rows).map(r => {
     const j = judgeOf(diffOf(r));
     const err = num(r.act) - num(r.last);
-    const errStrong = Math.abs(err) >= 5 ? " em" : "";
     const bd = r.b === "" ? 0 : num(r.b) - num(r.a);
     let srcNote = r.b === "" ? "遥感无有效观测，B 值不给出" : `遥感 ${r.src}`;
     if (r.b !== "" && Math.abs(bd) >= 2) srcNote += ` ｜ 遥感修正 ${fmt(bd)}pp`;
@@ -521,7 +553,7 @@ function renderSowing(rows) {
       <td class="grp-start">${r.last}%</td>
       <td>${r.act}%</td>
       <td>${r.inc}pp</td>
-      <td class="num${errStrong}">${fmt(err)}</td>
+      <td>${fmt(err)}</td>
     </tr>`;
   }).join("");
 }
