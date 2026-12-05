@@ -7,9 +7,10 @@
 <style>
   :root{
     --bg:#f4f5f6; --card:#fff; --line:#e2e4e7; --line-soft:#eceef0;
-    --line-strong:#1c1d1f; --head:#f0f1f3; --head-soft:#f8f9fa; --ink:#111214;
+    --line-strong:#1c1d1f; --head:#f0f1f3; --head-soft:#f8f9fa; --ink:#111214; --sub:#5c6068;
     --bar-strong:#111214; --bar-mid:#7f8fa6; --bar-soft:#c6ced6;
     --early:#4c7d63; --early-ink:#2f6b4f; --late:#a8595a; --late-ink:#954a48; --neutral:#6a7178;
+    --r-heat:#b1524c; --r-dry:#a8763f; --r-rain:#3d6f9e; --r-water:#4a7f86; --r-flood:#2f5f92;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
@@ -17,41 +18,42 @@
     font-family:"Inter","Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
     -webkit-font-smoothing:antialiased;font-size:13px;line-height:1.6;
   }
-  .page{max-width:1400px;margin:0 auto;padding:40px 32px 56px;}
+  .page{max-width:1400px;margin:0 auto;padding:36px 32px 56px;}
 
-  .head{padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .head{padding-bottom:18px;border-bottom:1px solid var(--line);}
   .head h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.5px;line-height:1.3;}
   .head .meta{margin-top:8px;font-size:12px;letter-spacing:.4px;}
   .head .meta .dot{display:inline-block;margin:0 10px;}
 
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px 15px;}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:15px 18px 14px;}
   .kpi .kl{font-size:11.5px;letter-spacing:1px;}
-  .kpi .kv{margin-top:6px;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.5px;}
+  .kpi .kv{margin-top:5px;font-size:29px;line-height:1.2;font-weight:700;letter-spacing:-.5px;}
   .kpi .kv.early{color:var(--early-ink);}
   .kpi .kv small{font-size:12.5px;font-weight:600;margin-left:4px;letter-spacing:0;}
-  .kpi .kn{margin-top:8px;font-size:11px;line-height:1.5;}
+  .kpi .kn{margin-top:7px;font-size:11px;line-height:1.5;}
 
-  .block{margin-top:36px;}
-  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px;}
+  .block{margin-top:32px;}
+  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:11px;}
   .block-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:.6px;}
-  .block-head h3{margin:0;font-size:14px;font-weight:700;letter-spacing:.6px;}
   .block-head .note{font-size:11.5px;line-height:1.5;text-align:right;}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px 16px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 22px 16px;}
 
   /* 图例 */
-  .lg-legend{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:18px;font-size:11.5px;}
+  .lg-legend{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:16px;font-size:11.5px;}
   .lg{display:flex;align-items:center;gap:7px;}
   .lg i{display:inline-block;border-radius:1px;}
 
   /* 播种早晚 */
-  .pg{--nm:52px;--v:76px;--t:90px;}
+  .pg{--nm:118px;--v:76px;--t:90px;}
   .pg-head,.pg-row{display:grid;grid-template-columns:var(--nm) 1fr var(--v) var(--v) var(--t);align-items:center;gap:16px;}
   .pg-head{font-size:11px;letter-spacing:.6px;padding-bottom:7px;border-bottom:1px solid var(--line);}
   .pg-head span:nth-child(n+3){text-align:right;}
-  .pg-row{padding:10px 0;border-bottom:1px solid var(--line-soft);}
+  .pg-row{padding:9px 0;border-bottom:1px solid var(--line-soft);}
   .pg-row:last-child{border-bottom:none;}
-  .pg-row .nm{font-size:12px;font-weight:700;letter-spacing:.6px;}
+  .pg-row.core{background:#fcfbf8;}
+  .pg-row .nm{font-size:12px;font-weight:700;letter-spacing:.6px;line-height:1.25;}
+  .pg-row .nm i{display:block;font-style:normal;font-size:10px;font-weight:400;letter-spacing:0;color:#6b727a;margin-top:1px;}
   .pg-row .v{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;}
   .pg-row .tag{text-align:right;font-size:11.5px;letter-spacing:.3px;white-space:nowrap;}
   .pg-row .tag i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;}
@@ -61,29 +63,21 @@
   .pg-row .tag.late i{background:var(--late);}
   .pg-row .tag.neutral{color:var(--neutral);}
   .pg-row .tag.neutral i{background:var(--neutral);}
-  .tr{position:relative;height:42px;}
+  .tr{position:relative;height:38px;}
   .tr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);}
   .bar{position:absolute;left:0;border-radius:1px;}
   .bar.act{top:2px;height:8px;background:var(--bar-soft);}
-  .bar.fc{top:15px;height:12px;background:var(--bar-strong);}
-  .bar.md{top:32px;height:5px;background:var(--bar-mid);}
-  .pg-foot{margin-top:12px;font-size:11px;line-height:1.6;}
+  .bar.fc{top:14px;height:11px;background:var(--bar-strong);}
+  .bar.md{top:29px;height:4px;background:var(--bar-mid);}
+  .pg-foot{margin-top:11px;font-size:11px;line-height:1.6;}
+  .star{font-style:normal;color:#c08a2e;margin-right:3px;font-size:11px;}
 
-  /* 物候对比 */
-  .gb{--nm:104px;--v:84px;}
-  .gb-head,.gb-row{display:grid;grid-template-columns:var(--nm) 1fr var(--v) var(--v);align-items:center;gap:16px;}
-  .gb-head{font-size:11px;letter-spacing:.6px;padding-bottom:7px;border-bottom:1px solid var(--line);}
-  .gb-head span:nth-child(n+3){text-align:right;}
-  .gb-row{padding:10px 0;border-bottom:1px solid var(--line-soft);}
-  .gb-row:last-child{border-bottom:none;}
-  .gb-row .nm{font-size:12.5px;font-weight:700;letter-spacing:.4px;}
-  .gb-row .v{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;}
-  .tr2{position:relative;height:36px;}
-  .tr2:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);}
-  .b{position:absolute;left:0;border-radius:1px;}
-  .b.official{top:2px;height:8px;background:var(--bar-soft);}
-  .b.forecast{top:14px;height:12px;background:var(--bar-strong);}
-  .b.avg{top:30px;height:5px;background:var(--bar-mid);}
+  /* 物候堆叠条 */
+  .stack-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;letter-spacing:.5px;margin-bottom:8px;}
+  .stack-top .stack-tot{font-size:11px;color:var(--sub);}
+  .stack{display:flex;width:100%;height:44px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#f7f8f9;}
+  .seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;}
+  .seg + .seg{border-left:1px solid rgba(255,255,255,.55);}
   .gb-foot{margin-top:12px;font-size:11px;line-height:1.6;}
 
   /* 表格 */
@@ -99,41 +93,64 @@
     padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;
   }
   thead th.grp-start,thead tr.grp th.grp-start{border-left:2px solid var(--line-strong);}
+  .th-sub{font-weight:400;font-size:10.5px;letter-spacing:0;color:var(--sub);margin-top:1px;}
   tbody td{
     padding:8px 10px;border-bottom:1px solid var(--line-soft);
     text-align:right;vertical-align:middle;font-size:12.5px;white-space:nowrap;
   }
-  tbody td.center{text-align:center;}
   tbody tr:last-child td{border-bottom:none;}
   tbody tr:nth-child(even) td{background:#fbfbfc;}
+  tbody tr.core td{background:#fcfbf8;}
   tbody tr:hover td{background:#f2f3f5;}
-  tbody tr.sum td{font-weight:700;background:#f6f7f8;border-top:1px solid var(--line);}
   td.lead{text-align:left;font-weight:700;letter-spacing:.6px;font-size:12.5px;white-space:normal;}
-  td.state{font-size:12px;font-weight:600;text-align:center;letter-spacing:.5px;}
+  td.state{text-align:center;font-size:12px;font-weight:600;letter-spacing:.5px;line-height:1.3;}
+  td.state i.cn{display:block;font-style:normal;font-size:10px;font-weight:400;letter-spacing:0;color:#6b727a;}
   td.grp-start{border-left:2px solid var(--line-strong);}
   .em{font-weight:700;font-size:13.5px;}
-  .dim{font-size:11px;font-weight:400;color:#5a6169;}
+  .dim{font-size:11px;font-weight:400;color:var(--sub);}
   td.judge{text-align:left;white-space:normal;min-width:230px;padding-left:12px;}
   .jd{font-size:12.5px;line-height:1.5;}
   .jd b{font-size:13.5px;font-weight:700;letter-spacing:.3px;}
   .jd .vs{margin-left:8px;font-size:11.5px;}
   .jd-m{margin-top:3px;font-size:11px;line-height:1.55;letter-spacing:.2px;}
-  .mark{font-size:9px;font-weight:600;vertical-align:super;margin-left:1px;}
-  .foot{margin-top:14px;font-size:11px;line-height:1.7;}
+  .foot{margin-top:13px;font-size:11px;line-height:1.7;}
 
   /* 灾害预测 */
-  td.hz{text-align:left;white-space:normal;vertical-align:top;font-size:12px;}
-  td.hz b{font-size:14px;font-weight:700;margin-right:2px;}
-  .hz-l{margin-top:2px;font-size:11px;line-height:1.5;letter-spacing:.2px;color:#3f454c;}
+  .hz-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:4px 8px 2px;}
+  .rz{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.4px;}
+  .rz-ico{display:inline-flex;width:15px;height:15px;}
+  .rz-ico svg{width:15px;height:15px;display:block;}
+  .rz.heat{color:var(--r-heat);}
+  .rz.dryheat{color:var(--r-dry);}
+  .rz.rain{color:var(--r-rain);}
+  .rz.waterlog{color:var(--r-water);}
+  .rz.flood{color:var(--r-flood);}
+  .rz-note{margin-top:2px;font-size:10.5px;color:#6b727a;letter-spacing:0;}
+  td.hz-name{text-align:left;min-width:152px;padding:10px 10px 10px 12px;vertical-align:top;border-left:3px solid transparent;}
+  td.hz-name.heat{border-left-color:var(--r-heat);}
+  td.hz-name.dryheat{border-left-color:var(--r-dry);}
+  td.hz-name.rain{border-left-color:var(--r-rain);}
+  td.hz-name.waterlog{border-left-color:var(--r-water);}
+  td.hz-name.flood{border-left-color:var(--r-flood);}
+  td.hz-cell{vertical-align:top;text-align:left;padding:9px 10px;}
+  .hz-n{font-size:15px;font-weight:700;line-height:1.2;letter-spacing:-.2px;}
+  .hz-n span{font-size:10px;font-weight:400;margin-left:2px;color:#6b727a;}
+  .hz-n.dim0{color:#b9bfc6;font-weight:400;}
+  .chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
+  .chip{font-style:normal;font-size:10px;letter-spacing:.3px;padding:1px 4px;border-radius:2px;line-height:1.5;font-weight:600;}
+  .chip.heat{background:#f7eae9;color:#9a453f;}
+  .chip.dryheat{background:#f8f0e5;color:#8c5f2c;}
+  .chip.rain{background:#e9f0f7;color:#2f5c85;}
+  .chip.waterlog{background:#e8f1f2;color:#3c6b72;}
+  .chip.flood{background:#e6edf6;color:#28517e;}
 
   @media (max-width:1100px){ .kpis{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:900px){
-    .page{padding:28px 16px 40px;}
+    .page{padding:26px 16px 40px;}
     .head h1{font-size:21px;}
     .block-head{flex-direction:column;align-items:flex-start;gap:4px;}
     .block-head .note{text-align:left;}
-    .pg{--nm:44px;--v:62px;--t:78px;}
-    .gb{--nm:72px;--v:70px;}
+    .pg{--nm:92px;--v:62px;--t:78px;}
   }
 </style>
 </head>
@@ -148,6 +165,20 @@
       <span>官方口径：CONAB 11/27 周报（21-11 a 27-11）</span>
     </div>
   </header>
+
+  <section class="block" style="margin-top:22px;">
+    <div class="block-head">
+      <h2>灾害预测：未来 1、3、5、7、14 天</h2>
+      <div class="note">正式预报 2026-12-04 10:30 UTC ｜ 累计窗口自同一有效起点起算</div>
+    </div>
+    <div class="hz-card" style="overflow-x:auto">
+      <table id="tb-hazard"></table>
+    </div>
+    <div class="foot">
+      强降水及积水：按官方预警的市镇和有效期跟踪低洼地块排水与田间通行。干旱及干热：跟踪降雨能否补充根区水分，河段上涨需对照当地河站水位。<br>
+      集合支持下界为达到上游作区暴露门槛的成员比例下界；长窗口内可只在部分日期触发。
+    </div>
+  </section>
 
   <div class="kpis" id="kpis"></div>
 
@@ -168,7 +199,7 @@
       <table>
         <thead>
           <tr class="grp">
-            <th rowspan="2" style="width:58px;">州</th>
+            <th rowspan="2" style="width:82px;">州</th>
             <th colspan="5" class="grp-start">预测 · 12/4 CONAB</th>
             <th colspan="4" class="grp-start">回看 · 11/27 CONAB</th>
           </tr>
@@ -177,7 +208,7 @@
             <th style="width:82px;">B · 遥感融合</th>
             <th style="width:64px;">B − A</th>
             <th style="width:96px;">官方五年同期 / 官方差值</th>
-            <th style="width:236px;">综合判断</th>
+            <th style="width:232px;">综合判断</th>
             <th class="grp-start" style="width:92px;">上期预测 · 目标 11/30</th>
             <th style="width:82px;">11/27 官方</th>
             <th style="width:70px;">周增量</th>
@@ -187,15 +218,15 @@
         <tbody id="tb-sowing"></tbody>
       </table>
     </div>
-    <div class="foot">¹ 遥感数据截至 12-02 ｜ SC 州 BR36 与 BR100 最近有效观测均为 2026-11-16，质控后有效面积为零（云 / 无数据 / 饱和），B 值不给出。</div>
+    <div class="foot">★ 重点监测核心州（MT / PR / RS / GO / MS / MG）｜ 遥感数据截至 12-02 ｜ SC 州 BR36 与 BR100 最近有效观测均为 2026-11-16，质控后有效面积为零（云 / 无数据 / 饱和），B 值不给出。</div>
   </section>
 
   <section class="block">
     <div class="block-head">
       <h2>物候进度</h2>
-      <div class="note">占全国已播面积比例 ｜ 11/27 官方与上期预测、近五季同期均值对比</div>
+      <div class="note">占全国已播面积比例 ｜ 六阶段合计 100% ｜ 11/27 官方</div>
     </div>
-    <div class="panel gb" id="pheno-stack"></div>
+    <div class="panel" id="pheno-stack"></div>
 
     <div class="tbl-wrap" style="margin-top:14px;">
       <table>
@@ -203,66 +234,35 @@
           <tr class="grp">
             <th rowspan="2" style="width:112px;">物候阶段</th>
             <th colspan="3" class="grp-start">官方 · 11/27</th>
-            <th colspan="2" class="grp-start">对照</th>
+            <th colspan="2" class="grp-start">历史五年</th>
           </tr>
           <tr>
             <th class="grp-start" style="width:100px;">11/27 官方</th>
             <th style="width:110px;">上期预测 · 11/30</th>
             <th style="width:72px;">误差</th>
-            <th class="grp-start" style="width:104px;">近五季同期均值</th>
+            <th class="grp-start" style="width:104px;">同期均值</th>
             <th style="width:82px;">较同期</th>
           </tr>
         </thead>
         <tbody id="tb-pheno"></tbody>
       </table>
     </div>
-
-    <div class="block-head" style="margin-top:26px;margin-bottom:10px;">
-      <h3>五季同期物候结构</h3>
-      <div class="note">11 月下旬各产季观测周 ｜ 2021/22–2025/26</div>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr class="grp">
-            <th style="width:110px;">产季</th>
-            <th style="width:130px;">观测周截止</th>
-            <th style="width:84px;">出苗</th>
-            <th style="width:96px;">营养生长</th>
-            <th style="width:84px;">开花</th>
-            <th style="width:84px;">灌浆</th>
-            <th style="width:74px;">成熟</th>
-            <th style="width:84px;">已收获</th>
-          </tr>
-        </thead>
-        <tbody id="tb-hist"></tbody>
-      </table>
-    </div>
-    <div class="foot">五季同期均值为出苗 13.12%、营养生长 73.24%、开花 10.50%、灌浆 3.14%，成熟与已收获均为 0%。</div>
-  </section>
-
-  <section class="block">
-    <div class="block-head">
-      <h2>灾害预测：未来 1、3、5、7、14 天</h2>
-      <div class="note">正式预报 2026-12-04 10:30 UTC ｜ 累计窗口自同一有效起点起算</div>
-    </div>
-    <div class="tbl-wrap">
-      <table id="tb-hazard"></table>
-    </div>
-    <div class="foot">
-      强降水及积水：按官方预警的市镇和有效期跟踪低洼地块排水与田间通行。干旱及干热：跟踪降雨能否补充根区水分，河段上涨需对照当地河站水位。<br>
-      集合支持下界为达到上游作区暴露门槛的成员比例下界；长窗口内可只在部分日期触发。
-    </div>
+    <div class="foot">官方周报中的“灌浆 / 已收获”分别对应本表的“籽粒灌浆 / 收获”。</div>
   </section>
 
 </div>
 <script>
 /* 巴西大豆 · 播种与物候进度 —— 页面脚本
-   数据来源：同目录 大豆进度数据.json（可缺省，缺省时使用本文件内置数值）
-   本期口径：预测日 2026-12-04，官方周报 11/27（CONAB 21-11 a 27-11） */
+   本期口径：预测日 2026-12-04，官方周报 11/27（CONAB 21-11 a 27-11）
+   数据内嵌，不依赖外部文件 */
 
-const DATA_URL = ""; /* 单文件版：数据内嵌，不读取外部 JSON */
-const DATA_POLL_MS = 60000;
+const CN = {
+  MT:"马托格罗索", PR:"帕拉纳", RS:"南里奥格兰德", GO:"戈亚斯",
+  MS:"南马托格罗索", MG:"米纳斯吉拉斯", BA:"巴伊亚", MA:"马拉尼昂",
+  PI:"皮奥伊", SC:"圣卡塔琳娜", SP:"圣保罗", TO:"托坎廷斯"
+};
+/* 6 个核心州：置顶并标 ★ */
+const CORE = ["MT","PR","RS","GO","MS","MG"];
 
 const DEFAULTS = {
   meta: { asof: "2026-12-04", official: "11/27", forecast: "12/4" },
@@ -273,8 +273,8 @@ const DEFAULTS = {
     { st:"RS", act:"78.00",  last:"77.39",  a:"87.75",  b:"87.52",  src:"BR36",  m5:"67.00",  offM5:"+11.00", inc:"+16.00" },
     { st:"GO", act:"96.00",  last:"97.31",  a:"99.33",  b:"98.59",  src:"BR36",  m5:"89.40",  offM5:"+6.60", inc:"+4.00" },
     { st:"MS", act:"99.00",  last:"99.00",  a:"100.00", b:"100.00", src:"BR36",  m5:"97.80",  offM5:"+1.20", inc:"+2.00" },
-    { st:"MG", act:"92.00",  last:"97.16",  a:"97.87",  b:"96.73",  src:"BR100", m5:"89.96",  offM5:"+2.04", inc:"+1.90" },
     { st:"BA", act:"90.00",  last:"83.57",  a:"93.10",  b:"94.76",  src:"BR100", m5:"83.60",  offM5:"+6.40", inc:"+15.00" },
+    { st:"MG", act:"92.00",  last:"97.16",  a:"97.87",  b:"96.73",  src:"BR100", m5:"89.96",  offM5:"+2.04", inc:"+1.90" },
     { st:"MA", act:"41.00",  last:"42.16",  a:"46.48",  b:"49.56",  src:"BR100", m5:"43.00",  offM5:"−2.00", inc:"+6.00" },
     { st:"PI", act:"75.00",  last:"65.14",  a:"83.98",  b:"88.26",  src:"BR100", m5:"65.80",  offM5:"+9.20", inc:"+28.00" },
     { st:"SC", act:"74.00",  last:"83.00",  a:"80.17",  b:"",       src:"无有效结果", m5:"72.20", offM5:"+1.80", inc:"+0.71" },
@@ -291,35 +291,27 @@ const DEFAULTS = {
     { stage:"收获",     act:"0.00",  last:"0.00",  avg:"0.00" }
   ],
 
-  hist: [
-    { season:"2021/22", week:"11 月 27 日", emerge:12.1, veg:74.9, flower:11.2, fill:1.9, mature:0, harvest:0 },
-    { season:"2022/23", week:"11 月 26 日", emerge:13.3, veg:74.2, flower:9.5,  fill:2.9, mature:0, harvest:0 },
-    { season:"2023/24", week:"11 月 26 日", emerge:15.5, veg:67.6, flower:13.8, fill:3.1, mature:0, harvest:0 },
-    { season:"2024/25", week:"11 月 24 日", emerge:12.1, veg:77.3, flower:9.1,  fill:1.6, mature:0, harvest:0 },
-    { season:"2025/26", week:"11 月 29 日", emerge:12.6, veg:72.2, flower:8.9,  fill:6.2, mature:0, harvest:0 }
-  ],
-
   hazards: {
     windows: ["1 天", "3 天", "5 天", "7 天", "14 天"],
     dates:   ["12-05", "12-05 → 12-07", "12-05 → 12-09", "12-05 → 12-11", "12-05 → 12-18"],
     rows: [
-      { risk:"高温", note:"MA 集合支持下界 18%", states:[
+      { key:"heat", risk:"高温", note:"MA 集合支持下界 18%", states:[
         ["BA","GO","MA","MG","PI","TO"], ["MA","PI","TO"], ["MA","PI","TO"], ["MA","PI","TO"], ["MA","PI","TO"] ] },
-      { risk:"干热复合", note:"MA 集合支持下界 4%", states:[
+      { key:"dryheat", risk:"干热复合", note:"MA 集合支持下界 4%", states:[
         ["BA","GO","MA","MG","PI"], ["MA","PI"], ["MA","PI"], ["MA","PI"], ["MA","PI"] ] },
-      { risk:"强降水", note:"SP 集合支持下界 2%", states:[
+      { key:"rain", risk:"强降水", note:"SP 集合支持下界 2%", states:[
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"] ] },
-      { risk:"农田内涝", note:"官方预警覆盖部分时段", states:[
+      { key:"waterlog", risk:"农田内涝", note:"官方预警覆盖部分时段", states:[
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"] ] },
-      { risk:"河流洪水", note:"官方预警覆盖部分时段", states:[
+      { key:"flood", risk:"河流洪水", note:"官方预警覆盖部分时段", states:[
         ["BA","GO","MA","MG","MS","PI","PR","RS","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"],
         ["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"],
@@ -329,20 +321,57 @@ const DEFAULTS = {
   }
 };
 
-let DATA = DEFAULTS;
-let lastPayloadHash = "";
+const DATA = DEFAULTS;
 
 const esc = s => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const num = s => parseFloat(String(s == null ? "" : s).replace("−", "-").replace(/[^0-9.\-]/g, "")) || 0;
-const abs = s => Math.abs(num(s));
 const fmt = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
 
-/* 判断口径：预测 A 与官方五年同期比较，±2pp 内视为接近常态 */
 function judgeOf(v) {
   if (v >= 2) return { key:"early", label:"播种偏早" };
   if (v <= -2) return { key:"late", label:"播种偏晚" };
   return { key:"neutral", label:"接近常态" };
+}
+
+const diffOf = r => num(r.a) - num(r.m5);
+const isCore = r => CORE.indexOf(r.st) > -1;
+const orderRows = rows => rows.slice().sort((x, y) => {
+  const c = (isCore(y) ? 1 : 0) - (isCore(x) ? 1 : 0);
+  return c !== 0 ? c : diffOf(y) - diffOf(x);
+});
+
+/* ---------- 图标 ---------- */
+const ICON = {
+  heat: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a1.5 1.5 0 0 1 1.5 1.5v5a2.6 2.6 0 1 1-3 0v-5A1.5 1.5 0 0 1 8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 6.4v4" stroke="currentColor" stroke-width="1.3"/></svg>`,
+  dryheat: `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4" stroke="currentColor" stroke-width="1.2"/></svg>`,
+  rain: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10.2a2.6 2.6 0 0 1 .3-5.2 3.4 3.4 0 0 1 6.4-.6 2.6 2.6 0 0 1 .3 5.8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 11.6 4.9 13M8 11.6 7.3 13M10.4 11.6 9.7 13" stroke="currentColor" stroke-width="1.2"/></svg>`,
+  waterlog: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4c2 2.5 3.4 4.3 3.4 6.1A3.4 3.4 0 0 1 4.6 8.5c0-1.8 1.4-3.6 3.4-6.1Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>`,
+  flood: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 6.2c1.2-1 2.4-1 3.6 0s2.4 1 3.6 0 2.4-1 3.6 0M1.8 9.4c1.2-1 2.4-1 3.6 0s2.4 1 3.6 0 2.4-1 3.6 0M1.8 12.6c1.2-1 2.4-1 3.6 0s2.4 1 3.6 0 2.4-1 3.6 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`
+};
+
+/* ---------- 灾害预测（置顶） ---------- */
+function renderHazard(hz) {
+  const head = `<tr class="grp">
+      <th rowspan="2" style="width:150px;">风险类型</th>
+      <th colspan="5" class="grp-start">未来风险窗口 · 12-05 起</th>
+    </tr>
+    <tr>
+      ${hz.windows.map((w, i) => `<th class="${i === 0 ? "grp-start" : ""}" style="width:206px;">${w}<div class="th-sub">${esc(hz.dates[i])}</div></th>`).join("")}
+    </tr>`;
+
+  const body = hz.rows.map(r => `<tr>
+      <td class="hz-name">
+        <span class="rz ${r.key}"><i class="rz-ico">${ICON[r.key] || ""}</i>${esc(r.risk)}</span>
+        <div class="rz-note">${esc(r.note || "")}</div>
+      </td>
+      ${r.states.map((s, i) => `<td class="hz-cell ${i === 0 ? "grp-start" : ""}">
+        ${s.length ? `<div class="hz-n">${s.length}<span>州</span></div>
+        <div class="chips">${s.map(c => `<i class="chip ${r.key}">${c}</i>`).join("")}</div>` : `<div class="hz-n dim0">—</div>`}
+      </td>`).join("")}
+    </tr>`).join("");
+
+  document.getElementById("tb-hazard").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
 }
 
 /* ---------- KPI ---------- */
@@ -350,19 +379,15 @@ function renderKpis(rows) {
   const errs = rows.map(r => num(r.act) - num(r.last));
   const mae = errs.reduce((s, v) => s + Math.abs(v), 0) / errs.length;
   const within2 = errs.filter(v => Math.abs(v) <= 2).length;
-  const early = rows.filter(r => judgeOf(num(r.a) - num(r.m5)).key === "early").length;
-  const neutral = rows.filter(r => judgeOf(num(r.a) - num(r.m5)).key === "neutral").length;
+  const early = rows.filter(r => judgeOf(diffOf(r)).key === "early").length;
+  const neutral = rows.filter(r => judgeOf(diffOf(r)).key === "neutral").length;
   const late = rows.length - early - neutral;
-  const top = rows.reduce((m, r) => {
-    const d = num(r.a) - num(r.m5);
-    return d > num(m.a) - num(m.m5) ? r : m;
-  }, rows[0]);
-  const topD = num(top.a) - num(top.m5);
+  const top = rows.reduce((m, r) => (diffOf(r) > diffOf(m) ? r : m), rows[0]);
 
   const items = [
     { l:"提前量", v:"7", u:"天", n:"12/4 预测对应官方 11/27 周报（CONAB 于 12/4 发布）" },
     { l:"播种偏早", c:"early", v:`${early}`, u:`/ ${rows.length} 州`, n:`${neutral} 州接近常态、${late} 州偏晚 ｜ 以官方五年同期为界` },
-    { l:"领先同期最多", v: top.st, u:`${top.a}%`, n:`官方五年同期 ${top.m5}% ｜ 较同期 ${fmt(topD)}pp` },
+    { l:"领先同期最多", v: top.st, u:`${top.a}%`, n:`官方五年同期 ${top.m5}% ｜ 较同期 ${fmt(diffOf(top))}pp` },
     { l:"平均绝对误差", v: mae.toFixed(2), u:"pp", n:`上期预测（目标 11/30）对 11/27 官方 ｜ ±2pp 以内 ${within2} 州` }
   ];
   document.getElementById("kpis").innerHTML = items.map(k => `
@@ -375,16 +400,16 @@ function renderKpis(rows) {
 
 /* ---------- 播种早晚 ---------- */
 function renderProgress(rows) {
-  const diff = r => num(r.a) - num(r.m5);
-  const sorted = rows.slice().sort((x, y) => diff(y) - diff(x));
+  const sorted = orderRows(rows);
   const MAX = 100;
 
   const body = sorted.map(r => {
     const act = num(r.act), fc = num(r.a), m5 = num(r.m5);
-    const j = judgeOf(diff(r));
+    const j = judgeOf(diffOf(r));
     const label = j.key === "early" ? "偏早" : (j.key === "late" ? "偏晚" : "接近常态");
-    return `<div class="pg-row">
-      <span class="nm">${esc(r.st)}</span>
+    const star = isCore(r) ? `<em class="star">★</em>` : "";
+    return `<div class="pg-row${isCore(r) ? " core" : ""}">
+      <span class="nm">${star}${esc(r.st)}<i>${esc(CN[r.st] || "")}</i></span>
       <div class="tr">
         <div class="bar act" style="width:${Math.min(act / MAX * 100, 100)}%"></div>
         <div class="bar fc" style="width:${Math.min(fc / MAX * 100, 100)}%"></div>
@@ -406,64 +431,73 @@ function renderProgress(rows) {
       <span>州</span><span>播种进度 0–100%</span><span>11/27</span><span>12/4 预测</span><span style="text-align:right">早晚</span>
     </div>
     ${body}
-    <div class="pg-foot">按 12/4 预测较官方五年同期由早到晚排列 ｜ 条越靠右表示进度越靠前、播种越早</div>`;
+    <div class="pg-foot">★ 6 个核心州置顶 ｜ 组内按 12/4 预测较官方五年同期由早到晚排列 ｜ 条越靠右表示播种越早</div>`;
 }
 
-/* ---------- 物候对比 ---------- */
-function renderStack(rows) {
-  const stages = rows.filter(r => num(r.act) > 0);
-  const MAX = 80;
+/* ---------- 物候：总进度堆叠条 ---------- */
+const PHENO_COLOR = {
+  "出苗":"#b7c2cd", "营养生长":"#111214", "开花":"#60748c",
+  "籽粒灌浆":"#9dabb9", "成熟":"#d6dce2", "收获":"#e9ecef"
+};
 
-  const body = stages.map(r => {
-    const o = num(r.act), f = num(r.last), g = num(r.avg);
-    return `<div class="gb-row">
-      <span class="nm">${esc(r.stage)}</span>
-      <div class="tr2">
-        <div class="b official" style="width:${Math.min(o / MAX * 100, 100)}%"></div>
-        <div class="b forecast" style="width:${Math.min(f / MAX * 100, 100)}%"></div>
-        <div class="b avg" style="width:${Math.min(g / MAX * 100, 100)}%"></div>
-      </div>
-      <span class="v">${o.toFixed(2)}%</span>
-      <span class="v">${f.toFixed(2)}%</span>
-    </div>`;
+function renderPhenoStack(rows) {
+  const total = rows.reduce((s, r) => s + num(r.act), 0) || 100;
+  const segs = rows.map(r => {
+    const v = num(r.act);
+    const w = v / total * 100;
+    const txt = w >= 5 ? `${esc(r.stage)} ${v.toFixed(2)}%` : "";
+    const color = PHENO_COLOR[r.stage] || "#c9d0d8";
+    const ink = (r.stage === "出苗" || r.stage === "籽粒灌浆" || r.stage === "成熟" || r.stage === "收获") ? "#2a3037" : "#fff";
+    return `<div class="seg" style="width:${w}%;background:${color};color:${ink}" title="${esc(r.stage)} ${v.toFixed(2)}%">${txt}</div>`;
   }).join("");
 
+  const legend = rows.map(r => `<div class="lg"><i style="background:${PHENO_COLOR[r.stage]};width:14px;height:9px"></i>${esc(r.stage)} ${r.act}%</div>`).join("");
+  const avgLine = rows.filter(r => num(r.avg) > 0)
+    .map(r => `${esc(r.stage)} ${r.avg}%`).join(" ｜ ");
+
   document.getElementById("pheno-stack").innerHTML = `
-    <div class="lg-legend">
-      <div class="lg"><i style="background:var(--bar-soft);width:26px;height:8px"></i>11/27 官方</div>
-      <div class="lg"><i style="background:var(--bar-strong);width:26px;height:8px"></i>上期预测（目标 11/30）</div>
-      <div class="lg"><i style="background:var(--bar-mid);width:26px;height:4px"></i>近五季同期均值</div>
+    <div class="stack-top">
+      <span>全国已播大豆 · 六阶段合计 100%</span>
+      <span class="stack-tot">11/27 官方</span>
     </div>
-    <div class="gb-head">
-      <span>物候阶段</span><span>占已播面积 0–80%</span><span>11/27</span><span>上期预测</span>
-    </div>
-    ${body}
-    <div class="gb-foot">成熟、已收获两阶段均为 0，未列出</div>`;
+    <div class="stack">${segs}</div>
+    <div class="lg-legend" style="margin-top:14px;margin-bottom:0">${legend}</div>
+    <div class="gb-foot">历史五年同期均值：${avgLine} ｜ 成熟、收获均为 0</div>`;
 }
 
-/* ---------- 表格 ---------- */
-function numCell(v, cls, unit) {
-  if (v === "" || v == null) return `<td class="${cls}">—</td>`;
-  return `<td class="${cls}">${v}${unit ? "%" : ""}</td>`;
+/* ---------- 物候表 ---------- */
+function renderPheno(rows) {
+  document.getElementById("tb-pheno").innerHTML = rows.map(r => {
+    const err = num(r.act) - num(r.last);
+    const vs = num(r.act) - num(r.avg);
+    return `<tr>
+      <td class="lead">${esc(r.stage)}</td>
+      <td class="grp-start">${r.act}%</td>
+      <td>${r.last}%</td>
+      <td class="num${Math.abs(err) >= 2 ? " em" : ""}">${fmt(err)}</td>
+      <td class="grp-start">${r.avg}%</td>
+      <td>${fmt(vs)}</td>
+    </tr>`;
+  }).join("");
 }
 
+/* ---------- 播种表 ---------- */
 function renderSowing(rows) {
-  document.getElementById("tb-sowing").innerHTML = rows.map(r => {
-    const d = num(r.a) - num(r.m5);
-    const j = judgeOf(d);
+  document.getElementById("tb-sowing").innerHTML = orderRows(rows).map(r => {
+    const j = judgeOf(diffOf(r));
     const err = num(r.act) - num(r.last);
     const errStrong = Math.abs(err) >= 5 ? " em" : "";
     const bd = r.b === "" ? 0 : num(r.b) - num(r.a);
-    let srcNote = r.b === "" ? "遥感无有效观测，B 值不给出，按气象基线出数" : `遥感 ${r.src}`;
+    let srcNote = r.b === "" ? "遥感无有效观测，B 值不给出" : `遥感 ${r.src}`;
     if (r.b !== "" && Math.abs(bd) >= 2) srcNote += ` ｜ 遥感修正 ${fmt(bd)}pp`;
-    return `<tr>
-      <td class="state lead">${esc(r.st)}</td>
+    return `<tr${isCore(r) ? ' class="core"' : ""}>
+      <td class="state">${isCore(r) ? '<em class="star">★</em>' : ""}${esc(r.st)}<i class="cn">${esc(CN[r.st] || "")}</i></td>
       ${numCell(r.a, "grp-start", true)}
       ${numCell(r.b, "", true)}
-      <td>${r.b === "" ? "—" : fmt(num(r.b) - num(r.a))}</td>
+      <td>${r.b === "" ? "—" : fmt(bd)}</td>
       <td>${r.m5}%<div class="dim">/ 官方 ${r.offM5}pp</div></td>
       <td class="judge">
-        <div class="jd"><b>${j.label}</b><span class="vs">较五年同期 ${fmt(d)}pp</span></div>
+        <div class="jd"><b>${j.label}</b><span class="vs">较五年同期 ${fmt(diffOf(r))}pp</span></div>
         <div class="jd-m">${esc(srcNote)}</div>
       </td>
       <td class="grp-start">${r.last}%</td>
@@ -474,102 +508,22 @@ function renderSowing(rows) {
   }).join("");
 }
 
-function renderPheno(rows) {
-  document.getElementById("tb-pheno").innerHTML = rows.map(r => {
-    const err = num(r.act) - num(r.last);
-    const vs = num(r.act) - num(r.avg);
-    return `<tr>
-      <td class="lead">${esc(r.stage)}</td>
-      <td class="grp-start">${r.act}%</td>
-      <td>${r.last}%</td>
-      <td class="num${Math.abs(err) >= 2 ? " em" : ""}">${fmt(err)}</td>
-      <td>${r.avg}%</td>
-      <td>${fmt(vs)}</td>
-    </tr>`;
-  }).join("");
-}
-
-function renderHist(rows) {
-  const cols = [
-    ["emerge","出苗"], ["veg","营养生长"], ["flower","开花"],
-    ["fill","灌浆"], ["mature","成熟"], ["harvest","已收获"]
-  ];
-  const body = rows.map(r => `<tr>
-      <td class="lead">${esc(r.season)}</td>
-      <td class="center">${esc(r.week)}</td>
-      ${cols.map(c => `<td>${Number(r[c[0]]).toFixed(1)}%</td>`).join("")}
-    </tr>`).join("");
-
-  const avg = cols.map(c => rows.reduce((s, r) => s + Number(r[c[0]]), 0) / rows.length);
-  const avgRow = `<tr class="sum">
-      <td class="lead">五季均值</td>
-      <td class="center">—</td>
-      ${avg.map(v => `<td>${v.toFixed(2)}%</td>`).join("")}
-    </tr>`;
-
-  document.getElementById("tb-hist").innerHTML = body + avgRow;
-}
-
-function renderHazard(hz) {
-  if (!hz || !hz.rows) return;
-  const head = `<tr class="grp">
-      <th rowspan="2" style="width:110px;">风险类型</th>
-      ${hz.windows.map((w, i) => `<th style="width:${i === 0 ? 150 : 198}px;">${esc(w)}</th>`).join("")}
-    </tr>
-    <tr>${hz.dates.map(d => `<th style="font-weight:500;font-size:11px;">${esc(d)}</th>`).join("")}</tr>`;
-
-  const body = hz.rows.map(r => `<tr>
-      <td class="lead">${esc(r.risk)}<div class="dim">${esc(r.note || "")}</div></td>
-      ${r.states.map(s => {
-        if (!s.length) return `<td class="center">—</td>`;
-        return `<td class="hz"><b>${s.length}</b> 州<div class="hz-l">${s.join(" · ")}</div></td>`;
-      }).join("")}
-    </tr>`).join("");
-
-  document.getElementById("tb-hazard").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+function numCell(v, cls, unit) {
+  if (v === "" || v == null) return `<td class="${cls}">—</td>`;
+  return `<td class="${cls}">${v}${unit ? "%" : ""}</td>`;
 }
 
 function renderAll() {
-  const sow = DATA.sowing || DEFAULTS.sowing;
-  const phe = DATA.pheno || DEFAULTS.pheno;
-  const hist = DATA.hist || DEFAULTS.hist;
-  const hz = DATA.hazards || DEFAULTS.hazards;
-  renderKpis(sow);
-  renderProgress(sow);
-  renderSowing(sow);
-  renderPheno(phe);
-  renderStack(phe);
-  renderHist(hist);
-  renderHazard(hz);
-}
-
-/* ---------- 数据同步 ---------- */
-function payloadHash(o) {
-  return JSON.stringify(o).split("").reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) + "";
-}
-
-async function pullRemote() {
-  if (!DATA_URL) return;
-  try {
-    const res = await fetch(DATA_URL + (DATA_URL.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) return;
-    const json = await res.json();
-    const h = payloadHash(json);
-    if (h === lastPayloadHash) return;
-    lastPayloadHash = h;
-    DATA = Object.assign({}, DEFAULTS, json);
-    renderAll();
-  } catch (e) { /* 数据源不可达时保持当前渲染 */ }
+  renderHazard(DATA.hazards);
+  renderKpis(DATA.sowing);
+  renderProgress(DATA.sowing);
+  renderSowing(DATA.sowing);
+  renderPhenoStack(DATA.pheno);
+  renderPheno(DATA.pheno);
 }
 
 renderAll();
-pullRemote();
-if (DATA_URL) setInterval(pullRemote, DATA_POLL_MS);
-
-window.soyPage = {
-  setData(json) { DATA = Object.assign({}, DEFAULTS, json); lastPayloadHash = payloadHash(json); renderAll(); },
-  refresh: pullRemote
-};
+window.soyPage = { setData(json){ Object.assign(DATA, json); renderAll(); } };
 
 </script>
 </body>
