@@ -73,11 +73,15 @@
   .star{font-style:normal;color:#c08a2e;margin-right:3px;font-size:11px;}
 
   /* 物候堆叠条 */
-  .stack-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;letter-spacing:.5px;margin-bottom:8px;}
+  .stack-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;letter-spacing:.5px;margin-bottom:10px;}
   .stack-top .stack-tot{font-size:11px;color:var(--sub);}
+  .stack-wrap{position:relative;padding-top:30px;}
   .stack{display:flex;width:100%;height:44px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#f7f8f9;}
   .seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;}
   .seg + .seg{border-left:1px solid rgba(255,255,255,.55);}
+  .rf{position:absolute;top:0;bottom:0;border-left:1.5px dashed #8b939c;z-index:2;pointer-events:none;}
+  .rf:after{content:"";position:absolute;left:-4px;bottom:-4px;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:5px solid #8b939c;}
+  .rf b{position:absolute;top:0;font-size:10.5px;font-weight:600;color:#3f454c;background:var(--card);padding:0 5px;line-height:16px;white-space:nowrap;}
   .gb-foot{margin-top:12px;font-size:11px;line-height:1.6;}
 
   /* 表格 */
@@ -185,7 +189,7 @@
   <section class="block">
     <div class="block-head">
       <h2>播种早晚：12 州进度</h2>
-      <div class="note">条越长、越靠右，说明播种越早 ｜ 三条分别为 11/27 官方、12/4 预测 A、官方五年同期</div>
+      <div class="note">三条分别为 11/27 官方、12/4 预测 A、官方五年同期</div>
     </div>
     <div class="panel pg" id="progress"></div>
   </section>
@@ -224,7 +228,7 @@
   <section class="block">
     <div class="block-head">
       <h2>物候进度</h2>
-      <div class="note">占全国已播面积比例 ｜ 六阶段合计 100% ｜ 11/27 官方</div>
+      <div class="note">占全国已播面积比例 ｜ 11/27 官方</div>
     </div>
     <div class="panel" id="pheno-stack"></div>
 
@@ -247,7 +251,6 @@
         <tbody id="tb-pheno"></tbody>
       </table>
     </div>
-    <div class="foot">官方周报中的“灌浆 / 已收获”分别对应本表的“籽粒灌浆 / 收获”。</div>
   </section>
 
 </div>
@@ -445,24 +448,39 @@ function renderPhenoStack(rows) {
   const segs = rows.map(r => {
     const v = num(r.act);
     const w = v / total * 100;
-    const txt = w >= 5 ? `${esc(r.stage)} ${v.toFixed(2)}%` : "";
+    const txt = w >= 8 ? `${esc(r.stage)} ${v.toFixed(2)}%` : "";
     const color = PHENO_COLOR[r.stage] || "#c9d0d8";
     const ink = (r.stage === "出苗" || r.stage === "籽粒灌浆" || r.stage === "成熟" || r.stage === "收获") ? "#2a3037" : "#fff";
     return `<div class="seg" style="width:${w}%;background:${color};color:${ink}" title="${esc(r.stage)} ${v.toFixed(2)}%">${txt}</div>`;
   }).join("");
 
-  const legend = rows.map(r => `<div class="lg"><i style="background:${PHENO_COLOR[r.stage]};width:14px;height:9px"></i>${esc(r.stage)} ${r.act}%</div>`).join("");
-  const avgLine = rows.filter(r => num(r.avg) > 0)
-    .map(r => `${esc(r.stage)} ${r.avg}%`).join(" ｜ ");
+  /* 历史五年同期均值：按阶段累计位置画虚线，并引线标注 */
+  let acc = 0;
+  const refs = rows.map(r => {
+    const v = num(r.avg);
+    if (v <= 0) return "";
+    acc += v;
+    if (acc >= 99.9) return "";
+    const pos = acc;
+    const anchor = pos < 10 ? "left:0" : (pos > 90 ? `left:${pos}%;transform:translateX(-100%)` : `left:${pos}%;transform:translateX(-50%)`);
+    return `<div class="rf" style="left:${pos}%">
+      <b style="${anchor}">${esc(r.stage)} ${pos.toFixed(2)}%</b>
+    </div>`;
+  }).join("");
+
+  const legend = rows.map(r => `<div class="lg"><i style="background:${PHENO_COLOR[r.stage]};width:14px;height:9px"></i>${esc(r.stage)} ${r.act}%</div>`).join("")
+    + `<div class="lg"><i style="border-top:1.5px dashed #8b939c;width:16px;height:0"></i>历史五年同期均值分界</div>`;
 
   document.getElementById("pheno-stack").innerHTML = `
     <div class="stack-top">
-      <span>全国已播大豆 · 六阶段合计 100%</span>
-      <span class="stack-tot">11/27 官方</span>
+      <span>全国已播大豆 · 11/27 官方</span>
+      <span class="stack-tot">虚线 = 历史五年同期均值分界</span>
     </div>
-    <div class="stack">${segs}</div>
-    <div class="lg-legend" style="margin-top:14px;margin-bottom:0">${legend}</div>
-    <div class="gb-foot">历史五年同期均值：${avgLine} ｜ 成熟、收获均为 0</div>`;
+    <div class="stack-wrap">
+      ${refs}
+      <div class="stack">${segs}</div>
+    </div>
+    <div class="lg-legend" style="margin-top:14px;margin-bottom:0">${legend}</div>`;
 }
 
 /* ---------- 物候表 ---------- */
