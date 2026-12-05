@@ -1,200 +1,139 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>巴西大豆 · 播种与物候监测</title>
+<title>巴西大豆 · 播种与物候进度</title>
 <style>
   :root{
-    --bg:#f4f5f6;
-    --card:#ffffff;
-    --line:#e2e4e7;
-    --line-soft:#eceef0;
-    --line-strong:#1c1d1f;
-    --head:#f0f1f3;
-    --head-soft:#f8f9fa;
-    --ink:#111214;
-    --sub:#5c6068;
+    --bg:#f4f5f6; --card:#fff; --line:#e2e4e7; --line-soft:#eceef0;
+    --line-strong:#1c1d1f; --head:#f0f1f3; --head-soft:#f8f9fa; --ink:#111214;
+    --bar-strong:#111214; --bar-mid:#7f8fa6; --bar-soft:#c6ced6;
+    --early:#4c7d63; --early-ink:#2f6b4f; --late:#a8595a; --late-ink:#954a48; --neutral:#6a7178;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
   body{
     font-family:"Inter","Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    font-size:13px;
-    line-height:1.6;
+    -webkit-font-smoothing:antialiased;font-size:13px;line-height:1.6;
   }
   .page{max-width:1400px;margin:0 auto;padding:40px 32px 56px;}
-  /* ---------- 页头 ---------- */
-  .head{padding-bottom:22px;border-bottom:1px solid var(--line);}
-  .head h1{
-    margin:0;
-    font-size:26px;font-weight:700;letter-spacing:.5px;line-height:1.3;
-  }
-  .head .meta{
-    margin-top:8px;
-    font-size:12px;letter-spacing:.4px;
-  }
-  .head .meta span{white-space:nowrap;}
+
+  .head{padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .head h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.5px;line-height:1.3;}
+  .head .meta{margin-top:8px;font-size:12px;letter-spacing:.4px;}
   .head .meta .dot{display:inline-block;margin:0 10px;}
-  /* ---------- 区块 ---------- */
-  .block{margin-top:38px;}
-  .block-head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:16px;margin-bottom:12px;
-  }
-  .block-head h2{
-    margin:0;font-size:17px;font-weight:700;letter-spacing:.6px;
-  }
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px 15px;}
+  .kpi .kl{font-size:11.5px;letter-spacing:1px;}
+  .kpi .kv{margin-top:6px;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.5px;}
+  .kpi .kv.early{color:var(--early-ink);}
+  .kpi .kv small{font-size:12.5px;font-weight:600;margin-left:4px;letter-spacing:0;}
+  .kpi .kn{margin-top:8px;font-size:11px;line-height:1.5;}
+
+  .block{margin-top:36px;}
+  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px;}
+  .block-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:.6px;}
+  .block-head h3{margin:0;font-size:14px;font-weight:700;letter-spacing:.6px;}
   .block-head .note{font-size:11.5px;line-height:1.5;text-align:right;}
-  /* ---------- 风险看板 ---------- */
-  .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
-  .kpi .card{
-    background:var(--card);border:1px solid var(--line);border-radius:6px;
-    padding:14px 16px 12px;
-  }
-  .kpi .label{font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.8px;}
-  .kpi .value{
-    margin-top:4px;font-size:24px;font-weight:700;line-height:1.2;
-    font-variant-numeric:tabular-nums;
-  }
-  .kpi .value .unit{font-size:12px;font-weight:600;color:var(--sub);margin-left:3px;}
-  .kpi .value.dist{display:flex;gap:12px;align-items:baseline;font-size:17px;}
-  .kpi .sub{font-size:11px;color:var(--sub);margin-top:4px;line-height:1.5;}
-  .g{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;}
-  .g-good{color:#15803d;}
-  .g-fair{color:#b45309;}
-  .g-poor{color:#b91c1c;}
-  /* ---------- 徽章 ---------- */
-  .badge{
-    display:inline-block;min-width:36px;padding:1px 9px;border-radius:10px;
-    font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap;
-  }
-  .b-good{background:#e7f6ec;color:#15803d;border:1px solid #b5dfc4;}
-  .b-fair{background:#fdf3e0;color:#b45309;border:1px solid #f0d9a8;}
-  .b-poor{background:#fdeaea;color:#b91c1c;border:1px solid #f2c4c4;}
-  .b-info{background:#e8f0fe;color:#1d4ed8;border:1px solid #c3d7f9;}
-  .b-plan{background:#f1ebfb;color:#6d28d9;border:1px solid #ddccf5;}
-  .b-none{background:#f2f3f5;color:#8a8f98;border:1px solid #e2e4e7;}
-  /* ---------- 标签 chip ---------- */
-  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
-  .chip{
-    display:inline-block;padding:0 6px;border-radius:4px;
-    background:#f3f4f6;border:1px solid #e6e8eb;
-    font-size:10.5px;line-height:1.75;color:#3f434a;white-space:nowrap;
-  }
-  /* ---------- 表格 ---------- */
-  .tbl-wrap{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:4px;
-    overflow-x:auto;
-  }
-  table{
-    width:100%;
-    border-collapse:collapse;
-    font-variant-numeric:tabular-nums;
-  }
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px 16px;}
+
+  /* 图例 */
+  .lg-legend{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:18px;font-size:11.5px;}
+  .lg{display:flex;align-items:center;gap:7px;}
+  .lg i{display:inline-block;border-radius:1px;}
+
+  /* 播种早晚 */
+  .pg{--nm:52px;--v:76px;--t:90px;}
+  .pg-head,.pg-row{display:grid;grid-template-columns:var(--nm) 1fr var(--v) var(--v) var(--t);align-items:center;gap:16px;}
+  .pg-head{font-size:11px;letter-spacing:.6px;padding-bottom:7px;border-bottom:1px solid var(--line);}
+  .pg-head span:nth-child(n+3){text-align:right;}
+  .pg-row{padding:10px 0;border-bottom:1px solid var(--line-soft);}
+  .pg-row:last-child{border-bottom:none;}
+  .pg-row .nm{font-size:12px;font-weight:700;letter-spacing:.6px;}
+  .pg-row .v{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;}
+  .pg-row .tag{text-align:right;font-size:11.5px;letter-spacing:.3px;white-space:nowrap;}
+  .pg-row .tag i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;}
+  .pg-row .tag.early{color:var(--early-ink);font-weight:700;}
+  .pg-row .tag.early i{background:var(--early);}
+  .pg-row .tag.late{color:var(--late-ink);font-weight:700;}
+  .pg-row .tag.late i{background:var(--late);}
+  .pg-row .tag.neutral{color:var(--neutral);}
+  .pg-row .tag.neutral i{background:var(--neutral);}
+  .tr{position:relative;height:42px;}
+  .tr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);}
+  .bar{position:absolute;left:0;border-radius:1px;}
+  .bar.act{top:2px;height:8px;background:var(--bar-soft);}
+  .bar.fc{top:15px;height:12px;background:var(--bar-strong);}
+  .bar.md{top:32px;height:5px;background:var(--bar-mid);}
+  .pg-foot{margin-top:12px;font-size:11px;line-height:1.6;}
+
+  /* 物候对比 */
+  .gb{--nm:104px;--v:84px;}
+  .gb-head,.gb-row{display:grid;grid-template-columns:var(--nm) 1fr var(--v) var(--v);align-items:center;gap:16px;}
+  .gb-head{font-size:11px;letter-spacing:.6px;padding-bottom:7px;border-bottom:1px solid var(--line);}
+  .gb-head span:nth-child(n+3){text-align:right;}
+  .gb-row{padding:10px 0;border-bottom:1px solid var(--line-soft);}
+  .gb-row:last-child{border-bottom:none;}
+  .gb-row .nm{font-size:12.5px;font-weight:700;letter-spacing:.4px;}
+  .gb-row .v{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;}
+  .tr2{position:relative;height:36px;}
+  .tr2:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);}
+  .b{position:absolute;left:0;border-radius:1px;}
+  .b.official{top:2px;height:8px;background:var(--bar-soft);}
+  .b.forecast{top:14px;height:12px;background:var(--bar-strong);}
+  .b.avg{top:30px;height:5px;background:var(--bar-mid);}
+  .gb-foot{margin-top:12px;font-size:11px;line-height:1.6;}
+
+  /* 表格 */
+  .tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
   thead th{
-    background:var(--head);
-    font-weight:600;
-    font-size:11.5px;
-    letter-spacing:.4px;
-    padding:7px 10px;
-    border-bottom:1px solid var(--line);
-    white-space:nowrap;
-    text-align:center;
-    vertical-align:middle;
+    background:var(--head);font-weight:600;font-size:11.5px;letter-spacing:.4px;
+    padding:7px 10px;border-bottom:1px solid var(--line);
+    white-space:nowrap;text-align:center;vertical-align:middle;
   }
   thead tr.grp th{
-    background:var(--head-soft);
-    font-size:12px;
-    font-weight:700;
-    letter-spacing:1.2px;
-    padding:8px 10px;
-    border-bottom:1px solid var(--line);
-    text-align:center;
+    background:var(--head-soft);font-size:12px;font-weight:700;letter-spacing:1.2px;
+    padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;
   }
-  thead th.lead{text-align:left;}
-  thead th.grp-start{border-left:2px solid var(--line-strong);}
-  thead tr.grp th.grp-start{border-left:2px solid var(--line-strong);}
+  thead th.grp-start,thead tr.grp th.grp-start{border-left:2px solid var(--line-strong);}
   tbody td{
-    padding:8px 10px;
-    border-bottom:1px solid var(--line-soft);
-    text-align:right;
-    vertical-align:middle;
-    font-size:12.5px;
-    white-space:nowrap;
+    padding:8px 10px;border-bottom:1px solid var(--line-soft);
+    text-align:right;vertical-align:middle;font-size:12.5px;white-space:nowrap;
   }
+  tbody td.center{text-align:center;}
   tbody tr:last-child td{border-bottom:none;}
   tbody tr:nth-child(even) td{background:#fbfbfc;}
   tbody tr:hover td{background:#f2f3f5;}
-  td.lead{
-    text-align:left;
-    font-weight:700;
-    letter-spacing:.6px;
-    font-size:12.5px;
-  }
+  tbody tr.sum td{font-weight:700;background:#f6f7f8;border-top:1px solid var(--line);}
+  td.lead{text-align:left;font-weight:700;letter-spacing:.6px;font-size:12.5px;white-space:normal;}
   td.state{font-size:12px;font-weight:600;text-align:center;letter-spacing:.5px;}
-  td.state .st-en{display:block;font-size:12px;font-weight:700;letter-spacing:.6px;line-height:1.35;white-space:nowrap;}
-  td.state .st-cn{display:block;font-size:10px;font-weight:400;color:var(--sub);letter-spacing:0;line-height:1.3;margin-top:1px;white-space:nowrap;}
   td.grp-start{border-left:2px solid var(--line-strong);}
-  td.growth{text-align:center;}
-  .star{color:#b45309;margin-right:3px;font-size:11px;}
-  tbody tr.total-row td{
-    border-top:2px solid var(--line-strong);
-    background:#f7f8fa;font-weight:700;
-  }
-  /* 数值强调 */
   .em{font-weight:700;font-size:13.5px;}
-  .dim{font-size:11.5px;font-weight:400;}
-  /* ---------- 综合判断单元格 ---------- */
-  td.judge{
-    text-align:left;
-    white-space:normal;
-    min-width:280px;
-    padding-left:12px;
-  }
+  .dim{font-size:11px;font-weight:400;color:#5a6169;}
+  td.judge{text-align:left;white-space:normal;min-width:230px;padding-left:12px;}
   .jd{font-size:12.5px;line-height:1.5;}
   .jd b{font-size:13.5px;font-weight:700;letter-spacing:.3px;}
   .jd .vs{margin-left:8px;font-size:11.5px;}
   .jd-m{margin-top:3px;font-size:11px;line-height:1.55;letter-spacing:.2px;}
-  .jd-f{margin-top:3px;font-size:11px;line-height:1.5;font-weight:700;}
-  /* ---------- 事件预警卡 ---------- */
-  .alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;}
-  .alert{
-    background:var(--card);border:1px solid var(--line);border-left:4px solid #9aa1ac;
-    border-radius:6px;padding:12px 14px;
-    display:flex;flex-direction:column;gap:5px;
-  }
-  .alert.lv-high{border-left-color:#dc2626;}
-  .alert.lv-mid{border-left-color:#d97706;}
-  .alert.lv-low{border-left-color:#2563eb;}
-  .alert.lv-plan{border-left-color:#7c3aed;}
-  .alert-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-  .alert-st{font-size:13.5px;font-weight:700;letter-spacing:.4px;}
-  .alert-type{font-size:11.5px;font-weight:600;color:var(--sub);}
-  .alert.lv-high .alert-type{color:#dc2626;}
-  .alert.lv-mid .alert-type{color:#d97706;}
-  .alert.lv-low .alert-type{color:#2563eb;}
-  .alert.lv-plan .alert-type{color:#7c3aed;}
-  .alert-window{
-    margin-top:auto;padding-top:6px;border-top:1px dashed var(--line-soft);
-    font-size:10.5px;color:#8a8f98;
-  }
-  /* ---------- 脚注 ---------- */
   .mark{font-size:9px;font-weight:600;vertical-align:super;margin-left:1px;}
   .foot{margin-top:14px;font-size:11px;line-height:1.7;}
+
+  /* 灾害预测 */
+  td.hz{text-align:left;white-space:normal;vertical-align:top;font-size:12px;}
+  td.hz b{font-size:14px;font-weight:700;margin-right:2px;}
+  .hz-l{margin-top:2px;font-size:11px;line-height:1.5;letter-spacing:.2px;color:#3f454c;}
+
+  @media (max-width:1100px){ .kpis{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:900px){
     .page{padding:28px 16px 40px;}
     .head h1{font-size:21px;}
-    .kpi{grid-template-columns:repeat(2,minmax(0,1fr));}
     .block-head{flex-direction:column;align-items:flex-start;gap:4px;}
     .block-head .note{text-align:left;}
-  }
-  @media (max-width:560px){
-    .kpi{grid-template-columns:1fr;}
+    .pg{--nm:44px;--v:62px;--t:78px;}
+    .gb{--nm:72px;--v:70px;}
   }
 </style>
 </head>
@@ -202,381 +141,121 @@
 <div class="page">
 
   <header class="head">
-    <h1>巴西大豆 · 播种与物候监测</h1>
+    <h1>巴西大豆 · 播种与物候进度</h1>
     <div class="meta">
-      <span>我方数据截止 2026-11-25</span><span class="dot">｜</span>
-      <span>官方 CONAB 11/30 周报 · 观测截至 2026-11-27</span><span class="dot">｜</span>
+      <span>预测日期 2026-12-04</span><span class="dot">｜</span>
       <span>单位：播种进度（%）、物候进度（占已播面积 %）</span><span class="dot">｜</span>
-      <span>口径：CONAB 周度</span>
+      <span>官方口径：CONAB 11/27 周报（21-11 a 27-11）</span>
     </div>
   </header>
 
-  <section class="block">
-    <div class="block-head">
-      <h2>风险看板</h2>
-    </div>
-    <div class="kpi" id="kpi"></div>
-  </section>
+  <div class="kpis" id="kpis"></div>
 
   <section class="block">
     <div class="block-head">
-      <h2>事件预警</h2>
+      <h2>播种早晚：12 州进度</h2>
+      <div class="note">条越长、越靠右，说明播种越早 ｜ 三条分别为 11/27 官方、12/4 预测 A、官方五年同期</div>
     </div>
-    <div class="alerts" id="alerts"></div>
+    <div class="panel pg" id="progress"></div>
   </section>
 
   <section class="block">
     <div class="block-head">
       <h2>播种进度</h2>
-      <div class="note">13 州 ｜ A、B 为 11/30 期预测，已按 11/30 CONAB 官方值回测 ｜ 误差 = 预测 − 官方值（百分点）｜ 12 州 A 平均绝对误差 4.01pp、B（7 州）1.47pp</div>
+      <div class="note">12 州 ｜ A 以 11/27 CONAB 为基线 ｜ B 在同一气象基线上加入 Sentinel-2 特征，优先 BR36</div>
     </div>
     <div class="tbl-wrap">
-      <table id="t-sowing">
+      <table>
         <thead>
           <tr class="grp">
-            <th class="lead" rowspan="2" style="width:78px;text-align:center;">州</th>
-            <th colspan="3" class="grp-start">预测 · 11/30 CONAB</th>
-            <th colspan="3" class="grp-start">11/30 预测对比</th>
-            <th colspan="1" class="grp-start">历史同期</th>
-            <th colspan="2" class="grp-start">监测研判</th>
-            <th colspan="3" class="grp-start">上期 · 11/23 CONAB</th>
+            <th rowspan="2" style="width:58px;">州</th>
+            <th colspan="5" class="grp-start">预测 · 12/4 CONAB</th>
+            <th colspan="4" class="grp-start">回看 · 11/27 CONAB</th>
           </tr>
           <tr>
-            <th class="grp-start" style="width:78px;">A · 无遥感</th>
-            <th style="width:82px;">B · 遥感融合 <span class="mark">1</span></th>
-            <th style="width:62px;">B − A</th>
-            <th class="grp-start" style="width:84px;">11/30 实际</th>
-            <th style="width:66px;">A 误差</th>
-            <th style="width:66px;">B 误差</th>
-            <th class="grp-start" style="width:96px;">中位 / 差值</th>
-            <th class="grp-start" style="width:74px;">长势分级</th>
-            <th style="width:290px;">综合判断</th>
-            <th class="grp-start" style="width:84px;">上周预测</th>
-            <th style="width:82px;">11/23 实际</th>
-            <th style="width:62px;">误差</th>
+            <th class="grp-start" style="width:82px;">A · 无遥感</th>
+            <th style="width:82px;">B · 遥感融合</th>
+            <th style="width:64px;">B − A</th>
+            <th style="width:96px;">官方五年同期 / 官方差值</th>
+            <th style="width:236px;">综合判断</th>
+            <th class="grp-start" style="width:92px;">上期预测 · 目标 11/30</th>
+            <th style="width:82px;">11/27 官方</th>
+            <th style="width:70px;">周增量</th>
+            <th style="width:66px;">误差</th>
           </tr>
         </thead>
         <tbody id="tb-sowing"></tbody>
       </table>
     </div>
-    <div class="foot">¹ B · 遥感融合：截止时点暂无符合时效条件的有效遥感观测，后续有待补充。&nbsp;★ 重点监测核心州（MT / PR / RS / GO / MS / MG）。&nbsp;长势分级基于卫星长势与植被水分综合评定；PA 帕拉为 11/30 CONAB 新增披露州，我方模型暂未覆盖，13 州加权合计 89.50% 为官方口径。</div>
+    <div class="foot">¹ 遥感数据截至 12-02 ｜ SC 州 BR36 与 BR100 最近有效观测均为 2026-11-16，质控后有效面积为零（云 / 无数据 / 饱和），B 值不给出。</div>
   </section>
 
   <section class="block">
     <div class="block-head">
       <h2>物候进度</h2>
-      <div class="note">6 阶段 ｜ 误差 = 预测 − 官方值（百分点）｜ 数值为各阶段占已播面积比例</div>
+      <div class="note">占全国已播面积比例 ｜ 11/27 官方与上期预测、近五季同期均值对比</div>
     </div>
-    <div class="tbl-wrap">
-      <table id="t-pheno">
+    <div class="panel gb" id="pheno-stack"></div>
+
+    <div class="tbl-wrap" style="margin-top:14px;">
+      <table>
         <thead>
           <tr class="grp">
-            <th class="lead" rowspan="2" style="width:120px;text-align:center;">物候阶段</th>
-            <th colspan="3" class="grp-start">预测 · 11/30 CONAB</th>
-            <th colspan="3" class="grp-start">官方 · 11/30 CONAB</th>
-            <th colspan="3" class="grp-start">上期 · 11/23 CONAB</th>
+            <th rowspan="2" style="width:112px;">物候阶段</th>
+            <th colspan="3" class="grp-start">官方 · 11/27</th>
+            <th colspan="2" class="grp-start">对照</th>
           </tr>
           <tr>
-            <th class="grp-start" style="width:96px;">A · 无遥感</th>
-            <th style="width:96px;">B · 遥感融合</th>
-            <th style="width:72px;">B − A</th>
-            <th class="grp-start" style="width:96px;">11/30 实际</th>
-            <th style="width:76px;">A 误差</th>
-            <th style="width:76px;">B 误差</th>
-            <th class="grp-start" style="width:110px;">上周预测</th>
-            <th style="width:96px;">11/23 实际</th>
+            <th class="grp-start" style="width:100px;">11/27 官方</th>
+            <th style="width:110px;">上期预测 · 11/30</th>
             <th style="width:72px;">误差</th>
+            <th class="grp-start" style="width:104px;">近五季同期均值</th>
+            <th style="width:82px;">较同期</th>
           </tr>
         </thead>
         <tbody id="tb-pheno"></tbody>
       </table>
     </div>
-    <div class="foot">官方物候周报中的"灌浆 / 已收获"分别对应本表"籽粒灌浆 / 收获"。</div>
+
+    <div class="block-head" style="margin-top:26px;margin-bottom:10px;">
+      <h3>五季同期物候结构</h3>
+      <div class="note">11 月下旬各产季观测周 ｜ 2021/22–2025/26</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr class="grp">
+            <th style="width:110px;">产季</th>
+            <th style="width:130px;">观测周截止</th>
+            <th style="width:84px;">出苗</th>
+            <th style="width:96px;">营养生长</th>
+            <th style="width:84px;">开花</th>
+            <th style="width:84px;">灌浆</th>
+            <th style="width:74px;">成熟</th>
+            <th style="width:84px;">已收获</th>
+          </tr>
+        </thead>
+        <tbody id="tb-hist"></tbody>
+      </table>
+    </div>
+    <div class="foot">五季同期均值为出苗 13.12%、营养生长 73.24%、开花 10.50%、灌浆 3.14%，成熟与已收获均为 0%。</div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>灾害预测：未来 1、3、5、7、14 天</h2>
+      <div class="note">正式预报 2026-12-04 10:30 UTC ｜ 累计窗口自同一有效起点起算</div>
+    </div>
+    <div class="tbl-wrap">
+      <table id="tb-hazard"></table>
+    </div>
+    <div class="foot">
+      强降水及积水：按官方预警的市镇和有效期跟踪低洼地块排水与田间通行。干旱及干热：跟踪降雨能否补充根区水分，河段上涨需对照当地河站水位。<br>
+      集合支持下界为达到上游作区暴露门槛的成员比例下界；长窗口内可只在部分日期触发。
+    </div>
   </section>
 
 </div>
-
-<script>
-/* =====================================================================
-   数据层：全部数值集中在此，修改后页面即按最新数据重绘。
-   若在 DATA_URL 填入在线 JSON 地址（结构同下），页面会自动拉取并按
-   60s 周期比对哈希，数据变动即刷新展示，无需任何操作。
-   ===================================================================== */
-const DATA_URL = "data.json";
-const DATA_POLL_MS = 60000;
-
-const DEFAULTS = {
-  meta: {
-    asof: "2026-11-25",
-    conabForecast: "11/30",
-    conabActual: "11/30",
-    conabReview: "11/23",
-    officialObs: "2026-11-27",
-    coreStates: ["MT", "PR", "RS", "GO", "MS", "MG"],
-    total: { st: "13 州加权", act30: "89.50" }
-  },
-  sowing: [
-    { st:"MT", name:"马托格罗索", a:"100.00", b:"100.00", d:"0.00", med:"99.48", medD:"+0.52", growth:"优", judge:"播种接近常态", vs:"+0.52",
-      rain:"−0.5", hot:"2", ndvi:"0.615", ndmi:"+0.134", flag:"",
-      act30:"100.00", errA:"0.00", errB:"0.00",
-      last:"100.00", act:"100.00", err:"0.00" },
-    { st:"PR", name:"巴拉那", a:"94.94", b:"95.26", d:"+0.32", med:"94.14", medD:"+1.12", growth:"良", judge:"播种接近常态", vs:"+1.07",
-      rain:"+52.3", hot:"0", ndvi:"0.322", ndmi:"−0.065", flag:"",
-      act30:"96.00", errA:"−1.06", errB:"−0.74",
-      last:"87.42", act:"89.00", err:"−1.58" },
-    { st:"RS", name:"南里奥格兰德", a:"77.39", b:"80.40", d:"+3.01", med:"54.71", medD:"+25.69", growth:"良", judge:"播种偏快", vs:"+24.92",
-      rain:"+65.2", hot:"0", ndvi:"0.342", ndmi:"−0.023", flag:"",
-      act30:"78.00", errA:"−0.61", errB:"+2.40",
-      last:"53.27", act:"62.00", err:"−8.73" },
-    { st:"GO", name:"戈亚斯", a:"97.31", b:"97.79", d:"+0.48", med:"83.71", medD:"+13.82", growth:"优", judge:"播种偏快", vs:"+13.07",
-      rain:"−21.5", hot:"0", ndvi:"0.561", ndmi:"+0.058", flag:"",
-      act30:"96.00", errA:"+1.31", errB:"+1.79",
-      last:"91.04", act:"92.00", err:"−0.96" },
-    { st:"MS", name:"南马托格罗索", a:"99.00", b:"99.10", d:"+0.11", med:"95.43", medD:"+3.67", growth:"优", judge:"播种偏快", vs:"+3.47",
-      rain:"−21.0", hot:"0", ndvi:"0.500", ndmi:"+0.017", flag:"",
-      act30:"99.00", errA:"0.00", errB:"+0.10",
-      last:"98.20", act:"97.00", err:"+1.20" },
-    { st:"MG", name:"米纳斯吉拉斯", a:"97.16", b:"", d:"", med:"83.43", medD:"+13.73", growth:"良", judge:"播种偏快", vs:"+12.53",
-      rain:"+52.4", hot:"0", ndvi:"0.404", ndmi:"−0.020", flag:"",
-      act30:"92.00", errA:"+5.16", errB:"",
-      last:"92.06", act:"90.10", err:"+1.96" },
-    { st:"BA", name:"巴伊亚", a:"83.57", b:"85.98", d:"+2.42", med:"74.43", medD:"+11.55", growth:"差", judge:"播种偏快", vs:"+10.43",
-      rain:"+18.2", hot:"0", ndvi:"0.232", ndmi:"−0.158", flag:"",
-      act30:"90.00", errA:"−6.43", errB:"−4.02",
-      last:"84.11", act:"75.00", err:"+9.11" },
-    { st:"MA", name:"马拉尼昂", a:"42.16", b:"", d:"", med:"42.86", medD:"−0.70", growth:"差", judge:"播种接近常态", vs:"−1.94",
-      rain:"−33.9", hot:"6", ndvi:"0.275", ndmi:"−0.159", flag:"遥感水分指数与气象水分收支同向偏紧，建议关注",
-      act30:"41.00", errA:"+1.16", errB:"",
-      last:"38.73", act:"35.00", err:"+3.73" },
-    { st:"PA", name:"帕拉", a:"", b:"", d:"", med:"", medD:"", growth:"未覆盖", judge:"官方本期新增披露", vs:"",
-      rain:"", hot:"", ndvi:"", ndmi:"", flag:"11/30 CONAB 首次单列帕拉州，我方模型未覆盖，暂无预测与历史基线",
-      act30:"34.00", errA:"", errB:"",
-      last:"", act:"", err:"" },
-    { st:"PI", name:"皮奥伊", a:"65.14", b:"", d:"", med:"55.14", medD:"+10.00", growth:"差", judge:"播种偏快", vs:"+10.01",
-      rain:"−20.7", hot:"3", ndvi:"0.230", ndmi:"−0.240", flag:"遥感水分指数与气象水分收支同向偏紧，建议关注",
-      act30:"75.00", errA:"−9.86", errB:"",
-      last:"34.93", act:"47.00", err:"−12.07" },
-    { st:"SC", name:"圣卡塔琳娜", a:"83.00", b:"", d:"", med:"69.14", medD:"+13.86", growth:"待观测", judge:"播种偏快", vs:"+12.95",
-      rain:"+93.3", hot:"0", ndvi:"", ndmi:"", flag:"",
-      act30:"74.00", errA:"+9.00", errB:"",
-      last:"68.16", act:"73.29", err:"−5.13" },
-    { st:"SP", name:"圣保罗", a:"98.34", b:"98.74", d:"+0.40", med:"98.57", medD:"−0.17", growth:"良", judge:"播种接近常态", vs:"−0.31",
-      rain:"−20.2", hot:"4", ndvi:"0.349", ndmi:"−0.050", flag:"遥感水分指数与气象水分收支同向偏紧，建议关注",
-      act30:"100.00", errA:"−1.66", errB:"−1.26",
-      last:"98.21", act:"97.00", err:"+1.21" },
-    { st:"TO", name:"托坎廷斯", a:"75.08", b:"", d:"", med:"76.71", medD:"−1.63", growth:"差", judge:"播种偏慢", vs:"−3.96",
-      rain:"+69.3", hot:"0", ndvi:"0.204", ndmi:"−0.152", flag:"",
-      act30:"87.00", errA:"−11.92", errB:"",
-      last:"74.20", act:"64.00", err:"+10.20" }
-  ],
-  pheno: [
-    { stage:"出苗",     a:"8.22",  b:"5.50",  d:"−2.73", act30:"9.26",  errA:"−1.04", errB:"−3.76", last:"11.96", act:"11.82", err:"+0.14" },
-    { stage:"营养生长", a:"72.48", b:"74.08", d:"+1.60", act30:"70.91", errA:"+1.57", errB:"+3.17", last:"78.56", act:"75.90", err:"+2.65" },
-    { stage:"开花",     a:"11.95", b:"11.79", d:"−0.16", act30:"13.43", errA:"−1.48", errB:"−1.64", last:"7.12",  act:"9.74",  err:"−2.62" },
-    { stage:"籽粒灌浆", a:"7.35",  b:"8.63",  d:"+1.28", act30:"6.40",  errA:"+0.95", errB:"+2.23", last:"2.36",  act:"2.54",  err:"−0.18" },
-    { stage:"成熟",     a:"0.00",  b:"0.00",  d:"0.00",  act30:"0.00",  errA:"0.00",  errB:"0.00",  last:"0.00",  act:"0.00",  err:"0.00" },
-    { stage:"收获",     a:"0.00",  b:"0.00",  d:"0.00",  act30:"0.00",  errA:"0.00",  errB:"0.00",  last:"0.00",  act:"0.00",  err:"0.00" }
-  ],
-  alerts: [
-    { st:"PI", name:"皮奥伊", level:"高", type:"土壤水分亏缺",
-      tags:["北部干旱带","植被水分 −0.240 全州最低","雨水盈亏 −20.7mm","高温 3 天","播种领先 +10.0pp","关注出苗"],
-      window:"短期无缓解，持续跟踪" },
-    { st:"MA", name:"马拉尼昂", level:"中", type:"土壤水分亏缺",
-      tags:["高温少雨","长势 0.275 偏弱","雨水盈亏 −33.9mm","高温 6 天（最多）","播种接近常态","关注出苗长势"],
-      window:"本周高温 6 天" },
-    { st:"SP", name:"圣保罗", level:"低", type:"土壤水分偏紧",
-      tags:["轻度偏紧","植被水分 −0.050","雨水盈亏 −20.2mm","高温 4 天","播种 100%","关注 12 月开花期"],
-      window:"持续观察" },
-    { st:"RS/SC/PR", name:"南部三州", level:"前瞻", type:"洪涝风险窗口（季节性）",
-      tags:["季节性窗口","12 月下旬–1 月","南部降水集中","三州播种领先","水分充足"],
-      window:"2026-12 下旬 – 2027-01" }
-  ]
-};
-
-let DATA = DEFAULTS;
-let lastPayloadHash = "";
-
-/* ---------- 小工具 ---------- */
-const esc = s => String(s == null ? "" : s)
-  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const absNum = s => { const n = parseFloat(String(s).replace(/[^0-9.\-−]/g,"").replace("−","-")); return isNaN(n) ? 0 : Math.abs(n); };
-const has = v => v !== "" && v != null;
-
-function numCell(v, cls, unitCol) {
-  if (!has(v)) return `<td class="${cls}">—</td>`;
-  return `<td class="${cls}">${v}${unitCol ? "%" : ""}</td>`;
-}
-
-/* ---------- 长势徽章 ---------- */
-const GROWTH_CLS = { "优":"b-good", "良":"b-fair", "差":"b-poor" };
-function growthCell(g) {
-  const cls = GROWTH_CLS[g] || "b-none";
-  return `<td class="growth grp-start"><span class="badge ${cls}">${esc(has(g) ? g : "—")}</span></td>`;
-}
-
-/* ---------- 风险看板 ---------- */
-function renderKpi() {
-  const s = DATA.sowing || [];
-  const pick = k => s.filter(r => has(r[k])).map(r => absNum(r[k]));
-  const mean = a => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2) : null;
-  const errA = pick("errA"), errB = pick("errB");
-  const maeA = mean(errA), maeB = mean(errB);
-  const dist = { "优":0, "良":0, "差":0 };
-  let miss = 0;
-  s.forEach(r => { if (r.growth in dist) dist[r.growth]++; else miss++; });
-  const total = (DATA.meta && DATA.meta.total) || {};
-  const alerts = DATA.alerts || [];
-  const real = alerts.filter(a => a.level === "高" || a.level === "中" || a.level === "低");
-  const plan = alerts.length - real.length;
-  const cnt = l => alerts.filter(a => a.level === l).length;
-  document.getElementById("kpi").innerHTML = `
-    <div class="card">
-      <div class="label">官方播种进度 · 13 州加权</div>
-      <div class="value">${esc(total.act30 || "—")}<span class="unit">%</span></div>
-      <div class="sub">11/30 CONAB ｜ 观测截至 ${esc((DATA.meta && DATA.meta.officialObs) || "11/27")}</div>
-    </div>
-    <div class="card">
-      <div class="label">预测回测 · 平均绝对误差</div>
-      <div class="value">${maeA || "—"}<span class="unit">pp</span></div>
-      <div class="sub">A · 无遥感（${errA.length} 州）｜ B · 遥感融合 ${maeB || "—"}pp（${errB.length} 州）</div>
-    </div>
-    <div class="card">
-      <div class="label">长势分级</div>
-      <div class="value dist">
-        <span class="g g-good">优 ${dist["优"]} 州</span>
-        <span class="g g-fair">良 ${dist["良"]} 州</span>
-        <span class="g g-poor">差 ${dist["差"]} 州</span>
-      </div>
-      <div class="sub">优：长势 ≥ 0.45 且 植被水分 ≥ 0<br>差：长势 &lt; 0.30 或 植被水分 &lt; −0.10；其余为良 ｜ ${miss} 州暂缺</div>
-    </div>
-    <div class="card">
-      <div class="label">事件预警</div>
-      <div class="value">${real.length}<span class="unit">项</span></div>
-    </div>`;
-}
-
-/* ---------- 播种表 ---------- */
-function orderSowing(rows, core) {
-  const idx = st => core.indexOf(st);
-  return rows.slice().sort((x, y) => {
-    const ix = idx(x.st), iy = idx(y.st);
-    if (ix >= 0 && iy >= 0) return ix - iy;
-    if (ix >= 0) return -1;
-    if (iy >= 0) return 1;
-    return x.st < y.st ? -1 : (x.st > y.st ? 1 : 0);
-  });
-}
-function renderSowing(rows) {
-  const tb = document.getElementById("tb-sowing");
-  const core = (DATA.meta && DATA.meta.coreStates) || [];
-  const body = orderSowing(rows, core).map(r => {
-    const isCore = core.indexOf(r.st) >= 0;
-    const medHtml = has(r.med) ? `${r.med}%<div class="dim">/ ${r.medD}pp</div>` : "—";
-    const chips = [
-      has(r.rain) ? `<span class="chip">雨水盈亏 ${r.rain}mm</span>` : "",
-      has(r.hot) ? `<span class="chip">高温 ${r.hot}天</span>` : "",
-      has(r.ndvi) ? `<span class="chip">长势 ${r.ndvi}</span>` : "",
-      has(r.ndmi) ? `<span class="chip">植被水分 ${r.ndmi}</span>` : ""
-    ].filter(Boolean).join("");
-    const flag = r.flag ? `<div class="jd-f">${esc(r.flag)}</div>` : "";
-    return `<tr>
-      <td class="state lead"><span class="st-en">${isCore ? '<span class="star">★</span>' : ""}${esc(r.st)}</span><span class="st-cn">${esc(r.name || "")}</span></td>
-      ${numCell(r.a, "grp-start", true)}
-      ${numCell(r.b, "", true)}
-      ${numCell(r.d, "", false)}
-      <td class="grp-start"><b>${has(r.act30) ? r.act30 + "%" : "—"}</b></td>
-      <td class="num${absNum(r.errA) >= 5 ? " em" : ""}">${has(r.errA) ? r.errA : "—"}</td>
-      <td class="num${absNum(r.errB) >= 5 ? " em" : ""}">${has(r.errB) ? r.errB : "—"}</td>
-      <td class="grp-start">${medHtml}</td>
-      ${growthCell(r.growth)}
-      <td class="judge">
-        <div class="jd"><b>${esc(r.judge)}</b>${has(r.vs) ? `<span class="vs">较近五季同期 ${r.vs}pp</span>` : ""}</div>
-        <div class="chips">${chips || '<span class="dim">—</span>'}</div>
-        ${flag}
-      </td>
-      <td class="grp-start">${has(r.last) ? r.last + "%" : "—"}</td>
-      <td>${has(r.act) ? r.act + "%" : "—"}</td>
-      <td class="num${absNum(r.err) >= 5 ? " em" : ""}">${has(r.err) ? r.err : "—"}</td>
-    </tr>`;
-  }).join("");
-  const total = DATA.meta && DATA.meta.total;
-  const totalHtml = total ? `<tr class="total-row">
-      <td class="state lead"><span class="st-en" style="font-size:11px;">${esc(total.st)}</span></td>
-      <td class="grp-start">—</td><td>—</td><td>—</td>
-      <td class="grp-start"><b>${esc(total.act30)}%</b></td><td>—</td><td>—</td>
-      <td class="grp-start">—</td>
-      <td class="growth grp-start">—</td>
-      <td class="judge"><div class="jd-m">官方 13 州加权口径（含 PA 帕拉）</div></td>
-      <td class="grp-start">—</td><td>—</td><td>—</td>
-    </tr>` : "";
-  tb.innerHTML = body + totalHtml;
-}
-
-/* ---------- 物候表 ---------- */
-function renderPheno(rows) {
-  const tb = document.getElementById("tb-pheno");
-  tb.innerHTML = rows.map(r => `<tr>
-      <td class="lead">${esc(r.stage)}</td>
-      ${numCell(r.a, "grp-start", true)}
-      ${numCell(r.b, "", true)}
-      ${numCell(r.d, "", false)}
-      <td class="grp-start"><b>${has(r.act30) ? r.act30 + "%" : "—"}</b></td>
-      <td class="num${absNum(r.errA) >= 2 ? " em" : ""}">${has(r.errA) ? r.errA : "—"}</td>
-      <td class="num">${has(r.errB) ? r.errB : "—"}</td>
-      <td class="grp-start">${has(r.last) ? r.last + "%" : "—"}</td>
-      <td>${has(r.act) ? r.act + "%" : "—"}</td>
-      <td class="num${absNum(r.err) >= 2 ? " em" : ""}">${has(r.err) ? r.err : "—"}</td>
-    </tr>`).join("");
-}
-
-/* ---------- 事件预警 ---------- */
-const LV_CLS = { "高":"lv-high", "中":"lv-mid", "低":"lv-low", "前瞻":"lv-plan" };
-const LV_BADGE = { "高":"b-poor", "中":"b-fair", "低":"b-info", "前瞻":"b-plan" };
-function renderAlerts(list) {
-  const el = document.getElementById("alerts");
-  el.innerHTML = (list || []).map(a => `
-    <div class="alert ${LV_CLS[a.level] || ""}">
-      <div class="alert-head">
-        <span class="alert-st">${esc(a.st)} · ${esc(a.name)}</span>
-        <span class="badge ${LV_BADGE[a.level] || "b-none"}">${esc(a.level)}</span>
-      </div>
-      <div class="alert-type">${esc(a.type)}</div>
-      <div class="chips">${(a.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-      <div class="alert-window">观察窗口：${esc(a.window)}</div>
-    </div>`).join("");
-}
-
-function renderAll() {
-  renderKpi();
-  renderSowing(DATA.sowing || DEFAULTS.sowing);
-  renderPheno(DATA.pheno || DEFAULTS.pheno);
-  renderAlerts(DATA.alerts || []);
-}
-
-/* ---------- 在线数据同步 ---------- */
-function payloadHash(o) {
-  return JSON.stringify(o).split("").reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) + "";
-}
-async function pullRemote() {
-  if (!DATA_URL) return;
-  try {
-    const res = await fetch(DATA_URL + (DATA_URL.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) return;
-    const json = await res.json();
-    const h = payloadHash(json);
-    if (h === lastPayloadHash) return;
-    lastPayloadHash = h;
-    DATA = Object.assign({}, DEFAULTS, json);
-    renderAll();
-  } catch (e) { /* 数据源不可达时保持当前渲染结果 */ }
-}
-
-renderAll();
-pullRemote();
-if (DATA_URL) setInterval(pullRemote, DATA_POLL_MS);
-
-/* 供数据写回后即时重绘使用 */
-window.soyPage = { setData(json) { DATA = Object.assign({}, DEFAULTS, json); lastPayloadHash = payloadHash(json); renderAll(); }, refresh: pullRemote };
-</script>
+<script src="./app.js"></script>
 </body>
 </html>
