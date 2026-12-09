@@ -3,578 +3,1245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>巴西大豆 · 播种与物候进度</title>
+<title>巴西大豆 · 监测与预测周报</title>
 <style>
   :root{
-    --bg:#f4f5f6; --card:#fff; --line:#e2e4e7; --line-soft:#eceef0;
-    --line-strong:#1c1d1f; --head:#f0f1f3; --head-soft:#f8f9fa; --ink:#111214; --sub:#5c6068;
+    --bg:#f4f5f6; --card:#fff; --line:#e2e4e7; --line-soft:#eceef0; --line-strong:#1c1d1f;
+    --head:#f0f1f3; --head-soft:#f8f9fa; --ink:#111214; --sub:#5c6068; --sub2:#8a9099;
     --bar-strong:#111214; --bar-mid:#7f8fa6; --bar-soft:#c6ced6;
     --early:#4c7d63; --early-ink:#2f6b4f; --late:#a8595a; --late-ink:#954a48; --neutral:#6a7178;
     --r-heat:#b1524c; --r-dry:#a8763f; --r-rain:#3d6f9e; --r-water:#4a7f86; --r-flood:#2f5f92;
+    --m-good:#8fae96; --m-fair:#c2d3c4; --m-weak:#e3d2ad; --m-bad:#d6a7a3; --m-wet:#aec4d9; --m-none:#e9ebee;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
-  body{
-    font-family:"Inter","Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-    -webkit-font-smoothing:antialiased;font-size:13px;line-height:1.6;
-  }
-  .page{max-width:1400px;margin:0 auto;padding:36px 32px 56px;}
+  body{font-family:"Inter","Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:13px;line-height:1.6;}
+  .side{position:fixed;left:0;top:0;bottom:0;width:236px;background:#fff;border-right:1px solid var(--line);
+    padding:22px 0 20px;overflow-y:auto;z-index:9;}
+  .side .brand{padding:0 20px 14px;border-bottom:1px solid var(--line-soft);}
+  .side .brand b{display:block;font-size:14px;letter-spacing:.8px;}
+  .side .brand span{display:block;margin-top:3px;font-size:11px;color:var(--sub2);letter-spacing:.4px;}
+  .side .lab{padding:16px 20px 8px;font-size:10.5px;letter-spacing:1.6px;color:var(--sub2);}
+  .arc{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;
+    padding:9px 14px 10px 17px;cursor:pointer;font-family:inherit;font-size:12px;color:var(--ink);line-height:1.45;}
+  .arc:hover{background:#f7f8f9;}
+  .arc.on{background:#f3f4f5;border-left-color:var(--ink);}
+  .arc b{display:block;font-size:12.5px;letter-spacing:.5px;font-variant-numeric:tabular-nums;}
+  .arc b em{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.5px;margin-left:5px;
+    padding:0 4px;border-radius:2px;background:#eceef0;color:#5c6068;vertical-align:1px;}
+  .arc b em.live{background:#111214;color:#fff;}
+  .arc span{display:block;margin-top:2px;font-size:10.5px;color:var(--sub2);}
+  .side .foot{padding:16px 20px 0;border-top:1px solid var(--line-soft);margin-top:14px;font-size:10.5px;color:var(--sub2);line-height:1.6;}
 
-  .head{padding-bottom:18px;border-bottom:1px solid var(--line);}
-  .head h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.5px;line-height:1.3;}
-  .head .meta{margin-top:8px;font-size:12px;letter-spacing:.4px;}
-  .head .meta .dot{display:inline-block;margin:0 10px;}
+  .page{margin-left:236px;max-width:1300px;padding:32px 34px 60px;}
 
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:15px 18px 14px;}
-  .kpi .kl{font-size:11.5px;letter-spacing:1px;}
-  .kpi .kv{margin-top:5px;font-size:29px;line-height:1.2;font-weight:700;letter-spacing:-.5px;}
+  .head{padding-bottom:16px;border-bottom:1px solid var(--line);}
+  .head h1{margin:0;font-size:25px;font-weight:700;letter-spacing:.5px;line-height:1.3;}
+  .head .meta{margin-top:7px;font-size:11.5px;letter-spacing:.4px;color:var(--sub);}
+  .head .meta .dot{display:inline-block;margin:0 9px;color:var(--sub2);}
+
+  .lede{margin-top:16px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--ink);
+    padding:13px 18px;font-size:13px;line-height:1.75;border-radius:3px;}
+  .lede b{font-weight:700;}
+  .lede .tag{font-size:10.5px;letter-spacing:1.2px;color:var(--sub2);display:block;margin-bottom:4px;}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:14px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:13px 16px 12px;}
+  .kpi .kl{font-size:11px;letter-spacing:.9px;color:var(--sub);}
+  .kpi .kv{margin-top:4px;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.5px;}
   .kpi .kv.early{color:var(--early-ink);}
-  .kpi .kv small{font-size:12.5px;font-weight:600;margin-left:4px;letter-spacing:0;}
-  .kpi .kn{margin-top:7px;font-size:11px;line-height:1.5;}
+  .kpi .kv.late{color:var(--late-ink);}
+  .kpi .kv small{font-size:12px;font-weight:600;margin-left:4px;letter-spacing:0;color:var(--sub);}
+  .kpi .kn{margin-top:6px;font-size:10.5px;line-height:1.5;color:var(--sub);}
 
-  .block{margin-top:32px;}
-  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:11px;}
-  .block-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:.6px;}
-  .block-head .note{font-size:11.5px;line-height:1.5;text-align:right;}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 22px 16px;}
+  .block{margin-top:30px;}
+  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px;}
+  .block-head h2{margin:0;font-size:16.5px;font-weight:700;letter-spacing:.6px;}
+  .block-head h2 i{font-style:normal;font-size:11px;font-weight:600;color:var(--sub2);letter-spacing:.5px;margin-left:8px;}
+  .block-head .note{font-size:11px;line-height:1.5;text-align:right;color:var(--sub);}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 20px 14px;}
+  .panel + .panel{margin-top:12px;}
 
-  /* 图例 */
-  .lg-legend{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:16px;font-size:11.5px;}
-  .lg{display:flex;align-items:center;gap:7px;}
-  .lg i{display:inline-block;border-radius:1px;}
+  .maprow{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:12px;align-items:start;}
+  .mapcard{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px 16px;}
+  .mapwrap{position:relative;}
+  .mapwrap svg{width:100%;height:auto;display:block;}
+  .st{stroke:#fff;stroke-width:1.1;cursor:pointer;}
+  .st.none{fill:var(--m-none);}
+  .lb{font-size:8.5px;font-weight:700;letter-spacing:.4px;fill:#2c3238;pointer-events:none;
+    text-anchor:middle;font-family:inherit;}
+  .lb-halo{paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-opacity:.9;}
+  .mlg{display:flex;flex-wrap:wrap;gap:13px;margin-top:10px;font-size:10.5px;color:var(--sub);}
+  .mlg span{display:inline-flex;align-items:center;gap:5px;}
+  .mlg i{width:11px;height:9px;border-radius:1px;display:inline-block;}
 
-  /* 播种早晚 */
-  .pg{--nm:118px;--v:76px;--t:90px;}
-  .pg-head,.pg-row{display:grid;grid-template-columns:var(--nm) 1fr var(--v) var(--v) var(--t);align-items:center;gap:16px;}
-  .pg-head{font-size:11px;letter-spacing:.6px;padding-bottom:7px;border-bottom:1px solid var(--line);}
+  .cards{background:#fff;border:1px solid var(--line);border-radius:4px;padding:0;}
+  .ctabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:8px 8px 6px;}
+  .ctab{background:#f7f8f9;border:0;border-radius:2px;padding:6px 2px;cursor:pointer;
+    font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--sub);}
+  .ctab.lv-hi{background:#f3dcda;color:#8f3b36;}
+  .ctab.lv-mid{background:#f8efe0;color:#8a6122;}
+  .ctab.lv-lo{background:#eef1f3;color:#5f666e;}
+  .ctab.lv-none{background:#f7f8f9;color:#7c838b;}
+  .ctab.c-good{background:#e3efe7;color:#2f6b4f;}
+  .ctab.c-fair{background:#edf4ee;color:#3f6b50;}
+  .ctab.c-weak{background:#f4efe3;color:#8a6a2f;}
+  .ctab.c-dry{background:#f5eade;color:#8a5b2c;}
+  .ctab.c-wet{background:#e9f0f7;color:#2f5c85;}
+  .ctab.c-bad{background:#f6e3e3;color:#954a48;}
+  .ctab.c-none{background:#f7f8f9;color:#7c838b;}
+  .ctab.on{box-shadow:inset 0 0 0 1.5px #111214;color:#111214;}
+  .ccard{padding:14px 16px 16px;border-left:3px solid var(--line);min-height:250px;}
+  .ccard.good{border-left-color:#8fae96;}
+  .ccard.fair{border-left-color:#c2d3c4;}
+  .ccard.weak{border-left-color:#e3d2ad;}
+  .ccard.dry{border-left-color:#d8bd93;}
+  .ccard.wet{border-left-color:#aec4d9;}
+  .ccard.bad{border-left-color:#d6a7a3;}
+  .ccard h3{margin:0;font-size:15px;font-weight:700;letter-spacing:.6px;}
+  .ccard h3 i{font-style:normal;font-size:11px;font-weight:400;color:var(--sub);margin-left:6px;letter-spacing:0;}
+  .ccard .rows{margin-top:9px;}
+  .ccard .r{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:5px 0;font-size:11.5px;line-height:1.55;
+    border-top:1px dotted var(--line);}
+  .ccard .r:first-child{border-top:0;}
+  .ccard .r k{color:var(--sub2);font-size:10.5px;letter-spacing:.4px;}
+  .ccard .r v{color:var(--ink);}
+  .ccard .verdict{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.6;color:#2f353c;}
+
+  .tw{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+  thead th{background:var(--head);font-weight:600;font-size:11px;letter-spacing:.4px;padding:7px 9px;
+    border-bottom:1px solid var(--line);white-space:nowrap;text-align:center;vertical-align:middle;}
+  thead tr.grp th{background:var(--head-soft);font-size:11.5px;font-weight:700;letter-spacing:1.1px;padding:7px 9px;}
+  thead th.grp-start,thead tr.grp th.grp-start{border-left:2px solid var(--line-strong);}
+  .th-sub{font-weight:400;font-size:10px;letter-spacing:0;color:var(--sub);margin-top:1px;}
+  tbody td{padding:7px 9px;border-bottom:1px solid var(--line-soft);text-align:right;
+    vertical-align:middle;font-size:12px;white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even) td{background:#fbfbfc;}
+  tbody tr.core td{background:#fcfbf8;}
+  tbody tr:hover td{background:#f2f3f5;}
+  td.lead,td.st2{text-align:left;font-weight:700;letter-spacing:.5px;font-size:12px;white-space:normal;}
+  td.st2{text-align:center;font-weight:600;}
+  td.st2 i{display:block;font-style:normal;font-size:9.5px;font-weight:400;color:#6b727a;letter-spacing:0;white-space:nowrap;}
+  td.grp-start{border-left:2px solid var(--line-strong);}
+  td.lt{text-align:left;white-space:normal;line-height:1.55;}
+  .dim{font-size:10.5px;font-weight:400;color:var(--sub);}
+  .star{font-style:normal;color:#c08a2e;margin-right:3px;font-size:10.5px;}
+
+  .grade{display:grid;grid-template-columns:58px 1fr 154px 60px;gap:12px;align-items:center;
+    padding:6px 0;border-bottom:1px solid var(--line-soft);}
+  .grade:last-child{border-bottom:none;}
+  .grade .g-nm{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-align:center;}
+  .gbar{display:flex;height:15px;border-radius:2px;overflow:hidden;background:#f4f5f6;}
+  .gbar div{height:100%;}
+  .grade .g-f{font-size:10.5px;color:var(--sub);text-align:right;line-height:1.5;}
+  .grade .g-y{font-size:10.5px;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums;}
+
+  .lv{font-size:10px;font-weight:700;letter-spacing:.3px;padding:1px 5px;border-radius:2px;display:inline-block;line-height:1.6;}
+  .lv.hi{background:#f3dcda;color:#8f3b36;}
+  .lv.mid{background:#f7ecd8;color:#8a6122;}
+  .lv.lo{background:#eef0f2;color:#5f666e;}
+  .lv.pend{background:#eceef0;color:#7c838b;font-weight:400;}
+  .lv.none{color:#c3c8ce;font-weight:400;background:none;}
+
+  .rtag{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:9.5px;font-weight:600;
+    letter-spacing:0;padding:0 4px;border-radius:2px;line-height:15px;white-space:nowrap;}
+  .rtag.heat{background:#f7eae9;color:#9a453f;}
+  .rtag.dryheat{background:#f8f0e5;color:#8c5f2c;}
+  .rtag.rain{background:#e9f0f7;color:#2f5c85;}
+  .rtag.waterlog{background:#e8f1f2;color:#3c6b72;}
+  .rtag.flood{background:#e6edf6;color:#28517e;}
+  .rtag.dry{background:#f7f0e2;color:#8a6a2f;}
+  .rtag.wet{background:#eaf0f3;color:#3f6472;}
+  .rtags{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+
+  .zones{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;}
+  .zone{background:#fff;border:1px solid var(--line);border-top:3px solid var(--line);border-radius:4px;padding:13px 14px 14px;}
+  .zone.z0{border-top-color:#a8763f;}
+  .zone.z1{border-top-color:#b1524c;}
+  .zone.z2{border-top-color:#3d6f9e;}
+  .zone.z3{border-top-color:#2f5f92;}
+  .zone.z4{border-top-color:#8c9099;}
+  .zone b{display:block;font-size:13px;letter-spacing:.7px;}
+  .zone .zs{margin-top:3px;font-size:10.5px;color:var(--sub2);letter-spacing:.3px;}
+  .zone .zr{margin-top:9px;font-size:11px;line-height:1.6;}
+  .zone .zr k{color:var(--sub2);font-size:10px;letter-spacing:.4px;display:block;}
+  .zone .zv{margin-top:8px;padding-top:8px;border-top:1px dotted var(--line);font-size:11px;line-height:1.6;color:#2f353c;}
+
+  .pg{--nm:120px;--v:74px;--t:88px;}
+  .pg-head,.pg-row{display:grid;grid-template-columns:var(--nm) 1fr var(--v) var(--v) var(--t);align-items:center;gap:14px;}
+  .pg-head{font-size:10.5px;letter-spacing:.5px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--sub);}
   .pg-head span:nth-child(n+3){text-align:right;}
-  .pg-row{padding:9px 0;border-bottom:1px solid var(--line-soft);}
+  .pg-row{padding:8px 0;border-bottom:1px solid var(--line-soft);}
   .pg-row:last-child{border-bottom:none;}
   .pg-row.core{background:#fcfbf8;}
-  .pg-row .nm{font-size:12px;font-weight:700;letter-spacing:.6px;line-height:1.25;}
-  .pg-row .nm i{display:block;font-style:normal;font-size:10px;font-weight:400;letter-spacing:0;color:#6b727a;margin-top:1px;}
-  .pg-row .v{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;}
-  .pg-row .tag{text-align:right;font-size:11.5px;letter-spacing:.3px;white-space:nowrap;}
-  .pg-row .tag i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;}
+  .pg-row .nm{font-size:11.5px;font-weight:700;letter-spacing:.5px;line-height:1.25;}
+  .pg-row .nm i{display:block;font-style:normal;font-size:9.5px;font-weight:400;letter-spacing:0;color:#6b727a;margin-top:1px;}
+  .pg-row .v{text-align:right;font-size:11.5px;font-variant-numeric:tabular-nums;}
+  .pg-row .tag{text-align:right;font-size:11px;letter-spacing:.3px;white-space:nowrap;}
+  .pg-row .tag i{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:5px;vertical-align:1px;}
   .pg-row .tag.early{color:var(--early-ink);font-weight:700;}
   .pg-row .tag.early i{background:var(--early);}
   .pg-row .tag.late{color:var(--late-ink);font-weight:700;}
   .pg-row .tag.late i{background:var(--late);}
   .pg-row .tag.neutral{color:var(--neutral);}
   .pg-row .tag.neutral i{background:var(--neutral);}
-  .tr{position:relative;height:38px;}
+  .tr{position:relative;height:34px;}
   .tr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);}
   .bar{position:absolute;left:0;border-radius:1px;}
-  .bar.act{top:2px;height:8px;background:var(--bar-soft);}
-  .bar.fc{top:14px;height:11px;background:var(--bar-strong);}
-  .bar.md{top:29px;height:4px;background:var(--bar-mid);}
-  .pg-foot{margin-top:11px;font-size:11px;line-height:1.6;}
-  .star{font-style:normal;color:#c08a2e;margin-right:3px;font-size:11px;}
-  /* 核心州名称旁的风险指示标签 */
-  .rtags{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
-  .rtag{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:9.5px;font-weight:600;
-    letter-spacing:0;padding:0 4px;border-radius:2px;line-height:15px;white-space:nowrap;}
-  .rtag svg{width:9px;height:9px;display:block;}
-  .rtag.heat{background:#f7eae9;color:#9a453f;}
-  .rtag.dryheat{background:#f8f0e5;color:#8c5f2c;}
-  .rtag.rain{background:#e9f0f7;color:#2f5c85;}
-  .rtag.waterlog{background:#e8f1f2;color:#3c6b72;}
-  .rtag.flood{background:#e6edf6;color:#28517e;}
-  .rzx{font-style:normal;font-size:9.5px;font-weight:600;color:#8a8f98;line-height:15px;}
+  .bar.act{top:2px;height:7px;background:var(--bar-soft);}
+  .bar.fc{top:13px;height:10px;background:var(--bar-strong);}
+  .bar.md{top:26px;height:3px;background:var(--bar-mid);}
 
-  /* 物候堆叠条 */
-  .stack-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;letter-spacing:.5px;margin-bottom:10px;}
-  .stack-top .stack-tot{font-size:11px;color:var(--sub);}
-  .stack-wrap{position:relative;padding-top:30px;}
-  .stack{display:flex;width:100%;height:44px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#f7f8f9;}
-  .seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;}
+  .stack-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.4px;margin-bottom:8px;color:var(--sub);}
+  .stack-wrap{position:relative;padding-top:26px;}
+  .stack{display:flex;width:100%;height:40px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#f7f8f9;}
+  .seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;}
   .seg + .seg{border-left:1px solid rgba(255,255,255,.55);}
   .rf{position:absolute;top:0;bottom:0;border-left:1.5px dashed #8b939c;z-index:2;pointer-events:none;}
-  .rf:after{content:"";position:absolute;left:-4px;bottom:-4px;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:5px solid #8b939c;}
-  .rf b{position:absolute;top:0;font-size:10.5px;font-weight:600;color:#3f454c;background:var(--card);padding:0 5px;line-height:16px;white-space:nowrap;}
-  .gb-foot{margin-top:12px;font-size:11px;line-height:1.6;}
+  .rf b{position:absolute;top:0;font-size:10px;font-weight:600;color:#3f454c;background:var(--card);padding:0 4px;line-height:15px;white-space:nowrap;}
+  .lg-legend{display:flex;flex-wrap:wrap;gap:15px;margin-bottom:12px;font-size:10.5px;color:var(--sub);}
+  .lg{display:flex;align-items:center;gap:6px;}
+  .lg i{display:inline-block;border-radius:1px;}
 
-  /* 表格 */
-  .tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow-x:auto;}
-  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
-  thead th{
-    background:var(--head);font-weight:600;font-size:11.5px;letter-spacing:.4px;
-    padding:7px 10px;border-bottom:1px solid var(--line);
-    white-space:nowrap;text-align:center;vertical-align:middle;
-  }
-  thead tr.grp th{
-    background:var(--head-soft);font-size:12px;font-weight:700;letter-spacing:1.2px;
-    padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;
-  }
-  thead th.grp-start,thead tr.grp th.grp-start{border-left:2px solid var(--line-strong);}
-  .th-sub{font-weight:400;font-size:10.5px;letter-spacing:0;color:var(--sub);margin-top:1px;}
-  tbody td{
-    padding:8px 10px;border-bottom:1px solid var(--line-soft);
-    text-align:right;vertical-align:middle;font-size:12.5px;white-space:nowrap;
-  }
-  tbody tr:last-child td{border-bottom:none;}
-  tbody tr:nth-child(even) td{background:#fbfbfc;}
-  tbody tr.core td{background:#fcfbf8;}
-  tbody tr:hover td{background:#f2f3f5;}
-  td.lead{text-align:left;font-weight:700;letter-spacing:.6px;font-size:12.5px;white-space:normal;}
-  td.state{text-align:center;font-size:12px;font-weight:600;letter-spacing:.5px;line-height:1.3;}
-  td.state i.cn{display:block;font-style:normal;font-size:10px;font-weight:400;letter-spacing:0;color:#6b727a;}
-  td.grp-start{border-left:2px solid var(--line-strong);}
-  .em{font-weight:700;font-size:13.5px;}
-  .dim{font-size:11px;font-weight:400;color:var(--sub);}
-  td.judge{text-align:left;white-space:normal;min-width:230px;padding-left:12px;}
-  .jd{font-size:12.5px;line-height:1.5;}
-  .jd b{font-size:13.5px;font-weight:700;letter-spacing:.3px;}
-  .jd .vs{margin-left:8px;font-size:11.5px;}
-  .jd-m{margin-top:3px;font-size:11px;line-height:1.55;letter-spacing:.2px;}
-  .foot{margin-top:13px;font-size:11px;line-height:1.7;}
+  .empty{background:#fff;border:1px dashed #d5d9dd;border-radius:4px;padding:16px 18px;
+    font-size:11.5px;color:var(--sub);line-height:1.6;}
+  .empty b{color:var(--ink);font-size:12px;}
+  .foot{margin-top:11px;font-size:10.5px;line-height:1.7;color:var(--sub);}
+  .hint{font-size:10.5px;color:var(--sub2);line-height:1.6;margin-top:8px;}
 
-  /* 灾害预测 */
-  .hz-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:4px 8px 2px;}
-  .rz{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.4px;}
-  .rz-ico{display:inline-flex;width:15px;height:15px;}
-  .rz-ico svg{width:15px;height:15px;display:block;}
-  .rz.heat{color:var(--r-heat);}
-  .rz.dryheat{color:var(--r-dry);}
-  .rz.rain{color:var(--r-rain);}
-  .rz.waterlog{color:var(--r-water);}
-  .rz.flood{color:var(--r-flood);}
-  .rz-note{margin-top:2px;font-size:10.5px;color:#6b727a;letter-spacing:0;}
-  td.hz-name{text-align:left;min-width:152px;padding:10px 10px 10px 12px;vertical-align:top;border-left:3px solid transparent;}
-  td.hz-name.heat{border-left-color:var(--r-heat);}
-  td.hz-name.dryheat{border-left-color:var(--r-dry);}
-  td.hz-name.rain{border-left-color:var(--r-rain);}
-  td.hz-name.waterlog{border-left-color:var(--r-water);}
-  td.hz-name.flood{border-left-color:var(--r-flood);}
-  td.hz-cell{vertical-align:top;text-align:left;padding:9px 10px;}
-  .hz-n{font-size:15px;font-weight:700;line-height:1.2;letter-spacing:-.2px;}
-  .hz-n span{font-size:10px;font-weight:400;margin-left:2px;color:#6b727a;}
-  .hz-n.dim0{color:#b9bfc6;font-weight:400;}
-  .chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
-  .chip{font-style:normal;font-size:10px;letter-spacing:.3px;padding:1px 4px;border-radius:2px;line-height:1.5;font-weight:600;}
-  .chip.heat{background:#f7eae9;color:#9a453f;}
-  .chip.dryheat{background:#f8f0e5;color:#8c5f2c;}
-  .chip.rain{background:#e9f0f7;color:#2f5c85;}
-  .chip.waterlog{background:#e8f1f2;color:#3c6b72;}
-  .chip.flood{background:#e6edf6;color:#28517e;}
-
-  @media (max-width:1100px){ .kpis{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:900px){
-    .page{padding:26px 16px 40px;}
-    .head h1{font-size:21px;}
-    .block-head{flex-direction:column;align-items:flex-start;gap:4px;}
-    .block-head .note{text-align:left;}
-    .pg{--nm:92px;--v:62px;--t:78px;}
+  @media (max-width:1240px){ .zones{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:1080px){
+    .side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);
+      display:flex;flex-wrap:wrap;gap:0;padding:10px;}
+    .side .brand,.side .foot{width:100%;border:0;padding:6px 10px;}
+    .side .lab{width:100%;padding:4px 10px;}
+    .arc{width:auto;border-left:0;border-top:3px solid transparent;padding:6px 12px;}
+    .arc.on{border-left:0;border-top-color:var(--ink);}
+    .page{margin-left:0;padding:24px 18px 44px;}
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .maprow{grid-template-columns:1fr;}
+    .zones{grid-template-columns:repeat(2,1fr);}
   }
 </style>
 </head>
 <body>
-<div class="page">
+<aside class="side">
+  <div class="brand">
+    <b>巴西大豆监测</b>
+    <span>2026/27 作季 · 周度监测</span>
+  </div>
+  <div class="lab">历史档案</div>
+  <div id="arch"></div>
+  <div class="foot">每期为一档回测：同口径、同版式重放。首页默认最新一期。</div>
+</aside>
 
+<div class="page">
   <header class="head">
-    <h1>巴西大豆 · 播种与物候进度</h1>
-    <div class="meta">
-      <span>预测日期 2026-12-04</span><span class="dot">｜</span>
-      <span>单位：播种进度（%）、物候进度（占已播面积 %）</span><span class="dot">｜</span>
-      <span>官方口径：CONAB 11/27 周报（21-11 a 27-11）</span>
-    </div>
+    <h1 id="h-title">巴西大豆 · 监测与预测周报</h1>
+    <div class="meta" id="h-meta"></div>
   </header>
 
-  <section class="block" style="margin-top:22px;">
-    <div class="block-head">
-      <h2>灾害预测：未来 1、3、5、7、14 天</h2>
-      <div class="note">正式预报 2026-12-04 10:30 UTC ｜ 累计窗口自同一有效起点起算</div>
-    </div>
-    <div class="hz-card" style="overflow-x:auto">
-      <table id="tb-hazard"></table>
-    </div>
-    <div class="foot">
-      强降水及积水：按官方预警的市镇和有效期跟踪低洼地块排水与田间通行。干旱及干热：跟踪降雨能否补充根区水分，河段上涨需对照当地河站水位。<br>
-      集合支持下界为达到上游作区暴露门槛的成员比例下界；长窗口内可只在部分日期触发。
-    </div>
-  </section>
-
+  <div class="lede" id="lede"></div>
   <div class="kpis" id="kpis"></div>
 
   <section class="block">
     <div class="block-head">
-      <h2>播种早晚：12 州进度</h2>
-      <div class="note">三条分别为 11/27 官方、12/4 预测 A、官方五年同期</div>
+      <h2>① 州级风险与长势地图<i>主视图</i></h2>
+      <div class="note" id="n-map"></div>
+    </div>
+    <div class="maprow">
+      <div class="mapcard">
+        <div class="mapwrap" id="map"></div>
+        <div class="mlg" id="map-legend"></div>
+      </div>
+      <div class="cards">
+        <div class="ctabs" id="ctabs"></div>
+        <div class="ccard" id="ccard"></div>
+      </div>
+    </div>
+    <div class="foot" id="f-map"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>② 长势与优良率<i>四指数 · 三级占比 · 同比</i></h2>
+      <div class="note" id="n-vigor"></div>
+    </div>
+    <div id="vigor-zone"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>③ 灾害 × 物候耦合<i>灾种 × 阶段 → 州 → 历史关联</i></h2>
+      <div class="note" id="n-couple"></div>
+    </div>
+    <div id="couple-zone"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>④ 分区指标路由<i>北旱 / 中西高温 / 南涝</i></h2>
+    </div>
+    <div class="zones" id="zones"></div>
+    <div class="foot" id="f-zones"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>⑤ 病虫害<i>锈病登记 · 湿润适宜度</i></h2>
+      <div class="note" id="n-rust"></div>
+    </div>
+    <div id="rust-zone"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>⑥ 播种与物候</h2>
+      <div class="note" id="n-sow"></div>
     </div>
     <div class="panel pg" id="progress"></div>
+    <div class="tw" style="margin-top:12px"><table id="tb-sowing"></table></div>
+    <div class="panel" style="margin-top:12px" id="pheno-stack"></div>
+    <div class="foot" id="f-sow"></div>
   </section>
 
   <section class="block">
     <div class="block-head">
-      <h2>播种进度</h2>
-      <div class="note">12 州 ｜ A 以 11/27 CONAB 为基线 ｜ B 在同一气象基线上加入 Sentinel-2 特征，优先 BR36</div>
+      <h2>⑦ 数据可信度<i>覆盖率 · 时效 · 模式分歧 · 缺测</i></h2>
     </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr class="grp">
-            <th rowspan="2" style="width:82px;">州</th>
-            <th colspan="5" class="grp-start">预测 · 12/4 CONAB</th>
-            <th colspan="4" class="grp-start">回看 · 11/27 CONAB</th>
-          </tr>
-          <tr>
-            <th class="grp-start" style="width:82px;">A · 无遥感</th>
-            <th style="width:82px;">B · 遥感融合</th>
-            <th style="width:64px;">B − A</th>
-            <th style="width:96px;">官方五年同期 / 官方差值</th>
-            <th style="width:232px;">综合判断</th>
-            <th class="grp-start" style="width:92px;">上期预测 · 目标 11/30</th>
-            <th style="width:82px;">11/27 官方</th>
-            <th style="width:70px;">周增量</th>
-            <th style="width:66px;">误差</th>
-          </tr>
-        </thead>
-        <tbody id="tb-sowing"></tbody>
-      </table>
-    </div>
-    <div class="foot">★ 重点监测核心州（MT / PR / RS / GO / MS / MG）｜ 遥感数据截至 12-02 ｜ SC 州 BR36 与 BR100 最近有效观测均为 2026-11-16，质控后有效面积为零（云 / 无数据 / 饱和），B 值不给出。</div>
+    <div id="conf-zone"></div>
   </section>
-
-  <section class="block">
-    <div class="block-head">
-      <h2>物候进度</h2>
-      <div class="note">占全国已播面积比例 ｜ 11/27 官方</div>
-    </div>
-    <div class="panel" id="pheno-stack"></div>
-
-    <div class="tbl-wrap" style="margin-top:14px;">
-      <table>
-        <thead>
-          <tr class="grp">
-            <th rowspan="2" style="width:112px;">物候阶段</th>
-            <th colspan="3" class="grp-start">官方 · 11/27</th>
-            <th colspan="2" class="grp-start">历史五年</th>
-          </tr>
-          <tr>
-            <th class="grp-start" style="width:100px;">11/27 官方</th>
-            <th style="width:110px;">上期预测 · 11/30</th>
-            <th style="width:72px;">误差</th>
-            <th class="grp-start" style="width:104px;">同期均值</th>
-            <th style="width:82px;">较同期</th>
-          </tr>
-        </thead>
-        <tbody id="tb-pheno"></tbody>
-      </table>
-    </div>
-  </section>
-
 </div>
 <script>
-/* 巴西大豆 · 播种与物候进度 —— 页面脚本
-   本期口径：预测日 2026-12-04，官方周报 11/27（CONAB 21-11 a 27-11）
-   数据内嵌，不依赖外部文件 */
-
-const CN = {
-  MT:"马托格罗索", PR:"帕拉纳", RS:"南里奥格兰德", GO:"戈亚斯",
-  MS:"南马托格罗索", MG:"米纳斯吉拉斯", BA:"巴伊亚", MA:"马拉尼昂",
-  PI:"皮奥伊", SC:"圣卡塔琳娜", SP:"圣保罗", TO:"托坎廷斯"
-};
-/* 6 个核心州：置顶并标 ★ */
+const GEO={W:620.0,H:602.1,states:{"AC":["5.7,192.5 19.8,199.0 54.0,206.9 109.7,234.6 103.5,239.9 98.1,241.4 93.6,246.6 88.5,246.0 85.7,250.4 81.2,252.7 68.1,249.9 60.4,249.8 54.8,252.1 51.6,250.0 50.2,251.1 50.2,232.9 52.1,226.8 41.4,235.1 27.0,235.6 27.4,232.5 24.3,227.8 11.6,226.5 15.7,220.0 10.4,214.3 10.6,212.1 6.8,210.1 3.3,203.3 4.6,201.3 0.0,197.9 0.4,194.7 4.3,194.0 2.8,191.1 5.7,192.5"],"AL":["574.2,217.5 578.5,218.5 578.4,219.9 560.4,243.4 551.4,235.3 532.9,225.3 540.0,218.0 540.9,220.1 544.0,219.7 552.0,226.1 553.3,224.3 557.2,225.5 562.9,222.8 565.3,218.9 574.2,217.5"],"AM":["99.3,50.0 102.7,54.6 102.9,63.3 106.3,62.3 114.3,69.7 125.3,65.8 125.9,71.3 129.1,67.0 131.3,67.1 132.5,63.5 136.8,61.0 137.8,62.4 143.0,57.8 143.9,60.3 147.5,56.4 149.0,50.8 153.9,50.2 158.3,47.2 161.7,47.8 163.5,50.2 168.2,51.4 166.7,56.8 172.1,66.3 170.8,73.5 175.9,86.4 174.4,91.3 171.1,93.0 178.1,98.6 180.3,102.9 186.5,105.7 184.4,102.8 184.9,95.8 186.7,91.6 190.4,89.0 194.8,89.9 198.6,95.1 203.9,92.5 202.6,89.2 208.0,77.3 225.0,77.3 225.3,86.6 233.5,99.0 235.9,100.3 238.1,98.4 238.9,103.0 247.4,107.9 250.8,107.9 252.7,110.8 257.2,112.5 258.0,115.5 266.7,112.6 261.2,118.7 234.4,181.1 231.2,184.7 236.3,194.8 232.6,202.3 234.0,206.7 232.4,216.8 184.9,217.1 183.0,215.4 178.9,218.3 166.1,204.6 154.6,204.3 152.3,209.7 149.7,209.9 150.0,213.6 147.0,215.9 146.7,219.6 136.4,220.1 132.5,226.9 130.3,224.2 127.3,225.1 127.5,227.4 125.1,226.6 122.2,229.2 119.5,226.6 113.0,226.5 111.6,230.0 107.1,232.8 78.4,220.2 54.0,206.9 19.8,199.0 2.8,191.1 5.1,185.7 12.7,181.6 11.2,174.4 15.3,168.6 17.5,160.2 31.4,151.0 45.4,149.0 49.7,145.0 54.6,145.3 56.5,148.7 60.0,147.7 68.5,98.8 65.0,92.9 65.2,89.1 58.6,84.2 58.8,72.7 67.2,70.0 69.0,71.9 72.7,71.3 70.4,64.9 61.8,64.6 61.8,54.8 87.0,54.6 85.3,53.1 86.2,51.1 90.2,53.1 98.1,46.7 99.3,50.0"],"AP":["339.9,19.5 347.1,48.3 350.9,47.4 354.0,53.5 358.7,55.0 359.1,62.9 356.2,70.5 351.5,71.7 347.6,78.5 339.4,83.2 332.5,93.4 332.2,97.8 326.7,100.4 321.4,97.5 320.0,90.4 318.2,90.4 317.5,86.0 313.8,83.5 310.2,75.4 311.3,70.8 306.7,67.0 306.5,62.2 296.7,58.4 293.3,54.5 286.8,53.9 284.9,43.9 287.7,43.6 291.4,47.2 298.3,46.9 301.4,44.6 304.8,46.5 307.8,45.0 308.9,47.9 313.7,47.9 319.5,42.5 322.8,32.4 333.0,18.9 334.5,13.1 339.9,19.5"],"BA":["517.2,213.5 518.0,215.7 524.5,217.0 526.4,219.8 528.2,217.5 529.2,220.2 532.0,220.5 533.4,226.7 536.4,227.9 536.4,234.3 538.9,235.6 540.3,240.7 538.5,242.2 539.2,246.3 533.2,246.6 533.0,249.8 539.2,259.0 546.2,257.9 535.7,276.3 531.2,281.2 527.2,280.9 522.0,286.3 523.2,291.8 521.5,293.4 522.6,296.4 520.5,308.2 523.6,326.0 518.3,346.2 519.5,354.2 513.0,360.5 511.5,364.4 503.3,358.8 503.3,355.0 497.3,349.9 499.3,341.8 502.4,342.1 502.5,337.1 504.2,337.2 508.7,330.0 503.2,325.2 498.2,325.2 494.4,322.8 486.8,324.3 486.4,320.5 479.8,314.3 475.4,315.6 459.3,307.4 454.0,309.9 448.7,307.4 450.2,302.6 443.8,300.9 416.0,316.9 417.7,312.2 416.9,303.8 418.6,302.8 413.2,298.9 414.8,291.0 413.6,288.5 416.6,286.2 412.5,286.6 412.4,283.4 415.5,280.6 412.6,281.1 413.0,275.5 414.9,273.9 411.9,271.7 411.2,267.1 414.6,265.0 411.6,264.5 412.5,260.8 415.9,260.9 410.0,259.0 408.0,255.5 414.0,245.6 419.7,242.3 423.1,237.3 428.4,248.3 433.1,250.0 438.4,245.3 442.0,244.1 445.0,245.4 452.0,235.7 449.2,228.6 454.7,224.3 457.7,226.7 462.3,226.5 465.4,229.7 473.2,224.7 479.2,223.9 486.0,215.7 490.0,215.6 496.7,222.6 495.0,227.2 497.3,227.6 501.6,225.7 502.9,221.1 507.2,220.9 508.2,217.6 511.4,216.9 511.2,215.0 517.2,213.5"],"CE":["506.3,125.1 529.4,138.5 536.2,146.8 547.6,155.9 541.8,157.3 534.0,173.1 527.8,178.2 527.3,186.0 525.0,189.2 528.4,193.9 522.0,202.4 520.1,202.6 511.6,194.1 498.4,195.4 501.1,186.3 495.7,184.0 493.1,174.5 492.8,161.3 488.0,156.5 490.3,145.7 490.0,143.7 487.9,143.6 488.1,138.6 485.4,133.3 487.9,129.0 486.9,126.4 499.1,124.3 506.3,125.1"],"ES":["495.8,402.9 492.3,410.0 481.0,407.3 481.1,403.4 478.6,401.7 478.9,395.7 480.4,393.1 486.0,392.8 489.2,384.9 492.5,381.8 491.4,374.1 488.1,372.2 492.9,371.6 489.3,363.8 490.9,361.6 495.1,361.5 493.4,358.6 496.1,359.4 498.7,357.4 511.6,364.2 511.2,379.2 509.5,384.5 504.5,389.1 500.3,399.7 495.8,402.9"],"GO":["355.2,272.8 353.2,279.4 367.0,286.1 370.7,278.7 372.8,281.3 374.7,279.0 378.4,282.8 378.6,286.8 379.8,283.9 380.8,286.4 384.8,284.2 384.9,286.6 390.0,286.7 392.2,289.1 392.8,283.5 395.9,286.4 406.0,281.4 410.4,281.5 411.0,279.2 411.8,281.8 415.5,280.6 412.4,283.4 413.0,287.3 416.6,286.2 413.6,288.5 414.8,291.0 413.2,298.9 418.6,302.8 416.9,303.8 415.9,311.8 412.9,311.7 409.7,308.2 409.7,313.6 403.4,313.7 404.7,317.7 403.0,321.3 405.1,326.4 397.5,328.8 397.6,321.9 396.1,320.5 384.4,320.5 383.2,329.0 397.7,329.1 395.4,335.9 400.4,343.3 394.2,350.6 398.3,353.0 396.7,356.4 398.1,360.0 388.0,366.8 383.5,364.2 373.4,363.8 366.8,369.0 364.5,366.7 360.8,369.0 352.9,369.8 349.5,376.0 345.4,379.0 345.0,382.2 321.1,369.7 314.1,368.9 313.4,367.4 316.4,364.4 311.3,363.8 311.8,358.9 309.2,351.8 312.7,341.4 318.4,336.4 317.6,332.9 324.0,326.6 329.5,325.5 334.7,313.8 341.4,311.5 345.1,298.7 344.6,293.2 348.5,286.7 350.4,277.4 355.2,272.8"],"MA":["401.8,220.0 405.1,210.9 409.1,209.7 410.2,205.8 408.2,203.2 401.6,205.6 393.5,196.1 394.8,193.9 391.1,192.4 394.4,189.0 396.6,178.1 394.8,166.6 389.1,162.5 381.9,161.1 376.1,163.9 393.2,151.6 401.0,140.8 401.7,136.3 408.6,125.2 407.3,122.9 411.0,120.4 410.7,115.9 413.0,114.5 414.0,109.6 412.3,108.6 414.9,107.2 414.9,100.2 417.7,97.5 417.9,100.4 419.5,97.5 419.3,101.1 421.9,98.9 421.4,103.0 423.4,100.7 424.3,103.1 426.0,101.2 425.5,105.1 427.3,101.7 426.8,108.1 430.6,102.3 430.9,104.8 434.8,103.2 433.6,106.2 437.4,106.4 434.8,109.3 438.1,108.2 437.5,110.0 439.1,109.7 438.0,110.6 439.7,111.3 442.1,119.9 446.6,118.3 445.5,119.4 447.6,119.6 447.3,121.0 452.7,115.6 454.6,117.9 459.1,117.9 469.6,123.2 479.4,123.3 479.8,127.1 477.7,130.5 473.7,134.3 469.4,134.5 462.0,146.7 464.1,150.5 462.6,155.2 464.9,161.3 460.4,168.2 460.8,174.7 464.4,179.1 463.1,184.2 455.6,186.9 451.2,184.7 446.5,185.6 436.7,195.4 425.3,199.7 420.7,214.2 417.3,219.1 420.4,227.6 418.0,239.6 411.7,238.2 407.5,231.5 408.8,227.7 405.8,226.5 401.8,220.0","432.5,102.1 434.4,101.9 432.5,102.1","422.0,101.4 422.9,98.5 422.0,101.4"],"MG":["443.9,301.1 450.2,302.6 448.7,307.4 454.0,309.9 459.3,307.4 475.4,315.6 479.8,314.3 486.4,320.5 486.8,324.3 496.1,323.1 507.8,328.2 507.8,332.6 502.5,337.1 502.4,342.1 499.3,341.8 497.3,349.9 504.0,356.8 503.3,358.8 498.7,357.4 496.1,359.4 493.4,358.6 495.1,361.5 490.9,361.6 489.3,363.8 492.9,371.6 488.1,372.2 491.4,374.1 492.5,381.6 489.2,384.9 486.0,392.8 480.4,393.1 479.1,395.0 479.6,399.9 477.1,404.4 474.5,405.0 475.6,405.9 471.3,414.9 472.7,416.4 460.8,422.2 458.2,420.9 450.5,421.7 426.2,430.8 421.4,429.7 420.3,434.0 412.0,434.7 412.2,432.5 410.1,431.6 411.1,429.1 406.4,425.5 408.2,422.9 406.4,422.0 408.0,420.9 406.9,418.3 409.6,412.6 407.3,410.9 402.1,411.9 398.7,403.6 400.8,399.9 397.9,396.9 398.4,392.5 395.3,389.4 389.5,389.8 388.9,391.8 383.8,390.4 383.7,392.1 375.1,392.4 374.0,396.7 372.6,392.5 369.2,394.6 368.7,389.5 364.2,388.5 359.2,389.1 350.5,386.5 342.6,391.2 342.1,385.1 352.9,369.8 360.8,369.0 364.5,366.7 366.8,369.0 373.4,363.8 383.5,364.2 388.0,366.8 398.1,360.0 396.7,356.4 398.3,353.0 394.9,351.7 394.2,349.6 400.4,343.3 395.5,335.4 397.8,328.5 405.1,326.4 403.0,321.3 404.7,317.7 403.4,313.7 409.7,313.6 409.7,308.2 412.9,311.7 417.1,311.3 416.0,316.9 430.8,308.9 438.6,302.6 443.9,301.1"],"MS":["299.8,357.9 311.8,359.7 311.8,364.4 316.4,364.4 313.4,367.4 314.1,368.9 319.8,369.2 327.5,374.2 341.8,379.6 343.8,383.1 342.0,385.7 342.6,391.4 333.9,399.7 333.4,404.3 329.6,407.5 329.7,410.8 326.6,413.3 326.6,416.4 321.7,423.0 303.8,435.5 302.0,441.1 298.2,443.3 296.0,451.4 293.7,452.7 287.9,448.7 277.9,451.6 275.0,445.9 273.9,430.9 270.4,425.2 265.0,425.1 262.3,421.9 255.6,425.4 238.4,422.2 241.0,404.5 239.4,403.8 240.4,401.4 238.5,400.7 235.8,392.6 240.4,389.5 236.4,386.2 242.9,374.7 241.8,372.9 244.9,362.8 246.5,362.6 241.4,352.3 246.5,357.6 252.6,354.9 257.2,348.4 261.5,348.7 266.4,346.2 281.1,353.7 289.3,350.9 293.4,353.8 296.8,353.1 302.3,347.2 302.3,353.9 299.6,355.2 299.8,357.9"],"MT":["203.1,286.5 207.2,280.3 207.5,276.0 211.9,271.7 206.9,264.0 206.8,260.2 209.7,257.2 208.9,252.9 203.3,252.7 201.7,250.9 185.4,250.8 186.7,242.1 184.7,238.0 186.5,229.9 184.2,224.3 185.8,224.0 186.6,218.9 184.9,217.1 232.1,217.0 234.0,206.7 232.6,202.3 236.3,194.7 243.6,208.1 244.4,216.4 250.4,219.1 256.8,226.4 354.2,233.2 348.6,245.8 346.5,257.8 348.3,273.1 347.0,275.9 350.1,280.1 344.6,293.2 345.1,298.7 341.4,311.5 334.7,313.8 329.5,325.5 324.0,326.6 317.6,332.9 318.3,336.7 312.7,341.4 309.6,348.2 309.2,354.3 311.8,359.7 298.7,357.9 300.1,354.5 302.3,353.9 302.3,347.2 296.7,353.2 292.9,353.8 289.3,350.9 281.1,353.7 266.4,346.2 261.5,348.7 257.2,348.4 252.6,354.9 246.5,357.6 242.4,351.8 237.7,351.2 232.4,346.5 231.3,339.1 233.5,332.3 206.0,332.3 205.0,320.1 200.1,314.4 204.9,314.3 204.5,306.9 201.2,300.3 202.8,297.1 201.6,294.2 197.8,292.4 202.7,288.9 203.1,286.5"],"PA":["403.0,92.7 402.9,94.6 404.6,92.7 406.1,95.5 407.7,93.5 407.1,96.4 410.8,94.6 410.8,97.8 411.4,96.6 412.6,98.1 414.3,95.1 413.1,99.4 414.6,96.6 414.6,99.2 416.1,97.0 414.9,107.2 412.3,108.6 414.0,109.6 413.0,114.5 410.7,115.9 411.0,120.4 407.3,122.9 408.6,125.2 401.7,136.3 401.0,140.8 393.6,151.1 376.1,163.9 381.6,164.6 385.3,167.8 383.0,170.1 383.9,173.1 380.9,176.6 381.7,179.8 378.2,180.9 377.5,184.1 369.3,188.2 369.7,193.0 366.7,197.7 370.2,201.7 369.2,207.8 363.6,217.7 357.0,224.7 354.2,233.2 256.9,226.5 250.4,219.1 244.4,216.4 243.6,208.1 231.2,184.7 234.4,181.1 261.2,118.7 266.7,112.6 258.0,115.5 257.2,112.5 252.7,110.8 250.8,107.9 247.4,107.9 238.9,103.0 238.1,98.4 235.9,100.3 231.9,97.2 225.3,86.6 225.0,62.4 230.9,61.8 230.7,58.8 233.5,56.7 238.3,58.1 238.5,55.7 245.2,55.1 248.7,50.5 251.9,50.0 256.3,52.7 261.4,51.1 268.8,52.9 269.6,49.8 266.1,46.4 268.5,42.3 277.3,44.0 283.7,41.5 286.6,47.3 286.8,53.9 293.3,54.5 296.7,58.4 306.5,62.2 306.7,67.0 311.3,70.8 310.2,75.4 313.8,83.5 317.5,86.0 318.2,90.4 320.0,90.4 321.4,97.5 326.3,100.2 332.2,97.8 332.5,93.4 339.4,83.2 347.6,78.5 351.1,72.1 355.2,70.4 356.6,76.1 362.4,75.7 366.5,81.1 373.5,84.8 381.2,85.3 380.3,89.0 387.5,92.2 388.9,89.9 389.7,91.8 391.8,89.6 395.0,93.1 395.6,90.4 399.9,91.6 399.7,93.3 400.9,91.5 401.4,93.8 403.0,92.7"],"PB":["547.9,174.4 549.0,176.3 545.7,179.2 544.1,184.9 547.1,184.6 547.8,186.6 553.8,185.2 555.5,189.1 558.7,186.4 558.4,183.2 559.7,183.6 558.3,180.8 560.3,178.4 566.5,181.4 581.6,181.4 584.2,191.7 583.7,197.8 579.9,195.5 574.0,196.2 573.2,199.4 559.9,201.9 556.8,206.5 551.4,209.4 548.4,204.2 546.0,204.4 549.0,201.4 548.8,198.3 551.5,196.8 547.8,193.6 535.3,202.1 532.1,202.1 531.1,199.8 527.6,201.0 525.7,198.7 528.4,193.9 525.0,189.2 527.3,186.0 528.7,180.2 527.4,179.9 529.6,179.0 534.7,182.0 540.1,176.9 547.9,174.4"],"PE":["548.7,194.1 551.5,196.8 548.8,198.3 549.0,201.4 546.0,204.4 548.4,204.2 551.4,209.4 556.8,206.5 559.9,201.9 573.2,199.4 574.0,196.2 579.9,195.5 583.5,197.7 583.5,204.9 578.8,218.9 567.8,217.9 564.3,219.5 562.9,222.8 557.2,225.5 553.3,224.3 552.0,226.1 544.0,219.7 540.9,220.1 540.0,218.0 532.9,225.3 532.0,220.5 529.2,220.2 529.3,217.9 526.9,220.0 524.5,217.0 518.2,215.7 515.8,213.0 508.2,217.6 507.2,220.9 502.9,221.1 501.6,225.7 497.3,227.6 495.0,227.2 496.7,222.6 492.9,217.7 486.4,215.7 497.8,206.9 498.5,202.2 496.6,201.1 496.0,196.6 498.4,195.4 511.6,194.1 520.1,202.6 525.7,198.9 527.6,201.0 531.1,199.8 532.1,202.1 535.3,202.1 543.9,195.0 548.7,194.1"],"PI":["480.7,124.6 487.9,127.7 485.4,133.3 488.1,138.6 487.9,143.6 490.0,143.7 490.3,145.7 488.0,156.5 492.8,161.3 493.1,174.5 495.7,184.0 501.1,186.3 498.4,195.4 496.0,196.6 496.6,201.1 498.5,202.2 497.8,206.9 486.0,215.7 479.2,223.9 473.2,224.7 465.4,229.7 462.3,226.5 457.7,226.7 454.7,224.3 449.2,228.6 452.0,235.7 445.0,245.4 442.0,244.1 438.4,245.3 433.1,250.0 428.4,248.3 425.6,245.2 426.2,242.5 423.4,237.5 420.2,239.8 417.8,239.0 420.4,227.6 417.3,219.1 420.7,214.2 424.7,200.9 427.0,198.3 436.7,195.4 446.2,185.8 451.2,184.7 455.6,186.9 463.1,184.2 464.4,179.1 460.8,174.7 460.4,168.2 464.9,161.3 462.6,155.2 464.1,150.5 462.0,146.7 469.4,134.5 473.7,134.3 479.4,128.0 479.0,124.1 480.7,124.6"],"PR":["326.8,429.0 338.7,431.1 346.5,435.6 357.8,434.6 361.6,437.9 364.0,442.8 363.4,449.4 369.5,457.0 367.9,462.0 378.7,462.0 379.1,468.4 383.6,466.7 384.6,470.1 387.0,470.6 378.6,482.1 369.9,482.5 364.2,486.2 358.4,482.6 352.7,484.6 349.0,482.6 346.9,486.3 339.0,487.5 339.2,492.0 336.5,493.6 335.1,491.5 329.6,491.8 325.0,489.4 304.6,487.0 300.4,482.0 299.5,476.7 296.5,476.6 296.5,474.7 291.5,477.8 289.1,476.2 294.1,457.2 292.9,453.6 296.5,450.8 298.2,443.3 302.0,441.1 303.8,435.5 313.3,429.6 324.4,431.2 326.8,429.0"],"RJ":["439.3,440.7 436.2,441.9 433.9,440.1 435.0,436.2 443.0,433.6 444.6,431.2 437.5,430.2 435.2,426.8 450.5,421.7 458.2,420.9 460.8,422.2 472.7,416.4 471.3,414.9 475.6,405.9 474.5,405.0 478.7,401.8 481.1,403.4 481.0,407.3 492.3,410.0 490.6,413.3 491.9,420.8 477.4,429.0 477.0,431.9 478.8,432.4 476.6,436.2 461.1,435.9 460.6,431.2 457.6,433.1 459.2,436.0 453.6,437.4 449.4,434.7 444.1,437.1 440.8,435.3 436.7,437.5 436.4,439.8 439.3,440.7","443.5,437.6 445.6,438.9 441.8,439.7 443.5,437.6","449.5,437.1 446.8,437.4 449.5,437.1","459.2,432.8 458.0,433.3 459.2,432.8"],"RN":["549.0,157.5 555.9,159.9 566.6,159.1 573.8,160.9 577.2,165.9 581.6,181.4 566.5,181.4 560.3,178.4 558.3,180.8 559.7,183.6 558.4,183.2 558.7,186.4 555.5,189.1 553.8,185.2 547.8,186.6 547.1,184.6 544.1,184.9 548.7,174.6 540.1,176.9 534.7,182.0 527.8,179.3 529.7,175.2 534.5,172.2 541.8,157.3 547.6,155.9 549.0,157.5"],"RO":["112.2,233.7 107.1,232.8 111.6,230.0 113.0,226.5 119.5,226.6 122.2,229.2 125.1,226.6 127.5,227.4 127.3,225.1 130.3,224.2 132.5,226.9 136.4,220.1 146.8,219.5 146.8,216.2 150.0,213.6 149.7,209.9 152.3,209.7 154.6,204.3 165.8,204.4 170.9,210.7 173.2,210.8 173.6,214.1 175.9,213.9 176.8,217.1 180.1,218.3 183.0,215.4 186.6,218.9 185.8,224.0 184.2,224.3 186.5,229.9 184.7,238.0 186.7,242.1 185.4,250.8 201.7,250.9 203.3,252.7 208.7,252.8 209.7,257.2 206.8,260.2 206.9,264.0 211.9,271.7 207.5,276.0 207.3,280.1 204.3,283.2 202.7,288.9 198.0,292.6 193.4,289.4 181.1,290.4 176.2,283.7 167.1,282.1 161.5,276.0 159.4,277.0 152.1,273.1 144.6,274.2 138.3,267.8 137.6,268.9 136.4,266.7 133.5,266.4 132.7,262.0 130.1,262.0 130.8,259.2 128.6,254.9 130.3,250.9 127.6,243.0 129.7,239.0 128.4,231.0 125.7,233.2 122.5,231.5 112.2,233.7"],"RR":["209.8,32.8 208.7,39.9 210.1,44.9 212.7,46.2 212.2,52.6 219.7,59.9 225.1,61.9 225.0,77.3 208.0,77.3 202.6,89.2 204.0,92.3 200.6,94.8 197.3,94.6 194.8,89.9 192.3,89.0 187.2,91.1 184.2,101.4 186.4,105.7 180.3,102.9 178.1,98.6 171.1,93.0 174.4,91.3 175.9,86.4 170.8,73.5 171.7,64.6 166.7,56.8 168.2,51.4 158.4,47.4 157.7,43.7 153.2,44.6 148.1,42.8 149.0,38.6 145.4,33.3 146.1,26.4 136.7,15.6 140.6,18.0 146.5,17.7 149.4,21.6 153.6,21.0 153.7,19.3 156.4,22.0 157.4,20.0 160.7,20.4 160.4,22.1 164.4,25.7 166.3,23.7 167.7,24.4 167.6,19.1 170.4,19.3 172.2,16.8 179.7,18.0 185.3,15.7 188.8,11.4 193.7,11.6 199.7,5.3 197.7,0.8 205.4,0.0 208.7,4.4 206.1,11.8 213.4,13.9 212.6,16.8 215.7,20.5 210.5,26.1 211.4,29.6 209.8,32.8"],"RS":["327.1,568.5 323.9,572.7 326.7,575.5 326.3,577.6 323.2,580.7 318.4,592.3 306.6,602.1 304.9,600.0 306.4,592.9 309.0,592.1 311.0,587.3 313.1,586.4 314.4,588.9 316.6,588.4 319.0,583.2 317.4,580.0 318.5,577.3 315.9,579.3 317.0,581.1 311.7,585.2 307.1,584.1 303.2,581.0 301.7,576.3 296.4,574.0 289.2,566.7 279.5,563.7 274.4,557.1 268.0,560.9 267.8,556.4 256.1,545.8 252.2,545.6 249.9,548.7 243.6,547.1 253.7,538.6 259.4,530.6 262.0,529.9 270.0,518.9 272.6,519.9 271.5,517.1 282.6,511.1 281.8,510.0 284.0,509.8 285.8,506.1 293.8,504.8 295.4,501.9 299.8,499.9 303.3,501.3 307.3,499.3 308.2,501.3 312.4,499.2 313.2,501.3 325.3,502.2 329.4,506.0 333.2,505.5 341.4,510.8 348.2,519.4 361.1,520.5 362.2,522.9 358.5,524.6 358.2,530.1 355.1,532.6 357.0,534.2 355.9,532.8 358.4,531.9 361.9,533.8 346.1,561.3 326.5,577.5 326.3,572.5 330.0,573.0 336.2,569.3 336.3,567.1 339.1,566.7 340.1,560.7 342.9,560.3 343.2,558.0 347.1,555.7 346.7,549.9 348.2,549.3 349.0,551.7 348.7,547.2 343.8,549.3 343.7,550.9 339.0,547.1 338.2,544.2 338.3,548.9 341.2,550.1 338.8,551.4 338.2,555.8 336.9,554.3 336.1,561.0 333.4,561.8 333.5,563.8 329.0,564.4 327.1,568.5"],"SC":["302.1,491.1 303.3,486.4 308.7,486.3 311.5,488.5 316.8,487.8 329.6,491.8 335.1,491.5 336.5,493.6 339.2,492.0 339.0,487.5 346.9,486.3 349.0,482.6 352.7,484.6 358.4,482.6 364.2,486.2 369.9,482.5 377.8,481.8 380.0,485.9 377.2,493.7 378.6,494.6 378.4,499.9 380.4,500.2 378.2,501.8 379.6,503.1 377.7,505.4 378.8,511.7 376.3,521.2 361.9,533.8 358.1,531.9 355.9,532.8 356.6,534.1 355.3,531.9 358.1,530.6 358.5,524.6 362.1,523.0 361.1,520.5 348.2,519.4 341.4,510.8 333.2,505.5 329.4,506.0 325.3,502.2 313.2,501.3 312.4,499.2 308.2,501.3 307.3,499.3 305.5,501.0 300.4,500.5 302.9,497.0 302.1,491.1","381.2,503.9 378.9,510.8 379.2,505.0 381.2,503.9"],"SE":["537.0,228.4 551.4,235.3 560.3,243.3 553.5,247.1 546.4,257.9 543.6,259.5 536.7,257.1 536.8,254.1 532.8,249.1 533.2,246.6 539.2,246.3 538.5,242.2 540.3,240.7 538.9,235.6 536.4,234.3 537.0,228.4"],"SP":["415.1,449.5 414.5,451.5 411.4,451.2 403.2,456.0 389.7,466.7 385.9,471.9 387.0,470.6 384.6,470.1 383.6,466.7 378.7,467.9 379.9,463.0 378.7,462.0 367.9,462.0 369.5,457.0 363.4,449.4 364.0,442.8 362.4,438.8 357.8,434.6 346.5,435.6 338.7,431.1 332.0,431.1 326.1,428.8 324.4,431.2 311.2,430.0 321.7,423.0 326.6,416.4 326.6,413.3 329.7,410.8 329.6,407.5 333.4,404.3 333.9,399.7 349.0,387.1 368.5,389.3 368.9,394.3 372.6,392.5 374.0,396.7 375.1,392.4 383.7,392.1 383.8,390.4 388.9,391.8 389.5,389.8 395.2,389.3 398.8,393.3 397.9,396.9 400.8,400.1 398.7,403.6 402.1,411.9 407.3,410.9 409.6,412.6 406.9,418.3 408.0,420.9 406.4,422.0 408.2,422.9 406.4,425.5 411.1,429.1 410.1,431.6 412.2,432.5 411.8,434.6 420.3,434.0 421.4,429.7 426.1,430.9 434.9,427.0 437.5,430.2 444.6,431.2 443.0,433.6 435.2,435.9 433.7,439.7 436.2,441.9 433.5,441.4 426.0,445.8 426.0,448.9 419.5,447.9 415.1,449.5","427.3,450.3 425.2,449.9 427.2,447.3 428.7,450.1 427.3,450.3"],"TO":["401.8,219.9 405.8,226.5 408.8,227.7 407.5,231.5 411.7,238.2 420.2,239.8 421.7,238.2 419.7,242.3 414.0,245.6 408.0,255.5 410.0,259.0 415.9,260.7 412.5,260.8 411.6,264.5 414.6,265.0 411.2,267.1 411.9,271.7 414.9,273.9 413.0,275.5 412.6,281.1 415.4,280.8 411.8,281.8 411.0,279.2 410.4,281.5 406.0,281.4 395.9,286.4 392.8,283.5 392.2,289.1 390.0,286.7 384.9,286.6 384.8,284.2 380.8,286.4 379.8,283.9 378.6,286.8 378.4,282.8 374.6,278.9 372.8,281.3 370.7,278.7 368.9,280.1 367.0,286.1 353.2,279.4 355.4,272.6 352.1,274.9 349.9,279.8 348.3,279.1 346.5,258.1 348.6,245.8 357.0,224.7 368.2,210.6 370.2,201.7 366.7,197.7 369.7,193.0 369.3,188.2 377.5,184.1 379.8,179.4 381.7,179.8 380.9,176.6 383.9,173.1 383.0,170.1 385.3,168.3 381.6,164.6 376.1,163.9 381.9,161.1 389.1,162.5 394.8,166.6 396.6,178.1 394.4,189.0 391.1,192.4 394.8,193.9 393.5,196.1 401.6,205.6 408.2,203.2 410.2,205.8 409.1,209.7 405.1,210.9 401.8,219.9"],"DF":["397.7,328.8 383.2,329.0 384.4,320.5 396.1,320.5 397.6,321.9 397.7,328.8"]}};
+</script>
+<script>
+/* ================= 基础 ================= */
+const NAMES = {MT:"马托格罗索",PR:"帕拉纳",RS:"南里奥格兰德",GO:"戈亚斯",MS:"南马托格罗索",MG:"米纳斯吉拉斯",
+  BA:"巴伊亚",MA:"马拉尼昂",PI:"皮奥伊",SC:"圣卡塔琳娜",SP:"圣保罗",TO:"托坎廷斯"};
 const CORE = ["MT","PR","RS","GO","MS","MG"];
+const ALL  = ["MT","PR","RS","GO","MS","MG","BA","MA","PI","SC","SP","TO"];
+const POS  = {MT:[40.9,48.6],PR:[54.3,77.1],RS:[51.1,91.3],GO:[60.5,52.9],MS:[46.2,64.9],MG:[69.4,61.4],
+  BA:[77.2,45.0],MA:[69.0,24.6],PI:[74.6,31.7],SC:[55.6,83.4],SP:[62.5,71.1],TO:[63.0,39.5]};
 
-const DEFAULTS = {
-  meta: { asof: "2026-12-04", official: "11/27", forecast: "12/4" },
-
-  sowing: [
-    { st:"MT", act:"100.00", last:"100.00", a:"100.00", b:"100.00", src:"BR36",  m5:"99.72",  offM5:"+0.28", inc:"+0.00" },
-    { st:"PR", act:"96.00",  last:"94.94",  a:"98.34",  b:"98.20",  src:"BR36",  m5:"96.80",  offM5:"−0.80", inc:"+7.00" },
-    { st:"RS", act:"78.00",  last:"77.39",  a:"87.75",  b:"87.52",  src:"BR36",  m5:"67.00",  offM5:"+11.00", inc:"+16.00" },
-    { st:"GO", act:"96.00",  last:"97.31",  a:"99.33",  b:"98.59",  src:"BR36",  m5:"89.40",  offM5:"+6.60", inc:"+4.00" },
-    { st:"MS", act:"99.00",  last:"99.00",  a:"100.00", b:"100.00", src:"BR36",  m5:"97.80",  offM5:"+1.20", inc:"+2.00" },
-    { st:"BA", act:"90.00",  last:"83.57",  a:"93.10",  b:"94.76",  src:"BR100", m5:"83.60",  offM5:"+6.40", inc:"+15.00" },
-    { st:"MG", act:"92.00",  last:"97.16",  a:"97.87",  b:"96.73",  src:"BR100", m5:"89.96",  offM5:"+2.04", inc:"+1.90" },
-    { st:"MA", act:"41.00",  last:"42.16",  a:"46.48",  b:"49.56",  src:"BR100", m5:"43.00",  offM5:"−2.00", inc:"+6.00" },
-    { st:"PI", act:"75.00",  last:"65.14",  a:"83.98",  b:"88.26",  src:"BR100", m5:"65.80",  offM5:"+9.20", inc:"+28.00" },
-    { st:"SC", act:"74.00",  last:"83.00",  a:"80.17",  b:"",       src:"无有效结果", m5:"72.20", offM5:"+1.80", inc:"+0.71" },
-    { st:"SP", act:"100.00", last:"98.34",  a:"100.00", b:"100.00", src:"BR36",  m5:"99.00",  offM5:"+1.00", inc:"+3.00" },
-    { st:"TO", act:"87.00",  last:"75.08",  a:"94.52",  b:"94.15",  src:"BR36",  m5:"85.60",  offM5:"+1.40", inc:"+23.00" }
-  ],
-
-  pheno: [
-    { stage:"出苗",     act:"9.26",  last:"5.50",  avg:"13.12" },
-    { stage:"营养生长", act:"70.91", last:"74.08", avg:"73.24" },
-    { stage:"开花",     act:"13.43", last:"11.79", avg:"10.50" },
-    { stage:"籽粒灌浆", act:"6.40",  last:"8.63",  avg:"3.14" },
-    { stage:"成熟",     act:"0.00",  last:"0.00",  avg:"0.00" },
-    { stage:"收获",     act:"0.00",  last:"0.00",  avg:"0.00" }
-  ],
-
-  hazards: {
-    windows: ["1 天", "3 天", "5 天", "7 天", "14 天"],
-    dates:   ["12-05", "12-05 → 12-07", "12-05 → 12-09", "12-05 → 12-11", "12-05 → 12-18"],
-    rows: [
-      { key:"heat", risk:"高温", note:"MA 集合支持下界 18%", states:[
-        ["BA","GO","MA","MG","PI","TO"], ["MA","PI","TO"], ["MA","PI","TO"], ["MA","PI","TO"], ["MA","PI","TO"] ] },
-      { key:"dryheat", risk:"干热复合", note:"MA 集合支持下界 4%", states:[
-        ["BA","GO","MA","MG","PI"], ["MA","PI"], ["MA","PI"], ["MA","PI"], ["MA","PI"] ] },
-      { key:"rain", risk:"强降水", note:"SP 集合支持下界 2%", states:[
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"] ] },
-      { key:"waterlog", risk:"农田内涝", note:"官方预警覆盖部分时段", states:[
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"] ] },
-      { key:"flood", risk:"河流洪水", note:"官方预警覆盖部分时段", states:[
-        ["BA","GO","MA","MG","MS","PI","PR","RS","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"],
-        ["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"] ] }
-    ]
-  }
+const RISK_NAME = {heat:"高温",dry:"干旱",dryheat:"干热",wet:"过湿",rain:"强降水",waterlog:"内涝",flood:"洪水"};
+const RISK_ORDER = ["heat","dry","dryheat","rain","waterlog","wet","flood"];
+const CLS_FILL = {good:"#8fae96",fair:"#c2d3c4",weak:"#e3d2ad",dry:"#d8bd93",wet:"#aec4d9",bad:"#d6a7a3",none:"#e9ebee"};
+const CLS_NAME = {good:"优",fair:"良",weak:"偏弱",dry:"偏干",wet:"过湿",bad:"明显异常",none:"无信息"};
+const CLS_NAME_SOW = {good:"偏早",fair:"接近常态",weak:"接近常态",wet:"偏晚",bad:"偏晚",none:"无数据"};
+const SLIM = t => String(t)
+  .replace(/(\d{1,3}(?:,\d{3})+\.\d+)/g, m => Math.round(parseFloat(m.replace(/,/g,""))).toLocaleString("en-US"))
+  .replace(/(\d{4,}\.\d+)/g, m => Math.round(parseFloat(m)).toLocaleString("en-US"))
+  .replace(/(\d[\d,]*\.\d{3,})/g, m => { const n = parseFloat(m.replace(/,/g,"")); return String(Math.round(n*100)/100); })
+  .replace(/(\d[\d,]*\.\d{2,})%/g, (m,v) => { const n = parseFloat(v.replace(/,/g,"")); return (n >= 10 ? Math.round(n) : n >= 1 ? Math.round(n*10)/10 : Math.round(n*100)/100) + "%"; })
+  .replace(/(\d[\d,]*\.\d+) 万 ha/g, m => { const n = parseFloat(m.match(/[\d,.]+/)[0].replace(/,/g,"")); return (n >= 100 ? Math.round(n) : n >= 1 ? Math.round(n*10)/10 : Math.round(n*100)/100) + " 万 ha"; })
+  .replace(/([+-]\d+\.\d{2,})/g, m => { const n = parseFloat(m); return (n > 0 ? "+" : "") + (Math.abs(n) >= 1 ? (Math.round(n*10)/10).toFixed(1) : n.toFixed(2)); })
+  .replace(/(\d+\.\d{2,})pp/g, m => (Math.round(parseFloat(m)*10)/10) + "pp")
+  .replace(/(\d+(?:\.\d{2,3}))(?!\d|%|\s*(?:万|pp))/g, m => { const n = parseFloat(m); return n >= 10 ? String(Math.round(n)) : n.toFixed(2); });
+const idx = x => { const n = parseFloat(String(x).replace(/[^0-9.\-]/g,"")); return isFinite(n) ? n.toFixed(2) : esc(x); };
+const cov = x => {
+  const n = parseFloat(String(x).replace(/[^0-9.]/g,""));
+  if (!isFinite(n)) return esc(x);
+  if (n === 0) return '<span class="dim">无</span>';
+  if (n < 1) return '<span class="dim">&lt;1%</span>';
+  return SLIM(String(x));
+};
+const tint = (hex, a) => {
+  const h = hex.replace("#",""); const r=parseInt(h.slice(0,2),16), g=parseInt(h.slice(2,4),16), b=parseInt(h.slice(4,6),16);
+  const m = v => Math.round(v + (255 - v) * (a == null ? 0.62 : a));
+  return `rgb(${m(r)},${m(g)},${m(b)})`;
 };
 
-const DATA = DEFAULTS;
+const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const num = s => { if (s == null || s === "") return NaN;
+  const v = parseFloat(String(s).replace("−","-").replace(/[^0-9.\-]/g,"")); return isNaN(v) ? NaN : v; };
+const fmt = v => (isNaN(v) ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2));
+const one = v => (isNaN(v) ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1));
+const pct = v => (isNaN(v) ? "—" : v.toFixed(2) + "%");
+const sum = a => a.reduce((s,v)=>s+(isNaN(v)?0:v),0);
 
-const esc = s => String(s == null ? "" : s)
-  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const num = s => parseFloat(String(s == null ? "" : s).replace("−", "-").replace(/[^0-9.\-]/g, "")) || 0;
-const fmt = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
-
-function judgeOf(v) {
-  if (v >= 2) return { key:"early", label:"播种偏早" };
-  if (v <= -2) return { key:"late", label:"播种偏晚" };
-  return { key:"neutral", label:"接近常态" };
+function risksOf(p, st){
+  const s = p.states.find(x => x.st === st);
+  if (!s || !s.risks) return [];
+  return s.risks.slice().sort((a,b)=>RISK_ORDER.indexOf(a)-RISK_ORDER.indexOf(b));
 }
+function rtag(k, txt){
+  return `<em class="rtag ${k}">${txt || RISK_NAME[k]}</em>`;
+}
+function riskTags(p, st, max){
+  const ks = risksOf(p, st);
+  if (!ks.length) return "";
+  const n = max || 3;
+  return `<span class="rtags">${ks.slice(0,n).map(k=>rtag(k)).join("")}${ks.length>n?`<em class="rtag" style="background:#eceef0;color:#7c838b">+${ks.length-n}</em>`:""}</span>`;
+}
+const lvTxt = l => l === "hi" ? "高" : l === "mid" ? "中" : l === "lo" ? "低" : "—";
+const lvCls = l => l === "hi" ? "hi" : l === "mid" ? "mid" : l === "lo" ? "lo" : "none";
 
-const diffOf = r => num(r.a) - num(r.m5);
-const isCore = r => CORE.indexOf(r.st) > -1;
-const orderRows = rows => rows.slice().sort((x, y) => {
-  const c = (isCore(y) ? 1 : 0) - (isCore(x) ? 1 : 0);
-  return c !== 0 ? c : diffOf(y) - diffOf(x);
-});
-
-/* ---------- 图标 ---------- */
-const ICON = {
-  heat: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a1.5 1.5 0 0 1 1.5 1.5v5a2.6 2.6 0 1 1-3 0v-5A1.5 1.5 0 0 1 8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 6.4v4" stroke="currentColor" stroke-width="1.3"/></svg>`,
-  dryheat: `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4" stroke="currentColor" stroke-width="1.2"/></svg>`,
-  rain: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10.2a2.6 2.6 0 0 1 .3-5.2 3.4 3.4 0 0 1 6.4-.6 2.6 2.6 0 0 1 .3 5.8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 11.6 4.9 13M8 11.6 7.3 13M10.4 11.6 9.7 13" stroke="currentColor" stroke-width="1.2"/></svg>`,
-  waterlog: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4c2 2.5 3.4 4.3 3.4 6.1A3.4 3.4 0 0 1 4.6 8.5c0-1.8 1.4-3.6 3.4-6.1Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>`,
-  flood: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 6.2c1.2-1 2.4-1 3.6 0s2.4 1 3.6 0 2.4-1 3.6 0M1.8 9.4c1.2-1 2.4-1 3.6 0s2.4 1 3.6 0 2.4-1 3.6 0M1.8 12.6c1.2-1 2.4-1 3.6 0s2.4 1 3.6 0 2.4-1 3.6 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`
+/* ================= 数据 ================= */
+const P1209 = {
+  id:"2026-12-09", short:"12-09", tag:"最新", tagCls:"live",
+  sub:"五险并存 · 南部强雨 + 北部热旱",
+  mode:"vigor", sowMode:"1209",
+  title:"巴西大豆 · 监测与预测周报",
+  meta:["监测时点 2026-12-09 UTC","官方口径 CONAB 12/04（12-07 发布）","单位：进度 % · 面积 万 ha · 指数无量纲"],
+  lede:`<span class="tag">一句话研判</span><b>MT 高温、干旱、过湿三险并存且均为高等级，是本周最需关注的核心区；南部 PR、RS 强降水与低洼排水是第二优先；北部 BA、PI、TO 热旱过程覆盖出苗至开花。</b>已播 91.99%，多数已播田仍在营养生长，未来两周正是长势与优良率能拉开差异的窗口。`,
+  kpis:[
+    {l:"全国已播", v:"91.99", u:"%", n:"较 11-27 增 2.49pp"},
+    {l:"长势正常档", v:"56.8", u:"%", n:"可分级 31.68 万 ha"},
+    {l:"高等级事件", v:"14", u:"项", n:"覆盖 10 州"},
+    {l:"单产倾向", v:"−5.7", u:"%", n:"12 州均值，9 州跨零"}
+  ],
+  mapNote:"底色＝可分级田块的三级长势；色点＝该州最高等级风险",
+  legend:[["#8fae96","优 · 正常档为主"],["#c2d3c4","良"],["#e3d2ad","偏弱"],["#d8bd93","偏干 · 热旱主区"],["#aec4d9","过湿 · 强雨主区"],["#e9ebee","无监测"]],
+  states:[
+    {st:"MT", cls:"dry", lv:"hi", stage:"营养生长、开花、灌浆", risks:["heat","dry","dryheat","wet","rain"],
+      vigor:"NDVI 0.744 · P80 · 正常档 59.4%", cover:"可分级 15.39% · 124.1 万 ha", rust:"本季 0 条，无商业田登记",
+      verdict:"开花、灌浆期高温与缺水叠加，旱/湿落区在模式间分歧大，全州结论不可用。"},
+    {st:"PR", cls:"wet", lv:"hi", stage:"营养生长、开花、灌浆", risks:["rain","wet","dry","waterlog"],
+      vigor:"NDVI 0.797 · P100 · 正常档 73.1%", cover:"可分级 5.35% · 31.4 万 ha", rust:"商业田 52 ／ 自生豆 18 ／ 孢子 1",
+      verdict:"24h 强雨 1.56 万 ha 达 50mm；生殖期遇涝叠加锈病登记 52 条，南部主要减产区。"},
+    {st:"RS", cls:"wet", lv:"hi", stage:"出苗、营养生长", risks:["rain","waterlog","flood","wet","dry"],
+      vigor:"NDVI 0.495 · P80 · 正常档 58.0%", cover:"可分级 9.12% · 54.8 万 ha", rust:"商业田 6 ／ 自生豆 1",
+      verdict:"强雨、内涝、河流洪水三项并列，苗期受淹风险最高，冠层样本几乎为零。"},
+    {st:"GO", cls:"dry", lv:"hi", stage:"营养生长、开花", risks:["heat","dry","dryheat","rain"],
+      vigor:"NDVI 0.730 · P60 · 正常档 44.9%", cover:"可分级 8.81% · 28.8 万 ha", rust:"商业田 1",
+      verdict:"干旱高等级峰日 27.3 万 ha；开花期水分是主要观察点，绿度尚未反映缺水。"},
+    {st:"MS", cls:"fair", lv:"hi", stage:"营养生长、开花", risks:["heat","dry","dryheat","rain","waterlog"],
+      vigor:"NDVI 0.555 · P0 · 正常档 96.3%", cover:"可分级 4.16% · 10.7 万 ha", rust:"商业田 9（周内 5）",
+      verdict:"干热复合累计 18.1 万 ha；但冠层样本仅 4.16%，长势判断置信度低，结论以风险为主。"},
+    {st:"MG", cls:"weak", lv:"hi", stage:"营养生长、开花", risks:["heat","dry","dryheat","rain"],
+      vigor:"NDVI 0.539 · P0 · 正常档 54.3%", cover:"可分级 10.89% · 7.8 万 ha", rust:"商业田 3 ／ 预警单元 1",
+      verdict:"绿度与水分均处历史低端，45.4% 偏弱；开花期热旱是主要下行因素。"},
+    {st:"BA", cls:"dry", lv:"hi", stage:"出苗、营养生长、开花、灌浆", risks:["dryheat","heat","dry"],
+      vigor:"NDVI 0.357 · P0 · 正常档 41.7%", cover:"可分级 25.99% · 48.1 万 ha", rust:"本季无商业田登记",
+      verdict:"干热复合覆盖营养生长至灌浆，49.1% 偏弱，单产下行压力最大。"},
+    {st:"MA", cls:"wet", lv:"hi", stage:"出苗、营养生长、开花", risks:["heat","dry","dryheat","flood"],
+      vigor:"NDVI 0.285 · 无同期基线 · 正常档 23.1%", cover:"可分级 0.03% · 0.02 万 ha", rust:"本季无商业田登记",
+      verdict:"雷达 12-08 标出 2,301 ha 淹水；播种仅 46%，进度与渍涝双重拖累。"},
+    {st:"PI", cls:"dry", lv:"hi", stage:"出苗、营养生长", risks:["heat","dry","dryheat","flood"],
+      vigor:"NDVI 0.292 · 无同期基线 · 正常档 32.8%", cover:"可分级 3.79% · 2.9 万 ha", rust:"本季无商业田登记",
+      verdict:"站点 40°C 与少雨同期；苗期先看墒情与出苗整齐度，67.2% 偏弱。"},
+    {st:"SC", cls:"wet", lv:"hi", stage:"出苗、营养生长、开花", risks:["rain","wet","flood","dry"],
+      vigor:"NDVI 0.394 · P0 · 正常档 41.6%", cover:"可分级 1.23% · 0.5 万 ha", rust:"商业田 2",
+      verdict:"强雨叠加锈病登记，长势仅 1.2% 可判。"},
+    {st:"SP", cls:"wet", lv:"mid", stage:"出苗、营养生长、开花", risks:["rain","dry"],
+      vigor:"NDVI 0.620 · P40 · 正常档 80.7%", cover:"可分级 1.82% · 1.4 万 ha", rust:"商业田 3 ／ 自生豆 13",
+      verdict:"自生豆登记 13 条为主要病源，州级长势样本薄。"},
+    {st:"TO", cls:"weak", lv:"hi", stage:"出苗、营养生长、开花", risks:["heat","dryheat","dry","rain"],
+      vigor:"NDVI 0.458 · P0 · 正常档 27.0%", cover:"可分级 41.53% · 6.2 万 ha", rust:"本季无商业田登记",
+      verdict:"可分级 41.5% 为全网最高，但正常档仅 27%，干热贯穿出苗至开花。"}
+  ],
+  sow:{cols:[
+      {k:"act",t:"12-04 官方",s:"CONAB",g:1},{k:"prev",t:"11-27 上期"},{k:"inc",t:"周增",s:"pp"},
+      {k:"b",t:"遥感预测 B",s:"目标 12-04",g:1},{k:"src",t:"遥感分支 · 观测日"},{k:"ly",t:"上年同期",s:"CONAB"},
+      {k:"dl",t:"较上年",s:"pp"},{k:"ph",t:"地区物候代理",lt:1},{k:"judge",t:"农业判断",lt:1}],
+    rows:[
+      {st:"MT",act:"100.00",prev:"100.00",inc:"+0.00",b:"100.00",src:"BR36 · 12-01",ly:"100.00",dl:"0.00",ph:"营养生长、开花、灌浆",judge:"开花、灌浆地块分别看热旱与过湿"},
+      {st:"PR",act:"98.00",prev:"96.00",inc:"+2.00",b:"98.20",src:"BR36 · 12-02",ly:"97.00",dl:"1.00",ph:"营养生长、开花、灌浆",judge:"早播田已灌浆，强雨后关注排水与锈病"},
+      {st:"RS",act:"84.00",prev:"78.00",inc:"+6.00",b:"87.52",src:"BR36 · 11-30",ly:"69.00",dl:"15.00",ph:"出苗、营养生长",judge:"出苗至营养生长，关注强雨、低洼积水和入田条件"},
+      {st:"GO",act:"98.00",prev:"96.00",inc:"+2.00",b:"98.59",src:"BR36 · 12-02",ly:"92.00",dl:"6.00",ph:"营养生长、开花",judge:"营养生长至开花，关注高温与根区偏干"},
+      {st:"MS",act:"99.00",prev:"99.00",inc:"+0.00",b:"100.00",src:"BR36 · 11-30",ly:"99.00",dl:"0.00",ph:"营养生长、开花",judge:"已近完成，开花田兼顾积水及锈病"},
+      {st:"MG",act:"100.00",prev:"92.00",inc:"+8.00",b:"96.73",src:"BR100 · 11-29",ly:"98.20",dl:"1.80",ph:"营养生长、开花",judge:"已完成播种，关注开花期热旱与短时强雨"},
+      {st:"BA",act:"90.00",prev:"90.00",inc:"+0.00",b:"94.76",src:"BR100 · 11-29",ly:"94.00",dl:"-4.00",ph:"出苗、营养生长、开花、灌浆",judge:"出苗到灌浆并存，热旱与局地水面并不同源"},
+      {st:"MA",act:"46.00",prev:"41.00",inc:"+5.00",b:"49.56",src:"BR100 · 12-02",ly:"38.00",dl:"8.00",ph:"出苗、营养生长、开花",judge:"播种偏后，已见水面与播种受阻同时存在"},
+      {st:"PI",act:"87.00",prev:"75.00",inc:"+12.00",b:"88.26",src:"BR100 · 11-29",ly:"78.00",dl:"9.00",ph:"出苗、营养生长",judge:"苗期关注少雨、高温和出苗整齐度"},
+      {st:"SC",act:"79.78",prev:"74.00",inc:"+5.78",b:"",src:"BR36/BR100 质控后无有效像元",ly:"79.00",dl:"0.78",ph:"出苗、营养生长、开花",judge:"已播接近八成，强雨与锈病并存"},
+      {st:"SP",act:"100.00",prev:"100.00",inc:"+0.00",b:"100.00",src:"BR36 · 12-02",ly:"100.00",dl:"0.00",ph:"出苗、营养生长、开花",judge:"已完成播种，关注强雨与自生豆登记"},
+      {st:"TO",act:"92.00",prev:"87.00",inc:"+5.00",b:"94.15",src:"BR36 · 12-02",ly:"93.00",dl:"-1.00",ph:"出苗、营养生长、开花",judge:"出苗至开花并存，关注干热与有效墒情"}
+    ],
+    foot:"★ 核心州 ｜ 官方与上期同为 CONAB 口径；遥感目标日 12-04，普遍早于周一公报发布 ｜ SC 两套底图最近有效观测均为 11-16，超出时效，B 值不给出。"},
+  prog:{l1:"12-04 官方",l2:"遥感预测 B",l3:"上年同期",note:"三条分别为 12-04 官方、遥感融合预测、上年同期官方",
+    rows:[
+      {st:"MT",r1:100,r2:100,r3:100},{st:"PR",r1:98,r2:98.2,r3:97},{st:"RS",r1:84,r2:87.52,r3:69},
+      {st:"GO",r1:98,r2:98.59,r3:92},{st:"MS",r1:99,r2:100,r3:99},{st:"MG",r1:100,r2:96.73,r3:98.2},
+      {st:"BA",r1:90,r2:94.76,r3:94},{st:"MA",r1:46,r2:49.56,r3:38},{st:"PI",r1:87,r2:88.26,r3:78},
+      {st:"SC",r1:79.78,r2:NaN,r3:79},{st:"SP",r1:100,r2:100,r3:100},{st:"TO",r1:92,r2:94.15,r3:93}
+    ]},
+  pheno:{actLabel:"12-04 官方",refLabel:"11/27 上期官方",
+    rows:[{stage:"出苗",act:5.63,ref:9.26},{stage:"营养生长",act:58.90,ref:70.91},{stage:"开花",act:24.40,ref:13.43},
+      {stage:"籽粒灌浆",act:10.94,ref:6.40},{stage:"成熟",act:0.13,ref:0.00},{stage:"收获",act:0.00,ref:0.00}]},
+  vigor:{
+    note:"指数取各州最近有效日；百分位为该州同月历史（至少三季）；覆盖率为当天有效像元占大豆底图比例",
+    rows:[
+      {st:"MT",v:"0.744",vp:"P80",vc:"2.57%",e:"0.815",ep:"P80",m:"0.284",mp:"P80",w:"−0.685",wc:"12.97%",yoy:"0.021 ／ −0.043 ／ −0.016 · 5.7 万 ha"},
+      {st:"PR",v:"0.797",vp:"P100",vc:"3.71%",e:"0.752",ep:"P80",m:"0.302",mp:"P80",w:"−0.417",wc:"0.03%",yoy:"0.011 ／ 0.088 ／ 0.010 · 17.1 万 ha"},
+      {st:"RS",v:"0.495",vp:"P80",vc:"0.00%",e:"0.383",ep:"P80",m:"0.101",mp:"P80",w:"−0.506",wc:"0.55%",yoy:"0.111 ／ 0.099 ／ 0.048 · 35.1 万 ha"},
+      {st:"GO",v:"0.730",vp:"P60",vc:"6.06%",e:"0.763",ep:"P60",m:"0.280",mp:"P60",w:"−0.509",wc:"2.91%",yoy:"0.207 ／ 0.191 ／ 0.148 · 4.8 万 ha"},
+      {st:"MS",v:"0.555",vp:"P0",vc:"0.16%",e:"0.573",ep:"P20",m:"0.132",mp:"P0",w:"−0.584",wc:"0.30%",yoy:"缺跨年同域有效格"},
+      {st:"MG",v:"0.539",vp:"P0",vc:"27.69%",e:"0.450",ep:"P0",m:"0.035",mp:"P0",w:"−0.482",wc:"7.09%",yoy:"0.131 ／ 0.095 ／ 0.042 · 0.04 万 ha"},
+      {st:"BA",v:"0.357",vp:"P0",vc:"59.60%",e:"0.285",ep:"P20",m:"−0.124",mp:"P20",w:"−0.483",wc:"92.25%",yoy:"0.157 ／ 0.102 ／ 0.067 · 5.1 万 ha"},
+      {st:"MA",v:"0.285",vp:"参照不足",vc:"24.36%",e:"0.219",ep:"参照不足",m:"−0.207",mp:"参照不足",w:"−0.400",wc:"31.50%",yoy:"缺跨年同域有效格"},
+      {st:"PI",v:"0.292",vp:"参照不足",vc:"55.65%",e:"0.207",ep:"参照不足",m:"−0.208",mp:"参照不足",w:"−0.404",wc:"93.59%",yoy:"缺跨年同域有效格"},
+      {st:"SC",v:"0.394",vp:"P0",vc:"0.49%",e:"0.387",ep:"P0",m:"0.088",mp:"P0",w:"−0.429",wc:"8.78%",yoy:"0.001 ／ 0.037 ／ −0.022 · 0.48 万 ha"},
+      {st:"SP",v:"0.620",vp:"P40",vc:"14.58%",e:"0.533",ep:"P40",m:"0.166",mp:"P40",w:"−0.418",wc:"0.00%",yoy:"0.323 ／ 0.434 ／ 0.317 · 0.28 万 ha"},
+      {st:"TO",v:"0.458",vp:"P0",vc:"0.08%",e:"0.343",ep:"P0",m:"−0.081",mp:"P0",w:"−0.428",wc:"9.29%",yoy:"0.025 ／ −0.031 ／ −0.051 · 0.63 万 ha"}
+    ],
+    gradeTitle:"优良率（代理）：可分级田块三级占比",
+    gradeNote:"正常＝三指数均未低于同月 P20；偏弱＝至少一项低于该线；明显异常＝三指数同时偏低且有重复观测证据。占比以可分级面积为分母。",
+    grades:[
+      {st:"MT",n:59.4,w:40.5,b:0.1,ha:"124.124",cv:"15.39%",yoy:"0.021"},
+      {st:"PR",n:73.1,w:22.3,b:4.5,ha:"31.418",cv:"5.35%",yoy:"0.011"},
+      {st:"RS",n:58.0,w:27.7,b:14.3,ha:"54.806",cv:"9.12%",yoy:"0.111"},
+      {st:"GO",n:44.9,w:53.4,b:1.7,ha:"28.798",cv:"8.81%",yoy:"0.207"},
+      {st:"MS",n:96.3,w:3.7,b:0.0,ha:"10.717",cv:"4.16%",yoy:""},
+      {st:"MG",n:54.3,w:45.4,b:0.4,ha:"7.795",cv:"10.89%",yoy:"0.131"},
+      {st:"BA",n:41.7,w:49.1,b:9.3,ha:"48.077",cv:"25.99%",yoy:"0.157"},
+      {st:"MA",n:23.1,w:76.9,b:0.0,ha:"0.016",cv:"0.03%",yoy:""},
+      {st:"PI",n:32.8,w:67.2,b:0.0,ha:"2.867",cv:"3.79%",yoy:""},
+      {st:"SC",n:41.6,w:58.2,b:0.1,ha:"0.486",cv:"1.23%",yoy:"0.001"},
+      {st:"SP",n:80.7,w:17.3,b:2.0,ha:"1.449",cv:"1.82%",yoy:"0.323"},
+      {st:"TO",n:27.0,w:62.8,b:10.2,ha:"6.213",cv:"41.53%",yoy:"0.025"}
+    ],
+    native:{note:"原生调查档位不可与光学分级直接换算；目前仅 3 州有当季州级调查",
+      rows:[{st:"MS",org:"SIGA-MS",dt:"12-04",good:"91.6%",mid:"原件仅核良好档",yoy:"+4.30",base:"2025-12-05 87.3"},
+        {st:"PR",org:"DERAL",dt:"11-30",good:"83%",mid:"15% ／ 1%",yoy:"缺唯一对照",base:"去年同周缺同口径"},
+        {st:"SC",org:"EPAGRI",dt:"11-28",good:"92.12%",mid:"7.70% ／ 0.17%",yoy:"−4.06",base:"2025-11-29 96.18"},
+        {st:"BA / GO / MA / MG / MT / PI / RS / SP / TO",org:"—",dt:"—",good:"暂无",mid:"暂无",yoy:"—",base:"暂无当季州级调查"}]},
+    yld:{note:"试行单产用至 12-06 天气；历史同截点 MAE 332.3 kg/ha，80% 区间历史覆盖 87.0%",
+      rows:[
+        {st:"BA",c:"4,069",cy:"−4.5%",i:"4,207",t:"3,667",ty:"−13.9%",r:"2,925–4,409"},
+        {st:"GO",c:"3,908",cy:"−0.1%",i:"3,755",t:"3,729",ty:"−4.6%",r:"3,429–4,029"},
+        {st:"MA",c:"3,488",cy:"−1.8%",i:"3,196",t:"3,284",ty:"−7.6%",r:"2,931–3,636"},
+        {st:"MG",c:"3,863",cy:"−1.2%",i:"3,801",t:"3,737",ty:"−4.4%",r:"3,380–4,094"},
+        {st:"MS",c:"3,575",cy:"−0.8%",i:"3,153",t:"3,461",ty:"−3.9%",r:"2,864–4,057"},
+        {st:"MT",c:"3,889",cy:"−2.0%",i:"3,704",t:"3,619",ty:"−8.8%",r:"3,332–3,906"},
+        {st:"PI",c:"3,733",cy:"−5.9%",i:"3,552",t:"3,234",ty:"−18.4%",r:"2,534–3,935"},
+        {st:"PR",c:"3,749",cy:"−0.7%",i:"3,943",t:"3,774",ty:"−0.1%",r:"3,268–4,280"},
+        {st:"RS",c:"2,993",cy:"+8.1%",i:"3,138",t:"3,028",ty:"+9.4%",r:"1,702–4,355"},
+        {st:"SC",c:"3,856",cy:"+0.2%",i:"3,690",t:"3,946",ty:"+2.5%",r:"3,343–4,549"},
+        {st:"SP",c:"3,784",cy:"−1.6%",i:"3,827",t:"3,577",ty:"−7.0%",r:"3,033–4,120"},
+        {st:"TO",c:"3,464",cy:"−4.9%",i:"3,250",t:"3,215",ty:"−11.7%",r:"2,946–3,483"}]}
+  },
+  hzMatrix:{cols:["高温","干旱","干热复合","持续过湿","强降水","农田内涝","河流洪水","雷暴","大风","冰雹","霜冻","火险"],
+    rows:[
+      {st:"MT",c:["高","高","高","高","高","—","高＊","—","—","—","—","待评级"]},
+      {st:"PR",c:["中","高","低","高","高","低","中＊","—","—","—","—","—"]},
+      {st:"RS",c:["中","高","低","高","高","高","高＊","—","低＊","—","—","待评级"]},
+      {st:"GO",c:["高","高","高","中","高","—","高＊","—","—","—","—","待评级"]},
+      {st:"MS",c:["高","高","高","中","高","低","高＊","—","—","—","—","—"]},
+      {st:"MG",c:["高","高","高","中","中","—","高＊","—","—","—","—","待评级"]},
+      {st:"BA",c:["高","高","高","低","中","—","高＊","—","—","—","—","中＊"]},
+      {st:"MA",c:["高","高","高","低","—","—","中＊","—","—","—","—","中＊"]},
+      {st:"PI",c:["高","高","高","低","中","—","高＊","—","—","—","—","中＊"]},
+      {st:"SC",c:["低","高","低","高","高","—","高＊","—","低","—","—","—"]},
+      {st:"SP",c:["中","高","低","中","高","—","高＊","—","—","—","—","—"]},
+      {st:"TO",c:["高","高","高","中","高","—","高＊","—","—","—","—","待评级"]}],
+    note:"只取每州每灾种最高已知等级；＊ 表示另有待评级事件；正式窗口 12-10–12-23（12-09 09:45 UTC 起报）"},
+  hzEvents:{note:"按累计去重暴露面积排序，仅列高等级事件",
+    rows:[
+      {k:"高温",st:"MT",w:"12-10–12-24",dur:"≥14 天",p:"35–42.75 ℃",a:"1,002.8 ／ 1,053.2",c:"多源 · 重合 0%"},
+      {k:"持续过湿",st:"MT",w:"12-11–12-24",dur:"≥13 天",p:"根区含水 0.275–0.508",a:"981.7 ／ 983.2",c:"多源 · 重合 0%"},
+      {k:"持续过湿",st:"RS",w:"12-11–12-24",dur:"≥13 天",p:"根区含水 0.283–0.572",a:"668.5 ／ 668.6",c:"多源 · 重合 69%"},
+      {k:"干热复合",st:"MT",w:"12-10–12-18",dur:"≥8 天",p:"雨 0–0.98 mm；温 35–41.1 ℃",a:"657.8 ／ 908.1",c:"多源 · 重合 0%"},
+      {k:"干旱",st:"MT",w:"12-11–12-24",dur:"≥13 天",p:"根区含水 0.066–0.246",a:"458.2 ／ 512.4",c:"多源 · 重合 11%"},
+      {k:"强降水",st:"RS",w:"12-10–12-12",dur:"≥2 天",p:"50.05–148.9 mm",a:"321.9 ／ 379.0",c:"多源 · 重合 0%"},
+      {k:"干旱",st:"GO",w:"12-11–12-24",dur:"≥13 天",p:"根区含水 0.062–0.261",a:"272.6 ／ 288.3",c:"多源 · 重合 16%"},
+      {k:"高温",st:"BA",w:"12-10–12-24",dur:"≥14 天",p:"35–42.31 ℃",a:"224.4 ／ 224.4",c:"多源 · 重合 39%"},
+      {k:"干热复合",st:"MS",w:"12-10–12-16",dur:"≥6 天",p:"雨 0–0.98 mm；温 35–41.9 ℃",a:"156.4 ／ 181.2",c:"多源 · 重合 0%"},
+      {k:"强降水",st:"PR",w:"12-10–12-13",dur:"≥3 天",p:"50.12–194.4 mm",a:"106.3 ／ 156.1",c:"多源 · 重合 0%"},
+      {k:"农田内涝",st:"RS",w:"12-21–12-24",dur:"≥3 天",p:"雨 50.1–115.7 mm",a:"4.7 ／ 4.7",c:"多源 · 重合 41%"},
+      {k:"河流洪水",st:"RS / SC",w:"12-10–12-24",dur:"≥14 天",p:"峰值比 1,276 ／ 40.05",a:"面积未量化",c:"单源 · 重合未评"}
+    ]},
+  couple:{note:"涉及州取中高等级过程与该州当前地区物候的交集；kg/ha 为环境指标增加一个标准差对应的单产异常",
+    rows:[
+      {k:"高温",st:"BA、GO、MA、MG、MS、MT、PR、SP、TO",ph:"开花",imp:"影响开花结荚",kgh:"−72.1（−165.0 至 +20.8）· 跨零"},
+      {k:"高温",st:"BA、MT、PR",ph:"灌浆",imp:"缩短有效灌浆",kgh:"−82.6（−199.3 至 +34.0）· 跨零"},
+      {k:"干旱",st:"BA、MA、PI、RS、SC、SP、TO",ph:"出苗",imp:"表土水分不足影响出苗整齐度",kgh:"+13.4（+7.3 至 +19.5）"},
+      {k:"干旱",st:"12 州全部",ph:"营养生长",imp:"持续缺水限制冠层扩展",kgh:"+1.6（−5.3 至 +8.5）· 跨零"},
+      {k:"干旱",st:"BA、GO、MA、MG、MS、MT、PR、SC、SP、TO",ph:"开花",imp:"水分不足影响结荚",kgh:"−36.1（−104.6 至 +32.4）· 跨零"},
+      {k:"干旱",st:"BA、MT、PR",ph:"灌浆",imp:"持续缺水限制籽粒充实",kgh:"−35.3（−129.1 至 +58.5）· 跨零"},
+      {k:"干热复合",st:"BA、GO、MA、MG、MS、MT、TO",ph:"开花",imp:"热与缺水叠加影响花荚保留",kgh:"−77.2（−199.6 至 +45.3）· 跨零"},
+      {k:"干热复合",st:"BA、MT",ph:"灌浆",imp:"热旱并发加剧充实压力",kgh:"−75.1（−231.3 至 +81.1）· 跨零"},
+      {k:"强降水",st:"BA、PI、RS、SC、SP、TO",ph:"出苗",imp:"缺苗与渍水风险",kgh:"−43.0（−96.3 至 +10.3）· 跨零"},
+      {k:"强降水",st:"BA、GO、MG、MS、MT、PI、PR、RS、SC、SP、TO",ph:"营养生长",imp:"倒伏风险上升，排水与入田受阻",kgh:"−29.8（−57.9 至 −1.8）"},
+      {k:"强降水",st:"BA、GO、MG、MS、MT、PR、SC、SP、TO",ph:"开花",imp:"花期冠层湿润，病害压力上升",kgh:"+2.3（−10.5 至 +15.1）· 跨零"},
+      {k:"强降水",st:"BA、MT、PR",ph:"灌浆",imp:"排水不畅，植株缺氧渍害",kgh:"−5.5（−28.3 至 +17.4）· 跨零"},
+      {k:"持续过湿",st:"GO、MG、MS、MT、PR、RS、SC、SP、TO",ph:"营养生长",imp:"根区通气与田间通行受限",kgh:"+14.3（−22.0 至 +50.6）· 跨零"},
+      {k:"持续过湿",st:"GO、MG、MS、MT、PR、SC、SP、TO",ph:"开花",imp:"湿润环境病压升高",kgh:"−1.9（−24.9 至 +21.1）· 跨零"},
+      {k:"持续过湿",st:"MT、PR",ph:"灌浆",imp:"根系受渍，灌浆受限",kgh:"−10.3（−21.0 至 +0.3）· 跨零"},
+      {k:"农田内涝",st:"RS",ph:"出苗 / 营养生长",imp:"低洼田缺苗 + 根区缺氧",kgh:"缺可靠换算"},
+      {k:"河流洪水",st:"RS、SC、BA、MA、PI、SP、TO",ph:"出苗 / 营养生长",imp:"河水漫田风险",kgh:"缺可靠换算"}
+    ]},
+  zones:[
+    {z:"北部",st:"MA、PI、TO",h:"干旱",v:"NDMI",ph:"出苗、营养生长",v2:"少雨与苗情为主线，MA 雷达水面证据单薄。",c:0},
+    {z:"中西",st:"MT、GO、MS、MG",h:"高温",v:"NDMI",ph:"开花、灌浆",v2:"MT 热旱与过湿落区差异是关键变量。",c:1},
+    {z:"东南",st:"SP、MG",h:"强降水",v:"NDVI",ph:"开花",v2:"优先关注自生豆锈病与强雨区。MG 南部缺独立覆盖。",c:2},
+    {z:"南部",st:"PR、RS、SC",h:"强降水",v:"NDVI",ph:"出苗、开花、灌浆",v2:"优先关注低洼排水与锈病。",c:3},
+    {z:"边际",st:"BA",h:"干热复合",v:"NDVI",ph:"营养生长至灌浆",v2:"同时关注尚未播种地块的墒情。",c:4}
+  ],
+  rust:{note:"登记口径截至 12-07；湿润适宜度为未来 7 天相对湿度达 90% 的采样占比，与 2021–25 年 12 月完整窗比较",
+    rows:[
+      {st:"BA",c:"0/0/0/0",wk:"0",last:"本季无",rain:"7.7",hum:"偏低 · P9",sc:"0.26"},
+      {st:"GO",c:"1/0/0/0",wk:"0",last:"11-29",rain:"47.4",hum:"居中 · P44",sc:"1.11"},
+      {st:"MA",c:"0/0/0/0",wk:"0",last:"本季无",rain:"10.7",hum:"偏低 · P0",sc:"0.12"},
+      {st:"MG",c:"3/0/0/1",wk:"2",last:"12-02",rain:"47.4",hum:"居中 · P34",sc:"8.06"},
+      {st:"MS",c:"9/0/0/0",wk:"5",last:"12-04",rain:"55.1",hum:"偏高 · P74",sc:"30.26"},
+      {st:"MT",c:"0/0/0/0",wk:"0",last:"本季无",rain:"24.3",hum:"偏低 · P14",sc:"0.68"},
+      {st:"PI",c:"0/0/0/0",wk:"0",last:"本季无",rain:"13.7",hum:"偏低 · P6",sc:"0.16"},
+      {st:"PR",c:"52/18/1/1",wk:"20",last:"12-04",rain:"173.9",hum:"偏高 · P100",sc:"90.08"},
+      {st:"RS",c:"6/1/0/0",wk:"3",last:"12-04",rain:"137.2",hum:"偏高 · P100",sc:"32.88"},
+      {st:"SC",c:"2/0/0/0",wk:"1",last:"12-01",rain:"216.6",hum:"偏高 · P100",sc:"29.44"},
+      {st:"SP",c:"3/13/0/1",wk:"0",last:"11-25",rain:"85.2",hum:"偏高 · P97",sc:"45.56"},
+      {st:"TO",c:"0/0/0/0",wk:"0",last:"本季无",rain:"16.8",hum:"偏低 · P14",sc:"0.12"}
+    ],
+    stages:[
+      {s:"出苗期",d:"猝倒及根颈腐烂；幼苗缺株",p:"小玉米螟、茎象甲、苗期甲虫",f:"看缺苗原因与茎基部取食迹象"},
+      {s:"营养生长期",d:"亚洲大豆锈病、霜霉病、蛙眼叶斑；矮化斑块关注根结线虫（需实验室鉴定）",p:"食叶夜蛾、叶甲、粉虱",f:"看冠层、叶片取食与病斑，关注当地已登记病害"},
+      {s:"开花期",d:"白霉病、亚洲大豆锈病、靶斑病",p:"食叶夜蛾、迁入田间的蝽类",f:"看冠层和花部，蝽类随结荚进程继续监测"},
+      {s:"灌浆期",d:"亚洲大豆锈病、靶斑病、晚季叶斑病",p:"褐蝽等蝽类、荚部取食毛虫",f:"检查荚和籽粒受害迹象"},
+      {s:"成熟期",d:"晚季叶部病害、紫斑病、荚枯与籽粒病害",p:"复核蝽类和蛀食造成的籽粒损伤",f:"区分前期累积损伤与当期活动害虫"},
+      {s:"收获期",d:"核验籽粒霉变、病斑与质量记录",p:"检查受损或皱缩籽粒及虫害鉴定记录",f:"质量核验窗口，历史损伤不能确定当期虫口"}
+    ]},
+  conf:{note:"可分级比例低时，州级长势结论不可外推；重合率低表示两套模式触发落区不一致",
+    rows:[
+      {st:"MT",cv:"15.39%",fr:"12-06（3 天）",ag:"干旱 11% · 高温 0%",gap:"干旱与过湿同州不同田块，不可合并"},
+      {st:"PR",cv:"5.35%",fr:"12-07（2 天）",ag:"强降水 0%",gap:"24h 强雨实测仅覆盖部分作区"},
+      {st:"RS",cv:"9.12%",fr:"12-05（4 天）",ag:"过湿 69% · 内涝 41%",gap:"冠层样本 14.1 ha（12/07 期）曾低至 0%"},
+      {st:"GO",cv:"8.81%",fr:"12-05（4 天）",ag:"干旱 16%",gap:"干旱峰日面积 27.3 万 ha 与可分级 28.8 万 ha 不同源"},
+      {st:"MS",cv:"4.16%",fr:"11-30（9 天）",ag:"干热 0%",gap:"时效超 7 天，长势结论仅作参考"},
+      {st:"MG",cv:"10.89%",fr:"12-04（5 天）",ag:"高温 54%",gap:"州级值含南部，南部缺独立覆盖"},
+      {st:"BA",cv:"25.99%",fr:"12-04（5 天）",ag:"干热 高",gap:"NDVI 处历史低端，NDMI P20"},
+      {st:"MA",cv:"0.03%",fr:"12-04（5 天）",ag:"—",gap:"可分级仅 0.02 万 ha，不可用"},
+      {st:"PI",cv:"3.79%",fr:"12-04（5 天）",ag:"—",gap:"无同月历史基线，无百分位"},
+      {st:"SC",cv:"1.23%",fr:"12-04（5 天）",ag:"强降水 高",gap:"播种遥感分支无有效像元"},
+      {st:"SP",cv:"1.82%",fr:"12-02（7 天）",ag:"—",gap:"样本过薄，只可用于定位复查"},
+      {st:"TO",cv:"41.53%",fr:"12-04（5 天）",ag:"—",gap:"覆盖好但正常档仅 27%，偏弱为主"}
+    ]}
 };
 
-/* ---------- 灾害预测（置顶） ---------- */
-function renderHazard(hz) {
-  const head = `<tr class="grp">
-      <th rowspan="2" style="width:150px;">风险类型</th>
-      <th colspan="5" class="grp-start">未来风险窗口 · 12-05 起</th>
-    </tr>
-    <tr>
-      ${hz.windows.map((w, i) => `<th class="${i === 0 ? "grp-start" : ""}" style="width:206px;">${w}<div class="th-sub">${esc(hz.dates[i])}</div></th>`).join("")}
-    </tr>`;
+const P1207 = {
+  id:"2026-12-07", short:"12-07", tag:"灾害预警期", tagCls:"",
+  sub:"南部强雨 + MT 高温 · 长势首次接入",
+  mode:"vigor", sowMode:"1207",
+  title:"巴西大豆 · 监测与预测周报",
+  meta:["监测时点 2026-12-07 UTC","官方口径 CONAB 11/27","单位：进度 % · 面积 万 ha · 指数无量纲"],
+  lede:`<span class="tag">一句话研判</span><b>RS 苗期需关注强雨后田间积水，PR 开花和灌浆田需结合雨情看锈病；MT 开花、灌浆田面临高温，GFS 对干旱的预报范围更广、IFS 对持续过湿更广。</b>BA 需跟踪高温与少雨在同一田块同日出现的风险。`,
+  kpis:[
+    {l:"全国已播", v:"89.5", u:"%", n:"MT、SP 已播完，MA 41%"},
+    {l:"强雨作区", v:"44.3", u:"万 ha", n:"PR 24h ≥50mm"},
+    {l:"锈病周记录", v:"31", u:"条", n:"PR 20 条"},
+    {l:"雷达淹水", v:"183.8", u:"ha", n:"RS 单景质控值"}
+  ],
+  mapNote:"底色＝NDVI 同月历史百分位；色点＝该州最高等级风险",
+  legend:[["#8fae96","P80–P100"],["#c2d3c4","P40–P60"],["#d8bd93","P0–P20"],["#aec4d9","强雨主区"],["#e9ebee","无对比资料"]],
+  states:[
+    {st:"MT",cls:"dry",lv:"hi",stage:"营养生长、开花、灌浆",risks:["heat","dry","wet"],
+      vigor:"NDVI 0.744 · P80",cover:"有效 2.57% · 29.3 万 ha",rust:"本季 0 条",
+      verdict:"GFS 高温 1,035.8 万 ha 对 IFS 0.307，分歧 99.9%，旱涝落区不可合并。"},
+    {st:"PR",cls:"wet",lv:"hi",stage:"出苗、营养生长、开花、灌浆",risks:["rain","wet","waterlog"],
+      vigor:"NDVI 0.797 · P100",cover:"有效 3.71% · 22.4 万 ha",rust:"商业田 52 / 自生豆 18 / 孢子 1",
+      verdict:"24h 强雨覆盖 44.3 万 ha，锈病登记 52 条，南部首要关注州。"},
+    {st:"RS",cls:"wet",lv:"hi",stage:"出苗、营养生长",risks:["rain","waterlog","flood","wet"],
+      vigor:"NDVI 0.495 · P80",cover:"有效 0.00% · 14.1 ha",rust:"商业田 6 / 自生豆 1",
+      verdict:"雷达 12-04 单景 183.8 ha 淹水；冠层样本几乎为零，长势不可判断。"},
+    {st:"GO",cls:"fair",lv:"hi",stage:"出苗、营养生长、开花",risks:["heat","dry","rain"],
+      vigor:"NDVI 0.730 · P60",cover:"有效 6.06% · 28.2 万 ha",rust:"商业田 1",
+      verdict:"绿度居中，干旱与高温高等级；开花期水分是主要观察点。"},
+    {st:"MS",cls:"dry",lv:"hi",stage:"营养生长、开花",risks:["heat","dry","rain","waterlog"],
+      vigor:"NDVI 0.555 · P0",cover:"有效 0.16% · 0.57 万 ha",rust:"商业田 9",
+      verdict:"百分位 P0 但样本 0.16%，不足以判断州级长势。"},
+    {st:"MG",cls:"dry",lv:"hi",stage:"出苗、营养生长、开花",risks:["heat","dry","rain"],
+      vigor:"NDVI 0.539 · P0",cover:"有效 27.69% · 52.4 万 ha",rust:"商业田 3 / 预警单元 1",
+      verdict:"绿度与水分均处历史低端，样本 27.7% 最厚，可信度最高。"},
+    {st:"BA",cls:"dry",lv:"hi",stage:"出苗、营养生长、开花、灌浆",risks:["dryheat","heat","dry"],
+      vigor:"NDVI 0.357 · P0",cover:"有效 59.60% · 136.3 万 ha",rust:"本季无",
+      verdict:"站温 38°C；NDVI 历史低端、NDMI P20；干热覆盖营养生长至灌浆。"},
+    {st:"MA",cls:"weak",lv:"hi",stage:"出苗、营养生长",risks:["heat","dry","dryheat"],
+      vigor:"NDVI 0.285 · 无基线",cover:"有效 24.36% · 31.8 万 ha",rust:"本季无",
+      verdict:"播种最晚（41%），无同期基线，长势只作趋势观察。"},
+    {st:"PI",cls:"dry",lv:"hi",stage:"出苗、营养生长",risks:["heat","dry","dryheat"],
+      vigor:"NDVI 0.292 · 无基线",cover:"有效 55.65% · 65.9 万 ha",rust:"本季无",
+      verdict:"站温 38°C；苗期少雨，关注出苗整齐度。"},
+    {st:"SC",cls:"wet",lv:"hi",stage:"出苗、营养生长、开花",risks:["rain","wet","flood"],
+      vigor:"NDVI 0.394 · P0",cover:"有效 0.49% · 0.36 万 ha",rust:"商业田 2",
+      verdict:"播种遥感无有效结果，强雨与锈病为主。"},
+    {st:"SP",cls:"fair",lv:"mid",stage:"出苗、营养生长、开花",risks:["rain","dry"],
+      vigor:"NDVI 0.620 · P40",cover:"有效 14.58% · 22.5 万 ha",rust:"商业田 3 / 自生豆 13",
+      verdict:"自生豆登记 13 条；州级长势中等。"},
+    {st:"TO",cls:"dry",lv:"hi",stage:"出苗、营养生长、开花",risks:["heat","dryheat","dry","rain"],
+      vigor:"NDVI 0.458 · P0",cover:"有效 0.08% · 0.10 万 ha",rust:"本季无",
+      verdict:"覆盖 0.08%，仅能定位重点区域。"}
+  ],
+  sow:{cols:[
+      {k:"act",t:"11-27 官方",s:"CONAB",g:1},{k:"a",t:"A · 无遥感",s:"目标 12-04",g:1},
+      {k:"b",t:"B · 遥感融合"},{k:"src",t:"遥感来源 · 观测日"},{k:"ph",t:"地区物候代理",lt:1}],
+    rows:[
+      {st:"MT",act:"100.0",a:"100.00",b:"100.00",src:"BR36 · 12-01",ph:"营养生长、开花、灌浆"},
+      {st:"PR",act:"96.0",a:"98.34",b:"98.20",src:"BR36 · 12-02",ph:"出苗、营养生长、开花、灌浆"},
+      {st:"RS",act:"78.0",a:"87.75",b:"87.52",src:"BR36 · 11-30",ph:"出苗、营养生长"},
+      {st:"GO",act:"96.0",a:"99.33",b:"98.59",src:"BR36 · 12-02",ph:"出苗、营养生长、开花"},
+      {st:"MS",act:"99.0",a:"100.00",b:"100.00",src:"BR36 · 11-30",ph:"营养生长、开花"},
+      {st:"MG",act:"92.0",a:"97.87",b:"96.73",src:"BR100 · 11-29",ph:"出苗、营养生长、开花"},
+      {st:"BA",act:"90.0",a:"93.10",b:"94.76",src:"BR100 · 11-29",ph:"出苗、营养生长、开花、灌浆"},
+      {st:"MA",act:"41.0",a:"46.48",b:"49.56",src:"BR100 · 12-02",ph:"出苗、营养生长"},
+      {st:"PI",act:"75.0",a:"83.98",b:"88.26",src:"BR100 · 11-29",ph:"出苗、营养生长"},
+      {st:"SC",act:"74.0",a:"80.17",b:"",src:"无有效结果",ph:"出苗、营养生长、开花"},
+      {st:"SP",act:"100.0",a:"100.00",b:"100.00",src:"BR36 · 12-02",ph:"出苗、营养生长、开花"},
+      {st:"TO",act:"87.0",a:"94.52",b:"94.15",src:"BR36 · 12-02",ph:"出苗、营养生长、开花"}
+    ],
+    foot:"★ 核心州 ｜ 本期为技术路线待定版，长势首次接入，无三级分级与单产试行。"},
+  prog:{l1:"11-27 官方",l2:"遥感预测 B",l3:"无遥感预测 A",note:"三条分别为 11-27 官方、遥感融合、无遥感预测",
+    rows:[
+      {st:"MT",r1:100,r2:100,r3:100},{st:"PR",r1:96,r2:98.2,r3:98.34},{st:"RS",r1:78,r2:87.52,r3:87.75},
+      {st:"GO",r1:96,r2:98.59,r3:99.33},{st:"MS",r1:99,r2:100,r3:100},{st:"MG",r1:92,r2:96.73,r3:97.87},
+      {st:"BA",r1:90,r2:94.76,r3:93.1},{st:"MA",r1:41,r2:49.56,r3:46.48},{st:"PI",r1:75,r2:88.26,r3:83.98},
+      {st:"SC",r1:74,r2:NaN,r3:80.17},{st:"SP",r1:100,r2:100,r3:100},{st:"TO",r1:87,r2:94.15,r3:94.52}
+    ]},
+  pheno:{actLabel:"11-27 官方",refLabel:"历史五年同期均值",
+    rows:[{stage:"出苗",act:9.26,ref:13.12},{stage:"营养生长",act:70.91,ref:73.24},{stage:"开花",act:13.43,ref:10.50},
+      {stage:"籽粒灌浆",act:6.40,ref:3.14},{stage:"成熟",act:0.00,ref:0.00},{stage:"收获",act:0.00,ref:0.00}]},
+  vigor:{note:"本期为四指数逐州值，三级分级与优良率尚未接入",
+    rows:[
+      {st:"MT",v:"0.744",vp:"P80",vc:"2.57%",e:"0.815",ep:"P80",m:"0.284",mp:"P80",w:"−0.674",wc:"4.89%",yoy:"—"},
+      {st:"PR",v:"0.797",vp:"P100",vc:"3.71%",e:"0.752",ep:"P80",m:"0.302",mp:"P80",w:"−0.710",wc:"4.77%",yoy:"—"},
+      {st:"RS",v:"0.495",vp:"P80",vc:"0.00%",e:"0.383",ep:"P80",m:"0.101",mp:"P80",w:"−0.525",wc:"0.18%",yoy:"—"},
+      {st:"GO",v:"0.730",vp:"P60",vc:"6.06%",e:"0.763",ep:"P60",m:"0.280",mp:"P60",w:"−0.654",wc:"7.33%",yoy:"—"},
+      {st:"MS",v:"0.555",vp:"P0",vc:"0.16%",e:"0.573",ep:"P20",m:"0.132",mp:"P0",w:"−0.499",wc:"0.20%",yoy:"—"},
+      {st:"MG",v:"0.539",vp:"P0",vc:"27.69%",e:"0.450",ep:"P0",m:"0.035",mp:"P0",w:"−0.555",wc:"28.63%",yoy:"—"},
+      {st:"BA",v:"0.357",vp:"P0",vc:"59.60%",e:"0.285",ep:"P20",m:"−0.124",mp:"P20",w:"−0.495",wc:"26.95%",yoy:"—"},
+      {st:"MA",v:"0.285",vp:"无基线",vc:"24.36%",e:"0.219",ep:"无基线",m:"−0.207",mp:"无基线",w:"−0.343",wc:"0.19%",yoy:"—"},
+      {st:"PI",v:"0.292",vp:"无基线",vc:"55.65%",e:"0.207",ep:"无基线",m:"−0.208",mp:"无基线",w:"−0.442",wc:"3.09%",yoy:"—"},
+      {st:"SC",v:"0.394",vp:"P0",vc:"0.49%",e:"0.387",ep:"P0",m:"0.088",mp:"P0",w:"−0.367",wc:"0.22%",yoy:"—"},
+      {st:"SP",v:"0.620",vp:"P40",vc:"14.58%",e:"0.533",ep:"P40",m:"0.166",mp:"P40",w:"−0.600",wc:"15.22%",yoy:"—"},
+      {st:"TO",v:"0.458",vp:"P0",vc:"0.08%",e:"0.343",ep:"P0",m:"−0.081",mp:"P0",w:"−0.427",wc:"9.17%",yoy:"—"}
+    ],
+    gradeTitle:"优良率（代理）：该期未接入",
+    gradeNote:"", grades:[]},
+  hzEvents:{note:"未来 14 天最值得跟踪的风险事件", unit:["GFS 面积","IFS 面积"],
+    rows:[
+      {k:"高温",st:"MT",w:"12-08–12-21",a:"1,035.8 ／ 0.3",c:"分歧 99.9%"},
+      {k:"持续过湿",st:"MT",w:"12-09–12-21",a:"41.9 ／ 1,015.0",c:"分歧 98.14%"},
+      {k:"强降水",st:"RS",w:"12-09–12-14",a:"545.9 ／ 386.3",c:"重合 86.05%"},
+      {k:"干旱",st:"MT",w:"12-09–12-21",a:"496.1 ／ 75.9",c:"重合 85.28%"},
+      {k:"干热复合",st:"BA",w:"12-08–12-17",a:"227.3 ／ 133.4",c:"重合 57.51%"}
+    ]},
+  couple:{note:"该期尚未提供灾种×阶段×单产关联表，以下为地区物候代理与后续监测",
+    rows:[]},
+  zones:[
+    {z:"北部",st:"MA、PI、TO",h:"干旱",v:"NDMI",ph:"出苗、营养生长",v2:"跟踪播种与出苗墒情；MA 雷达水面单独核实。",c:0},
+    {z:"中西",st:"MT、GO、MS、MG",h:"高温",v:"NDMI",ph:"开花、灌浆",v2:"MT 高温落区是关键变量；MS 结合分区虫情查田。",c:1},
+    {z:"东南",st:"SP",h:"强降水",v:"NDVI",ph:"开花",v2:"SP 商业田与自生豆分开记录。",c:2},
+    {z:"南部",st:"PR、RS、SC",h:"强降水",v:"NDVI",ph:"出苗、开花、灌浆",v2:"先查苗田积水与可入田条件，再等雷达过境核对水面。",c:3},
+    {z:"边际",st:"BA",h:"干热复合",v:"NDVI",ph:"营养生长至灌浆",v2:"先看少雨是否与高温同日同地，再比同批田块冠层水分。",c:4}
+  ],
+  rust:{note:"截至 12-07 本季锈病登记；本周观测记录 31 条（PR 20、MS 5、RS 3、MG 2、SC 1）",
+    rows:[
+      {st:"BA",c:"0/0/0/0",wk:"0",last:"—",rain:"7.7",hum:"偏低 · P9",sc:"0.26"},
+      {st:"GO",c:"1/0/0/0",wk:"0",last:"11-29",rain:"47.4",hum:"居中 · P44",sc:"1.11"},
+      {st:"MA",c:"0/0/0/0",wk:"0",last:"—",rain:"10.7",hum:"偏低 · P0",sc:"0.12"},
+      {st:"MG",c:"3/0/0/1",wk:"2",last:"12-02",rain:"47.4",hum:"居中 · P34",sc:"8.06"},
+      {st:"MS",c:"9/0/0/0",wk:"5",last:"12-04",rain:"55.1",hum:"偏高 · P74",sc:"30.26"},
+      {st:"MT",c:"0/0/0/0",wk:"0",last:"—",rain:"24.3",hum:"偏低 · P14",sc:"0.68"},
+      {st:"PI",c:"0/0/0/0",wk:"0",last:"—",rain:"13.7",hum:"偏低 · P6",sc:"0.16"},
+      {st:"PR",c:"52/18/1/1",wk:"20",last:"12-04",rain:"173.9",hum:"偏高 · P100",sc:"90.08"},
+      {st:"RS",c:"6/1/0/0",wk:"3",last:"12-04",rain:"137.2",hum:"偏高 · P100",sc:"32.88"},
+      {st:"SC",c:"2/0/0/0",wk:"1",last:"12-01",rain:"216.6",hum:"偏高 · P100",sc:"29.44"},
+      {st:"SP",c:"3/13/0/1",wk:"0",last:"11-25",rain:"85.2",hum:"偏高 · P97",sc:"45.56"},
+      {st:"TO",c:"0/0/0/0",wk:"0",last:"—",rain:"16.8",hum:"偏低 · P14",sc:"0.12"}
+    ],
+    stages:[
+      {s:"出苗期",d:"猝倒及根颈腐烂；幼苗缺株",p:"小玉米螟、茎象甲、苗期甲虫",f:"看缺苗原因与茎基部取食迹象"},
+      {s:"营养生长期",d:"亚洲大豆锈病、霜霉病、蛙眼叶斑；矮化斑块关注根部线虫（需实验室鉴定）",p:"食叶夜蛾、叶甲、粉虱",f:"看冠层、叶片取食与病斑"},
+      {s:"开花期",d:"白霉病、亚洲大豆锈病、靶斑病",p:"食叶夜蛾、迁入田间的蝽类",f:"看冠层和花部"},
+      {s:"灌浆期",d:"亚洲大豆锈病、靶斑病、晚季叶斑病",p:"褐蝽等蝽类、荚部取食毛虫",f:"检查荚和籽粒受害迹象"}
+    ]},
+  conf:{note:"本期为长势首期接入，覆盖率普遍偏低；引用前先看可分级比例",
+    rows:[
+      {st:"MT",cv:"2.57%",fr:"12-06",ag:"模式分歧 99.9%",gap:"高温与过湿落区几乎不重合"},
+      {st:"PR",cv:"3.71%",fr:"12-05",ag:"—",gap:"P100 但覆盖仅 3.71%，不能代表全州"},
+      {st:"RS",cv:"0.00%",fr:"12-06",ag:"强降水 86%",gap:"冠层仅 14.1 ha，表内 0.00% 为四舍五入"},
+      {st:"GO",cv:"6.06%",fr:"12-05",ag:"—",gap:"两期覆盖由 12.83% 降至 6.06%"},
+      {st:"MS",cv:"0.16%",fr:"12-03",ag:"—",gap:"样本 5,729.8 ha"},
+      {st:"MG",cv:"27.69%",fr:"12-04",ag:"—",gap:"两期覆盖由 0.45% 跃升至 27.69%"},
+      {st:"BA",cv:"59.60%",fr:"12-04",ag:"—",gap:"覆盖最高，但 NDVI 处历史低端"},
+      {st:"MA",cv:"24.36%",fr:"12-04",ag:"—",gap:"无同月历史基线"},
+      {st:"PI",cv:"55.65%",fr:"12-04",ag:"—",gap:"无同月历史基线"},
+      {st:"SC",cv:"0.49%",fr:"12-04",ag:"—",gap:"播种遥感分支无有效结果"},
+      {st:"SP",cv:"14.58%",fr:"12-04",ag:"—",gap:"无上次观测日，无法给变化"},
+      {st:"TO",cv:"0.08%",fr:"12-06",ag:"—",gap:"有效面积 955.8 ha"}
+    ]}
+};
 
-  const body = hz.rows.map(r => `<tr>
-      <td class="hz-name">
-        <span class="rz ${r.key}"><i class="rz-ico">${ICON[r.key] || ""}</i>${esc(r.risk)}</span>
-        <div class="rz-note">${esc(r.note || "")}</div>
-      </td>
-      ${r.states.map((s, i) => `<td class="hz-cell ${i === 0 ? "grp-start" : ""}">
-        ${s.length ? `<div class="hz-n">${s.length}<span>州</span></div>
-        <div class="chips">${s.map(c => `<i class="chip ${r.key}">${c}</i>`).join("")}</div>` : `<div class="hz-n dim0">—</div>`}
-      </td>`).join("")}
-    </tr>`).join("");
+const P1204 = {
+  id:"2026-12-04", short:"12-04", tag:"播种基线期", tagCls:"",
+  sub:"播种预测首版 · 仅天气与进度",
+  mode:"sowing", sowMode:"1204",
+  title:"巴西大豆 · 播种与物候进度",
+  meta:["预测日期 2026-12-04","官方口径 CONAB 11/27 周报（21-11 a 27-11）","单位：播种进度 % · 物候占已播面积 %"],
+  lede:`<span class="tag">一句话研判</span><b>12 州中 9 州播种较官方五年同期偏早，RS 领先 +11.00pp 最多；MA 仍偏晚，播种窗口未收。</b>本期只含播种、物候与灾害窗口，长势与病虫害尚未接入。`,
+  kpis:[
+    {l:"提前量", v:"7", u:"天", n:"对应官方 11-27"},
+    {l:"播种偏早", v:"9", u:"/ 12 州", n:"0 州偏晚", c:"early"},
+    {l:"领先同期最多", v:"RS", u:"87.75%", n:"同期 67.00%"},
+    {l:"平均绝对误差", v:"1.26", u:"pp", n:"±2pp 内 6 州"}
+  ],
+  mapNote:"底色＝播种早晚（相对官方五年同期）",
+  legend:[["#8fae96","偏早（≥ +2pp）"],["#c2d3c4","略早"],["#e3d2ad","接近常态"],["#aec4d9","偏晚"],["#e9ebee","无数据"]],
+  states:[
+    {st:"MT",cls:"weak",lv:"",stage:"—",risks:["heat"],vigor:"预测 100.00% · 同期 99.72%",cover:"—",rust:"—",verdict:"已播完，较五年同期 +0.28pp，接近常态。"},
+    {st:"PR",cls:"fair",lv:"",stage:"—",risks:["rain"],vigor:"预测 98.34% · 同期 96.80%",cover:"—",rust:"—",verdict:"较同期 +1.54pp，接近常态。"},
+    {st:"RS",cls:"good",lv:"",stage:"—",risks:["rain","waterlog"],vigor:"预测 87.75% · 同期 67.00%",cover:"—",rust:"—",verdict:"领先同期最多，+10.75pp。"},
+    {st:"GO",cls:"good",lv:"",stage:"—",risks:["heat","dry"],vigor:"预测 99.33% · 同期 89.40%",cover:"—",rust:"—",verdict:"较同期 +9.93pp，进度偏早。"},
+    {st:"MS",cls:"good",lv:"",stage:"—",risks:["heat"],vigor:"预测 100.00% · 同期 97.80%",cover:"—",rust:"—",verdict:"已播完，+2.20pp。"},
+    {st:"MG",cls:"good",lv:"",stage:"—",risks:["heat","rain"],vigor:"预测 97.87% · 同期 89.96%",cover:"—",rust:"—",verdict:"+7.91pp，进度偏早。"},
+    {st:"BA",cls:"good",lv:"",stage:"—",risks:["dryheat"],vigor:"预测 93.10% · 同期 83.60%",cover:"—",rust:"—",verdict:"+9.50pp，周增 15pp。"},
+    {st:"MA",cls:"good",lv:"",stage:"—",risks:["heat"],vigor:"预测 46.48% · 同期 43.00%",cover:"—",rust:"—",verdict:"+3.48pp，为全国播种最晚州。"},
+    {st:"PI",cls:"good",lv:"",stage:"—",risks:["heat"],vigor:"预测 83.98% · 同期 65.80%",cover:"—",rust:"—",verdict:"领先 +18.18pp，12 州最大。"},
+    {st:"SC",cls:"good",lv:"",stage:"—",risks:["rain"],vigor:"预测 80.17% · 同期 72.20%",cover:"—",rust:"—",verdict:"遥感分支无有效结果，仅给 A 值。"},
+    {st:"SP",cls:"fair",lv:"",stage:"—",risks:["rain"],vigor:"预测 100.00% · 同期 99.00%",cover:"—",rust:"—",verdict:"+1.00pp，接近常态。"},
+    {st:"TO",cls:"good",lv:"",stage:"—",risks:["heat","rain"],vigor:"预测 94.52% · 同期 85.60%",cover:"—",rust:"—",verdict:"+8.92pp，进度偏早。"}
+  ],
+  sow:{cols:[
+      {k:"a",t:"A · 无遥感",s:"目标 12-04",g:1},{k:"b",t:"B · 遥感融合"},{k:"bd",t:"B − A",s:"pp"},
+      {k:"m5",t:"官方五年同期",s:"%"},{k:"judge",t:"综合判断",lt:1},
+      {k:"last",t:"上期预测",s:"目标 11-30",g:1},{k:"act",t:"11/27 官方"},{k:"inc",t:"周增",s:"pp"},{k:"err",t:"误差",s:"pp"}],
+    rows:[
+      {st:"MT",a:"100.00",b:"100.00",bd:"0.00",m5:"99.72",judge:"接近常态，较五年同期 +0.28pp",last:"100.00",act:"100.00",inc:"+0.00",err:"0.00"},
+      {st:"PR",a:"98.34",b:"98.20",bd:"−0.14",m5:"96.80",judge:"接近常态，较五年同期 +1.54pp",last:"94.94",act:"96.00",inc:"+7.00",err:"1.06"},
+      {st:"RS",a:"87.75",b:"87.52",bd:"−0.23",m5:"67.00",judge:"播种偏早，较五年同期 +10.75pp",last:"77.39",act:"78.00",inc:"+16.00",err:"0.61"},
+      {st:"GO",a:"99.33",b:"98.59",bd:"−0.74",m5:"89.40",judge:"播种偏早，较五年同期 +9.93pp",last:"97.31",act:"96.00",inc:"+4.00",err:"−1.31"},
+      {st:"MS",a:"100.00",b:"100.00",bd:"0.00",m5:"97.80",judge:"播种偏早，较五年同期 +2.20pp",last:"99.00",act:"99.00",inc:"+2.00",err:"0.00"},
+      {st:"MG",a:"97.87",b:"96.73",bd:"−1.14",m5:"89.96",judge:"播种偏早，较五年同期 +7.91pp",last:"97.16",act:"92.00",inc:"+1.90",err:"−5.16"},
+      {st:"BA",a:"93.10",b:"94.76",bd:"1.66",m5:"83.60",judge:"播种偏早，较五年同期 +9.50pp",last:"83.57",act:"90.00",inc:"+15.00",err:"6.43"},
+      {st:"MA",a:"46.48",b:"49.56",bd:"3.08",m5:"43.00",judge:"播种偏早，较五年同期 +3.48pp",last:"42.16",act:"41.00",inc:"+6.00",err:"−1.16"},
+      {st:"PI",a:"83.98",b:"88.26",bd:"4.28",m5:"65.80",judge:"播种偏早，领先 +18.18pp",last:"65.14",act:"75.00",inc:"+28.00",err:"9.86"},
+      {st:"SC",a:"80.17",b:"",bd:"",m5:"72.20",judge:"播种偏早，+7.97pp；B 值不给出",last:"83.00",act:"74.00",inc:"+0.71",err:"−9.00"},
+      {st:"SP",a:"100.00",b:"100.00",bd:"0.00",m5:"99.00",judge:"接近常态，+1.00pp",last:"98.34",act:"100.00",inc:"+3.00",err:"1.66"},
+      {st:"TO",a:"94.52",b:"94.15",bd:"−0.37",m5:"85.60",judge:"播种偏早，+8.92pp",last:"75.08",act:"87.00",inc:"+23.00",err:"11.92"}
+    ],
+    foot:"★ 核心州 ｜ 遥感数据截至 12-02 ｜ SC 质控后有效面积为零，B 值不给出。"},
+  prog:{l1:"11-27 官方",l2:"12-04 预测 A",l3:"官方五年同期",note:"三条分别为 11/27 官方、12/4 预测 A、官方五年同期",
+    rows:[
+      {st:"MT",r1:100,r2:100,r3:99.72},{st:"PR",r1:96,r2:98.34,r3:96.8},{st:"RS",r1:78,r2:87.75,r3:67},
+      {st:"GO",r1:96,r2:99.33,r3:89.4},{st:"MS",r1:99,r2:100,r3:97.8},{st:"MG",r1:92,r2:97.87,r3:89.96},
+      {st:"BA",r1:90,r2:93.1,r3:83.6},{st:"MA",r1:41,r2:46.48,r3:43},{st:"PI",r1:75,r2:83.98,r3:65.8},
+      {st:"SC",r1:74,r2:80.17,r3:72.2},{st:"SP",r1:100,r2:100,r3:99},{st:"TO",r1:87,r2:94.52,r3:85.6}
+    ]},
+  pheno:{actLabel:"11-27 官方",refLabel:"历史五年同期均值",
+    rows:[{stage:"出苗",act:9.26,ref:13.12},{stage:"营养生长",act:70.91,ref:73.24},{stage:"开花",act:13.43,ref:10.50},
+      {stage:"籽粒灌浆",act:6.40,ref:3.14},{stage:"成熟",act:0.00,ref:0.00},{stage:"收获",act:0.00,ref:0.00}]},
+  zones:[
+    {z:"北部",st:"BA、MA、PI、TO",h:"高温",v:"—",ph:"播种收尾",v2:"集合支持下界 18%（MA）；高温窗口 1–14 天全覆盖，苗期关注墒情。",c:0},
+    {z:"中西",st:"MT、GO、MS、MG",h:"强降水",v:"—",ph:"播种完成",v2:"10 州强降水窗口 1–14 天全覆盖，低洼地块提前安排排水。",c:2},
+    {z:"东南",st:"SP",h:"强降水",v:"—",ph:"播种完成",v2:"集合支持下界 2%，仅部分时段。",c:3},
+    {z:"南部",st:"PR、RS、SC",h:"强降水 / 内涝",v:"—",ph:"播种进行中",v2:"RS 进度 87.75% 领先同期 +10.75pp，强雨期注意作业受阻。",c:3},
+    {z:"边际",st:"—",h:"—",v:"—",ph:"—",v2:"12-04 期未划边际分区。",c:4}
+  ],
+  hzWin:{windows:["1 天","3 天","5 天","7 天","14 天"],dates:["12-05","12-05 → 12-07","12-05 → 12-09","12-05 → 12-11","12-05 → 12-18"],
+    rows:[
+      {k:"heat",risk:"高温",note:"MA 集合支持下界 18%",sts:[["BA","GO","MA","MG","PI","TO"],["MA","PI","TO"],["MA","PI","TO"],["MA","PI","TO"],["MA","PI","TO"]]},
+      {k:"dryheat",risk:"干热复合",note:"MA 集合支持下界 4%",sts:[["BA","GO","MA","MG","PI"],["MA","PI"],["MA","PI"],["MA","PI"],["MA","PI"]]},
+      {k:"rain",risk:"强降水",note:"SP 集合支持下界 2%",sts:[["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"]]},
+      {k:"waterlog",risk:"农田内涝",note:"官方预警覆盖部分时段",sts:[["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","SP","TO"]]},
+      {k:"flood",risk:"河流洪水",note:"官方预警覆盖部分时段",sts:[["BA","GO","MA","MG","PI","PR","RS","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"],["BA","GO","MA","MG","MS","MT","PI","PR","RS","SC","SP","TO"]]}
+    ]}
+};
 
-  document.getElementById("tb-hazard").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+const PERIODS = [P1209, P1207, P1204];
+
+/* ================= 渲染 ================= */
+let cur = PERIODS[0], curState = "MT";
+
+function renderArch(){
+  document.getElementById("arch").innerHTML = PERIODS.map((p,i)=>`
+    <button class="arc${i===0&&p===cur?" on":""}" data-id="${p.id}">
+      <b>${p.id}<em class="${p.tagCls}">${p.tag}</em></b>
+      <span>${p.sub}</span>
+    </button>`).join("");
+  [].forEach.call(document.querySelectorAll(".arc"), b=>{
+    b.onclick = ()=>{
+      const p = PERIODS.find(x=>x.id===b.dataset.id);
+      pick(p);
+    };
+  });
+  [].forEach.call(document.querySelectorAll(".arc"), b=>{
+    b.classList.toggle("on", b.dataset.id === cur.id);
+  });
 }
 
-/* ---------- KPI ---------- */
-function renderKpis(rows) {
-  const errs = rows.map(r => num(r.act) - num(r.last));
-  const mae = errs.reduce((s, v) => s + Math.abs(v), 0) / errs.length;
-  const within2 = errs.filter(v => Math.abs(v) <= 2).length;
-  const early = rows.filter(r => judgeOf(diffOf(r)).key === "early").length;
-  const neutral = rows.filter(r => judgeOf(diffOf(r)).key === "neutral").length;
-  const late = rows.length - early - neutral;
-  const top = rows.reduce((m, r) => (diffOf(r) > diffOf(m) ? r : m), rows[0]);
+function pick(p){
+  cur = p; curState = CORE.find(st=>p.states.some(s=>s.st===st)) || "MT";
+  renderArch(); renderAll();
+}
 
-  const items = [
-    { l:"提前量", v:"7", u:"天", n:"12/4 预测对应官方 11/27 周报（CONAB 于 12/4 发布）" },
-    { l:"播种偏早", c:"early", v:`${early}`, u:`/ ${rows.length} 州`, n:`${neutral} 州接近常态、${late} 州偏晚 ｜ 以官方五年同期为界` },
-    { l:"领先同期最多", v: top.st, u:`${top.a}%`, n:`官方五年同期 ${top.m5}% ｜ 较同期 ${fmt(diffOf(top))}pp` },
-    { l:"平均绝对误差", v: mae.toFixed(2), u:"pp", n:`上期预测（目标 11/30）对 11/27 官方 ｜ ±2pp 以内 ${within2} 州` }
-  ];
-  document.getElementById("kpis").innerHTML = items.map(k => `
+function renderHead(){
+  const p = cur;
+  document.getElementById("h-title").textContent = p.title;
+  document.getElementById("h-meta").innerHTML = p.meta.map((m,i)=> (i?"<span class='dot'>｜</span>":"") + esc(m)).join("");
+  document.getElementById("lede").innerHTML = p.lede;
+}
+
+function renderKpis(){
+  const p = cur;
+  document.getElementById("kpis").innerHTML = p.kpis.map(k=>`
     <div class="kpi">
-      <div class="kl">${k.l}</div>
-      <div class="kv${k.c ? " " + k.c : ""}">${k.v}<small>${k.u}</small></div>
-      <div class="kn">${k.n}</div>
+      <div class="kl">${esc(k.l)}</div>
+      <div class="kv${k.c?" "+k.c:""}">${esc(k.v)}<small>${esc(k.u)}</small></div>
+      <div class="kn">${esc(k.n)}</div>
     </div>`).join("");
 }
 
-/* ---------- 播种早晚 ---------- */
-const RISK_ORDER = ["heat","dryheat","rain","waterlog","flood"];
-const RISK_NAME  = { heat:"高温", dryheat:"干热", rain:"强降水", waterlog:"内涝", flood:"洪水" };
+function renderMap(){
+  const p = cur, g = GEO;
+  const dots = p.states.map(s=>{
+    const [x,y] = POS[s.st];
+    const col = s.lv === "hi" ? "#b1524c" : s.lv === "mid" ? "#c8964a" : s.lv === "lo" ? "#8a9099" : "transparent";
+    if (col === "transparent") return "";
+    return `<circle class="dot-risk" cx="${(x/100)*g.W}" cy="${(y/100)*g.H+9.5}" r="3.2" fill="${col}"/>`;
+  }).join("");
+  const labels = p.states.map(s=>{
+    const [x,y] = POS[s.st];
+    return `<text class="lb lb-halo" x="${(x/100)*g.W}" y="${(y/100)*g.H}" data-st="${s.st}">${s.st}</text>`;
+  }).join("");
 
-/* 取该州在 12/05 当天窗口的风险类型 */
-function risksOf(st) {
-  const hz = DATA.hazards;
-  if (!hz || !hz.rows) return [];
-  return hz.rows.filter(r => r.key && r.states && r.states[0] && r.states[0].indexOf(st) > -1)
-    .sort((a, b) => RISK_ORDER.indexOf(a.key) - RISK_ORDER.indexOf(b.key))
-    .map(r => r.key);
+  let shapes = "";
+  Object.keys(g.states).forEach(sig=>{
+    const s = p.states.find(x=>x.st===sig);
+    const fill = s ? (CLS_FILL[s.cls]||CLS_FILL.none) : "#eff1f3";
+    const active = sig === curState;
+    const polys = g.states[sig].map(pts=>`<polygon class="st${s?"":" none"}" points="${pts}" fill="${fill}"
+      stroke="${active?"#111214":"#fff"}" stroke-width="${active?2:1.1}" data-st="${sig}"${s?' style="cursor:pointer"':''}/>`).join("");
+    shapes += polys;
+  });
+
+  document.getElementById("map").innerHTML =
+    `<svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="xMidYMid meet">${shapes}${dots}${labels}</svg>`;
+
+  document.getElementById("map-legend").innerHTML = p.legend
+    .map(([c,l])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")
+    + (p.states.some(s=>s.lv) ? `<span><i style="background:#b1524c;width:7px;height:7px;border-radius:50%"></i>高等级风险</span>`
+    + `<span><i style="background:#c8964a;width:7px;height:7px;border-radius:50%"></i>中等级</span>` : "");
+
+  [].forEach.call(document.querySelectorAll(".st"), el=>{
+    if (!el.dataset.st || el.classList.contains("none")) return;
+    el.onclick = ()=>{ curState = el.dataset.st; renderMap(); renderCards(); };
+  });
+  document.getElementById("n-map").textContent = "";
+  document.getElementById("f-map").textContent = "";
 }
 
-function riskTags(st) {
-  const ks = risksOf(st);
-  if (!ks.length) return "";
-  const shown = ks.slice(0, 2);
-  const rest = ks.length - shown.length;
-  return `<span class="rtags" title="12/05 风险：${ks.map(k => RISK_NAME[k]).join("、")}">${
-    shown.map(k => `<em class="rtag ${k}"><i>${ICON[k] || ""}</i>${RISK_NAME[k]}</em>`).join("")
-  }${rest > 0 ? `<b class="rzx">+${rest}</b>` : ""}</span>`;
+function renderCards(){
+  const p = cur;
+  const list = CORE.filter(st=>p.states.some(s=>s.st===st))
+    .concat(p.states.map(s=>s.st).filter(st=>CORE.indexOf(st)<0));
+  document.getElementById("ctabs").innerHTML = list.map(st=>{
+    const s = p.states.find(x=>x.st===st);
+    const fill = s ? (CLS_FILL[s.cls] || CLS_FILL.none) : CLS_FILL.none;
+    const on = st === curState;
+    return `<button class="ctab tfill${on?" on":""}" data-st="${st}"
+      style="background:${tint(fill)};box-shadow:inset 0 -3px 0 ${fill}${on?" , inset 0 0 0 1.5px #111214":""}">${CORE.indexOf(st)>-1?"★":""}${st}</button>`;
+  }).join("");
+  [].forEach.call(document.querySelectorAll(".ctab"), b=>{
+    b.onclick = ()=>{ curState = b.dataset.st; renderMap(); renderCards(); };
+  });
+
+  const s = p.states.find(x=>x.st===curState) || p.states[0];
+  const g = p.vigor && p.vigor.grades ? p.vigor.grades.find(x=>x.st===s.st) : null;
+  const rows = [
+    ["物候", s.stage],
+    ["长势", s.vigor],
+    ["可分级", s.cover],
+    ["锈病", s.rust]
+  ];
+  document.getElementById("ccard").className = "ccard " + (s.cls || "");
+  document.getElementById("ccard").innerHTML = `
+    <h3>${esc(s.st)}<i>${esc(NAMES[s.st]||"")} · ${esc((p.mode==="sowing"?CLS_NAME_SOW:CLS_NAME)[s.cls]||"无监测")}</i></h3>
+    <div class="rows">
+      ${rows.map(([k,v])=>`<div class="r"><k>${k}</k><v>${esc(v||"—")}</v></div>`).join("")}
+      <div class="r"><k>风险</k><v>${riskTags(p, s.st, 6) || '<span class="dim">未见高等级事件</span>'}</v></div>
+      ${g?`<div class="r"><k>三级占比</k><v>正常 ${g.n}% ／ 偏弱 ${g.w}% ／ 异常 ${g.b}% · ΔNDVI ${g.yoy?fmt(num(g.yoy)):"缺"}</v></div>`:""}
+    </div>
+    <div class="verdict">${esc(s.verdict||"")}</div>`;
 }
 
-function renderProgress(rows) {
-  const sorted = orderRows(rows);
-  const MAX = 100;
+/* ② 长势 */
+const yoy3 = y => {
+  const t = String(y).split("·")[0].trim();
+  const m = t.match(/-?\d+\.?\d*/g);
+  if (!m || t.indexOf("缺") > -1) return "同比 缺";
+  return m.slice(0,3).map(v => (Number(v) > 0 ? "+" : "") + Number(v).toFixed(2)).join(" ／ ");
+};
+function renderVigor(){
+  const p = cur, z = document.getElementById("vigor-zone");
+  document.getElementById("n-vigor").textContent = "";
+  if (!p.vigor){ z.innerHTML = empty("该期未接入","本档无长势数据。"); return; }
+  const v = p.vigor;
+  let html = `<div class="tw"><table>
+    <thead><tr class="grp"><th rowspan="2" style="width:86px">州</th>
+      <th colspan="3" class="grp-start">NDVI · 绿度</th><th colspan="2">EVI</th><th colspan="2">NDMI · 冠层水分</th>
+      <th colspan="2">NDWI · 地表水</th><th rowspan="2" style="width:186px">ΔNDVI ／ EVI ／ NDMI</th></tr>
+    <tr><th class="grp-start">值</th><th>百分位</th><th>覆盖</th><th>值</th><th>百分位</th>
+      <th>值</th><th>百分位</th><th>值</th><th>覆盖</th></tr></thead>
+    <tbody>${v.rows.map(r=>`
+      <tr><td class="st2">${r.st}<i>${NAMES[r.st]}</i></td>
+      <td class="grp-start"><b>${idx(r.v)}</b></td><td>${r.vp}</td><td>${cov(r.vc)}</td>
+      <td>${idx(r.e)}</td><td>${r.ep}</td><td>${idx(r.m)}</td><td>${r.mp}</td>
+      <td>${idx(r.w)}</td><td>${cov(r.wc)}</td>
+      <td class="lt">${esc(yoy3(r.yoy))}</td></tr>`).join("")}</tbody></table></div>
+`;
 
-  const body = sorted.map(r => {
-    const act = num(r.act), fc = num(r.a), m5 = num(r.m5);
-    const j = judgeOf(diffOf(r));
-    const label = j.key === "early" ? "偏早" : (j.key === "late" ? "偏晚" : "接近常态");
-    const star = isCore(r) ? `<em class="star">★</em>` : "";
-    return `<div class="pg-row${isCore(r) ? " core" : ""}">
-      <span class="nm">${star}${esc(r.st)}<i>${esc(CN[r.st] || "")}</i>${isCore(r) ? riskTags(r.st) : ""}</span>
-      <div class="tr">
-        <div class="bar act" style="width:${Math.min(act / MAX * 100, 100)}%"></div>
-        <div class="bar fc" style="width:${Math.min(fc / MAX * 100, 100)}%"></div>
-        <div class="bar md" style="width:${Math.min(m5 / MAX * 100, 100)}%"></div>
+  if (v.grades && v.grades.length){
+    const totN = sum(v.grades.map(g=>g.n*num(g.ha)/100)), totW = sum(v.grades.map(g=>g.w*num(g.ha)/100)), totB = sum(v.grades.map(g=>g.b*num(g.ha)/100));
+    const tot = totN+totW+totB;
+    html += `<div class="panel" style="margin-top:12px">
+      <div class="stack-top"><span>${esc(v.gradeTitle)}</span>
+        <span>12 州合计：正常 ${(totN/tot*100).toFixed(1)}% ／ 偏弱 ${(totW/tot*100).toFixed(1)}% ／ 异常 ${(totB/tot*100).toFixed(1)}%（按可分级面积加权）</span></div>
+      <div class="lg-legend" style="margin-bottom:8px">
+        <div class="lg"><i style="background:#8fae96;width:20px;height:9px"></i>正常</div>
+        <div class="lg"><i style="background:#e3d2ad;width:20px;height:9px"></i>偏弱</div>
+        <div class="lg"><i style="background:#d6a7a3;width:20px;height:9px"></i>明显异常</div>
+        <div class="lg"><i style="background:#e9ebee;width:20px;height:9px"></i>未分级（缺清晰像元或历史）</div>
       </div>
-      <span class="v">${act.toFixed(2)}%</span>
-      <span class="v">${fc.toFixed(2)}%</span>
-      <span class="tag ${j.key}"><i></i>${label}</span>
+      ${v.grades.map(g=>`
+        <div class="grade">
+          <span class="g-nm">${g.st}</span>
+          <span class="gbar" title="可分级 ${g.ha} 万 ha">
+            <span style="width:${g.n}%;background:#8fae96"></span>
+            <span style="width:${g.w}%;background:#e3d2ad"></span>
+            <span style="width:${g.b}%;background:#d6a7a3"></span>
+          </span>
+          <span class="g-f">可分级 ${SLIM(String(g.ha)+" 万 ha")} ／ ${SLIM(g.cv)}</span>
+          <span class="g-y">${g.yoy?("ΔNDVI "+fmt(num(g.yoy))):"同比 缺"}</span>
+        </div>`).join("")}
+</div>`;
+
+
+    html += `<div class="panel" style="margin-top:12px">
+      <div class="stack-top"><span>单产倾向 · 12 州试行</span><span>MAE 332.3 kg/ha</span></div>
+      <div class="tw" style="border:0"><table>
+        <thead><tr class="grp"><th rowspan="2">州</th><th colspan="2" class="grp-start">官方 CONAB</th><th class="grp-start" rowspan="2">官方 IBGE<br>kg/ha</th>
+          <th colspan="3" class="grp-start">试行单产</th></tr>
+        <tr><th class="grp-start">kg/ha</th><th>同比</th><th class="grp-start">kg/ha</th><th>同比</th><th>80% 区间</th></tr></thead>
+        <tbody>${v.yld.rows.map(r=>`<tr><td class="st2">${r.st}</td>
+          <td class="grp-start">${r.c}</td><td>${r.cy}</td><td class="grp-start">${r.i}</td>
+          <td class="grp-start">${r.t}</td><td>${r.ty}</td><td class="dim">${r.r}</td></tr>`).join("")}</tbody></table></div>
+</div>`;
+  } else {
+    html += empty("优良率（代理）该期未接入", "三期未提供三级占比与原生评级。");
+  }
+  z.innerHTML = html;
+}
+
+/* ③ 灾害×物候 */
+function renderCouple(){
+  const p = cur, z = document.getElementById("couple-zone");
+  document.getElementById("n-couple").textContent = "";
+  let html = "";
+
+  if (p.hzWin){
+    html += `<div class="tw"><table><thead>
+      <tr class="grp"><th rowspan="2" style="width:150px">风险类型</th><th colspan="5" class="grp-start">未来风险窗口 · 12-05 起</th></tr>
+      <tr>${p.hzWin.windows.map((w,i)=>`<th class="${i===0?"grp-start":""}" style="width:200px">${w}<div class="th-sub">${p.hzWin.dates[i]}</div></th>`).join("")}</tr>
+      </thead><tbody>${p.hzWin.rows.map(r=>`<tr>
+        <td class="lt"><b style="font-size:12px">${r.risk}</b><div class="dim">${esc(r.note)}</div></td>
+        ${r.sts.map((s,i)=>`<td class="lt ${i===0?"grp-start":""}">${s.length?`<b>${s.length}</b><span class="dim"> 州</span><div class="rtags" style="margin-top:3px">${s.map(x=>`<em class="rtag ${r.k}">${x}</em>`).join("")}</div>`:`<span class="dim">—</span>`}</td>`).join("")}
+        </tr>`).join("")}</tbody></table></div>
+`;
+    z.innerHTML = html; return;
+  }
+
+  if (p.hzMatrix){
+    html += `<div class="tw"><table><thead><tr class="grp">
+      <th rowspan="2" style="width:70px">州</th><th colspan="${p.hzMatrix.cols.length}" class="grp-start">14 天预报 · 每州每灾种最高已知等级</th></tr>
+      <tr>${p.hzMatrix.cols.map((c,i)=>`<th class="${i===0?"grp-start":""}">${c}</th>`).join("")}</tr></thead>
+      <tbody>${p.hzMatrix.rows.map(r=>`<tr><td class="st2">${r.st}<i>${NAMES[r.st]}</i></td>
+        ${r.c.map((c,i)=>{
+          const lv = c.indexOf("高")===0?"hi":c.indexOf("中")===0?"mid":c.indexOf("低")===0?"lo":c.indexOf("待")===0?"pend":"none";
+          return `<td class="${i===0?"grp-start":""}">${lv==="none"?`<span class="lv none">—</span>`:`<span class="lv ${lv}">${c.replace("＊","")}</span>${c.indexOf("＊")>-1?'<span class="dim" style="font-size:9px">＊</span>':""}`}</td>`;
+        }).join("")}</tr>`).join("")}</tbody></table></div>
+`;
+  }
+
+  if (p.hzEvents && p.hzEvents.rows.length){
+    const ev = p.hzEvents, hasDur = ev.rows.some(r=>r.dur && r.dur !== "—"), hasP = ev.rows.some(r=>r.p && r.p !== "—");
+    const aL = ev.unit ? ev.unit[0] : "峰日", bL = ev.unit ? ev.unit[1] : "累计";
+    html += `<div class="tw" style="margin-top:12px"><table><thead><tr class="grp">
+      <th rowspan="2" style="width:104px">灾种 · 等级</th><th rowspan="2">州</th><th rowspan="2">时段 UTC</th>
+      ${hasDur?'<th rowspan="2">持续期</th>':''}${hasP?'<th rowspan="2">物理强度</th>':''}
+      <th colspan="2" class="grp-start">暴露面积（万 ha）</th>
+      <th rowspan="2">可信度</th></tr>
+      <tr><th class="grp-start">${aL}</th><th>${bL}</th></tr></thead>
+      <tbody>${ev.rows.map(r=>{
+        const parts = String(r.a).split("／");
+        return `<tr><td class="lt"><span class="lv hi">高</span> <b>${r.k}</b></td>
+          <td class="st2">${r.st}</td><td class="dim">${r.w}</td>
+          ${hasDur?`<td class="dim">${r.dur}</td>`:''}${hasP?`<td class="lt dim" style="max-width:210px;white-space:normal">${esc(r.p)}</td>`:''}
+          <td class="grp-start">${parts[0]||"—"}</td><td>${parts[1]||"—"}</td>
+          <td class="dim">${esc(r.c)}</td></tr>`;
+      }).join("")}</tbody></table></div>
+`;
+  }
+
+  z.innerHTML = html;
+}
+
+/* ④ 分区 */
+function renderZones(){
+  const z = document.getElementById("zones");
+  if (!cur.zones){ z.innerHTML = empty("该期未接入","本档无分区路由。"); return; }
+  z.innerHTML = cur.zones.map(x=>`
+    <div class="zone z${x.c}">
+      <b>${x.z}</b><div class="zs">${x.st}</div>
+      <div class="zr"><k>主监测灾种</k>${x.h}</div>
+      <div class="zr"><k>主长势指标</k>${x.v} ｜ 重点 ${x.ph}</div>
+      <div class="zv">${esc(x.v2)}</div>
+    </div>`).join("");
+  document.getElementById("f-zones").textContent = "";
+}
+
+/* ⑤ 病虫害 */
+function renderRust(){
+  const p = cur, z = document.getElementById("rust-zone");
+  document.getElementById("n-rust").textContent = "";
+  if (!p.rust){ z.innerHTML = empty("该期未接入","本档无病虫害数据。"); return; }
+  const r = p.rust;
+  z.innerHTML = `<div class="tw"><table><thead><tr class="grp">
+    <th rowspan="2" style="width:70px">州</th><th rowspan="2">商业田／自生豆／孢子／预警单元</th>
+    <th rowspan="2">12-01 至 12-07 记录</th><th rowspan="2">最近商业田登记</th>
+    <th colspan="3" class="grp-start">未来 7 天</th></tr>
+    <tr><th class="grp-start">雨量 mm</th><th>湿润适宜度 · 百分位</th><th>锈病风险 0–100</th></tr></thead>
+    <tbody>${r.rows.map(x=>`<tr><td class="st2">${x.st}<i>${NAMES[x.st]}</i></td>
+      <td>${x.c}</td><td>${x.wk}</td><td class="dim">${x.last}</td>
+      <td class="grp-start">${Math.round(Number(x.rain))}</td><td class="dim">${x.hum}</td><td>${Number(x.sc)>=10?Math.round(Number(x.sc)):(Math.round(Number(x.sc)*10)/10).toFixed(1)}</td></tr>`).join("")}</tbody></table></div>
+`;
+}
+
+/* ⑥ 播种 + 物候 */
+function renderSow(){
+  const p = cur;
+  document.getElementById("n-sow").textContent = "";
+
+  const rows = p.prog.rows.slice().sort((a,b)=>{
+    const c = (CORE.indexOf(b.st)>-1?1:0) - (CORE.indexOf(a.st)>-1?1:0);
+    return c !== 0 ? c : (isNaN(b.r2)?-1:b.r2) - (isNaN(a.r2)?-1:a.r2);
+  });
+  const body = rows.map(r=>{
+    const d = r.r1 - r.r3;
+    const j = d >= 2 ? "early" : d <= -2 ? "late" : "neutral";
+    const star = CORE.indexOf(r.st) > -1 ? '<em class="star">★</em>' : "";
+    return `<div class="pg-row${CORE.indexOf(r.st)>-1?" core":""}">
+      <span class="nm">${star}${r.st}<i>${NAMES[r.st]}${CORE.indexOf(r.st)>-1?riskTags(p,r.st,2):""}</i></span>
+      <div class="tr">
+        <div class="bar act" style="width:${Math.max(0,Math.min(r.r1,100))}%"></div>
+        <div class="bar fc" style="width:${isNaN(r.r2)?0:Math.max(0,Math.min(r.r2,100))}%"></div>
+        <div class="bar md" style="width:${Math.max(0,Math.min(r.r3,100))}%"></div>
+      </div>
+      <span class="v">${r.r1.toFixed(2)}%</span>
+      <span class="v">${isNaN(r.r2)?"—":r.r2.toFixed(2)+"%"}</span>
+      <span class="tag ${j}"><i></i>${j==="early"?"偏早":j==="late"?"偏晚":"常态"} ${one(d)}</span>
     </div>`;
   }).join("");
 
   document.getElementById("progress").innerHTML = `
     <div class="lg-legend">
-      <div class="lg"><i style="background:var(--bar-soft);width:26px;height:6px"></i>11/27 官方</div>
-      <div class="lg"><i style="background:var(--bar-strong);width:26px;height:9px"></i>12/4 预测 A（无遥感）</div>
-      <div class="lg"><i style="background:var(--bar-mid);width:26px;height:3px"></i>官方五年同期</div>
+      <div class="lg"><i style="background:var(--bar-soft);width:22px;height:5px"></i>${p.prog.l1}</div>
+      <div class="lg"><i style="background:var(--bar-strong);width:22px;height:8px"></i>${p.prog.l2}</div>
+      <div class="lg"><i style="background:var(--bar-mid);width:22px;height:3px"></i>${p.prog.l3}</div>
     </div>
-    <div class="pg-head">
-      <span>州</span><span>播种进度 0–100%</span><span>11/27</span><span>12/4 预测</span><span style="text-align:right">早晚</span>
-    </div>
+    <div class="pg-head"><span>州</span><span>进度 0–100%</span><span>${p.prog.l1}</span><span>${p.prog.l2}</span><span style="text-align:right">较基准</span></div>
     ${body}
-    <div class="pg-foot">★ 6 个核心州置顶 ｜ 名称旁标签为 12/05 天气风险（高温 / 干热 / 强降水 / 内涝 / 洪水，超出以 +N 计）｜ 组内按 12/4 预测较官方五年同期由早到晚排列</div>`;
-}
+`;
 
-/* ---------- 物候：总进度堆叠条 ---------- */
-const PHENO_COLOR = {
-  "出苗":"#b7c2cd", "营养生长":"#111214", "开花":"#60748c",
-  "籽粒灌浆":"#9dabb9", "成熟":"#d6dce2", "收获":"#e9ecef"
-};
+  /* 表格 */
+  const cols = p.sow.cols;
+  const head = `<thead><tr><th style="width:78px">州</th>${cols.map(c=>`<th class="${c.g?"grp-start":""}">${c.t}${c.s?`<div class="th-sub">${c.s}</div>`:""}</th>`).join("")}</tr></thead>`;
+  let body2 = "";
+  if (p.sowMode === "1209"){
+    body2 = p.sow.rows.map(r=>{
+      const dl = num(r.dl);
+      const j = dl >= 2 ? "偏早" : dl <= -2 ? "偏晚" : "常态";
+      return `<tr${CORE.indexOf(r.st)>-1?' class="core"':""}>
+        <td class="st2">${CORE.indexOf(r.st)>-1?'<em class="star">★</em>':""}${r.st}<i>${NAMES[r.st]}</i></td>
+        <td class="grp-start">${r.act}%</td><td>${r.prev}%</td><td>${r.inc}</td>
+        <td class="grp-start">${r.b===""?"—":r.b+"%"}</td><td class="lt dim">${esc(r.src)}</td>
+        <td>${r.ly}%</td><td>${one(dl)}</td>
+        <td class="lt dim">${esc(r.ph)}</td>
+        <td class="lt"><b>${j}</b> · ${esc(r.judge)}</td></tr>`;
+    }).join("");
+  } else if (p.sowMode === "1207"){
+    body2 = p.sow.rows.map(r=>`<tr${CORE.indexOf(r.st)>-1?' class="core"':""}>
+      <td class="st2">${CORE.indexOf(r.st)>-1?'<em class="star">★</em>':""}${r.st}<i>${NAMES[r.st]}</i></td>
+      <td class="grp-start">${r.act}%</td><td class="grp-start">${r.a}%</td>
+      <td>${r.b===""?"—":r.b+"%"}</td><td class="lt dim">${esc(r.src)}</td>
+      <td class="lt dim">${esc(r.ph)}</td></tr>`).join("");
+  } else {
+    body2 = p.sow.rows.map(r=>`<tr${CORE.indexOf(r.st)>-1?' class="core"':""}>
+      <td class="st2">${CORE.indexOf(r.st)>-1?'<em class="star">★</em>':""}${r.st}<i>${NAMES[r.st]}</i></td>
+      <td class="grp-start">${r.a}%</td><td>${r.b===""?"—":r.b+"%"}</td><td>${r.bd||"—"}</td>
+      <td>${r.m5}%</td><td class="lt dim">${esc(r.judge)}</td>
+      <td class="grp-start">${r.last}%</td><td>${r.act}%</td><td>${r.inc}</td><td>${r.err}</td></tr>`).join("");
+  }
+  document.getElementById("tb-sowing").innerHTML = head + `<tbody>${body2}</tbody>`;
+  document.getElementById("f-sow").textContent = "";
 
-function renderPhenoStack(rows) {
-  const total = rows.reduce((s, r) => s + num(r.act), 0) || 100;
-  const segs = rows.map(r => {
-    const v = num(r.act);
-    const w = v / total * 100;
-    const txt = w >= 8 ? `${esc(r.stage)} ${v.toFixed(2)}%` : "";
-    const color = PHENO_COLOR[r.stage] || "#c9d0d8";
-    const ink = (r.stage === "出苗" || r.stage === "籽粒灌浆" || r.stage === "成熟" || r.stage === "收获") ? "#2a3037" : "#fff";
-    return `<div class="seg" style="width:${w}%;background:${color};color:${ink}" title="${esc(r.stage)} ${v.toFixed(2)}%">${txt}</div>`;
+  /* 物候堆叠 */
+  const ph = p.pheno;
+  const total = sum(ph.rows.map(r=>r.act)) || 100;
+  const colors = {"出苗":"#b7c2cd","营养生长":"#111214","开花":"#60748c","籽粒灌浆":"#9dabb9","成熟":"#d6dce2","收获":"#e9ecef"};
+  const segs = ph.rows.map(r=>{
+    const w = r.act/total*100;
+    const ink = (r.stage==="出苗"||r.stage==="籽粒灌浆"||r.stage==="成熟"||r.stage==="收获") ? "#2a3037" : "#fff";
+    return `<div class="seg" style="width:${w}%;background:${colors[r.stage]}" title="${r.stage} ${r.act}%"><span style="color:${ink}">${w>=8?`${r.stage} ${r.act}%`:""}</span></div>`;
   }).join("");
-
-  /* 历史五年同期均值：按阶段累计位置画虚线，并引线标注 */
   let acc = 0;
-  const refs = rows.map(r => {
-    const v = num(r.avg);
-    if (v <= 0) return "";
-    acc += v;
+  const refs = ph.rows.map(r=>{
+    if (!r.ref) return "";
+    acc += r.ref;
     if (acc >= 99.9) return "";
-    const pos = acc;
-    const anchor = pos < 10 ? "left:0" : (pos > 90 ? `left:${pos}%;transform:translateX(-100%)` : `left:${pos}%;transform:translateX(-50%)`);
-    return `<div class="rf" style="left:${pos}%">
-      <b style="${anchor}">${esc(r.stage)} ${pos.toFixed(2)}%</b>
-    </div>`;
+    const a = acc < 10 ? "left:0" : acc > 90 ? `left:${acc}%;transform:translateX(-100%)` : `left:${acc}%;transform:translateX(-50%)`;
+    return `<div class="rf" style="left:${acc}%"><b style="${a}">${r.stage} ${acc.toFixed(2)}%</b></div>`;
   }).join("");
-
-  const legend = rows.map(r => `<div class="lg"><i style="background:${PHENO_COLOR[r.stage]};width:14px;height:9px"></i>${esc(r.stage)} ${r.act}%</div>`).join("")
-    + `<div class="lg"><i style="border-top:1.5px dashed #8b939c;width:16px;height:0"></i>历史五年同期均值分界</div>`;
-
   document.getElementById("pheno-stack").innerHTML = `
-    <div class="stack-top">
-      <span>全国已播大豆 · 11/27 官方</span>
-      <span class="stack-tot">虚线 = 历史五年同期均值分界</span>
-    </div>
-    <div class="stack-wrap">
-      ${refs}
-      <div class="stack">${segs}</div>
-    </div>
-    <div class="lg-legend" style="margin-top:14px;margin-bottom:0">${legend}</div>`;
+    <div class="stack-top"><span>全国已播大豆 · ${ph.actLabel}</span><span>虚线 = ${ph.refLabel} 累计位置</span></div>
+    <div class="stack-wrap">${refs}<div class="stack">${segs}</div></div>
+    <div class="lg-legend" style="margin-top:12px;margin-bottom:0">
+      ${ph.rows.map(r=>`<div class="lg"><i style="background:${colors[r.stage]};width:12px;height:8px"></i>${r.stage} ${r.act}%</div>`).join("")}
+      <div class="lg"><i style="border-top:1.5px dashed #8b939c;width:14px;height:0"></i>${ph.refLabel}分界</div>
+    </div>`;
 }
 
-/* ---------- 物候表 ---------- */
-function renderPheno(rows) {
-  document.getElementById("tb-pheno").innerHTML = rows.map(r => {
-    const err = num(r.act) - num(r.last);
-    const vs = num(r.act) - num(r.avg);
-    return `<tr>
-      <td class="lead">${esc(r.stage)}</td>
-      <td class="grp-start">${r.act}%</td>
-      <td>${r.last}%</td>
-      <td>${fmt(err)}</td>
-      <td class="grp-start">${r.avg}%</td>
-      <td>${fmt(vs)}</td>
-    </tr>`;
-  }).join("");
+/* ⑦ 可信度 */
+const CONF_LINE = {
+  "2026-12-09":"可分级仅 10.2%：MT 15.39%、PR 5.35%、RS 9.12%；GFS 与 IFS 在干旱、高温落区分歧大，州级长势不可外推。",
+  "2026-12-07":"可分级普遍低于 6%，RS 有效样本仅 14.1 ha；MT 高温 GFS 1,035.8 万 ha 对 IFS 0.3，分歧 99.9%。",
+  "2026-12-04":"播种误差平均 1.26pp；SC 遥感无有效结果，B 值缺失。"
+};
+function renderConf(){
+  const z = document.getElementById("conf-zone");
+  z.innerHTML = `<div class="panel" style="font-size:12.5px;line-height:1.7">${esc(CONF_LINE[cur.id] || "本档不含可信度说明。")}</div>`;
+  return;
+  if (false){ }
+  z.innerHTML = `<div class="tw"><table><thead><tr class="grp">
+    <th rowspan="2" style="width:70px">州</th><th rowspan="2">长势可分级比例</th><th rowspan="2">观测时效</th>
+    <th rowspan="2">GFS·IFS 触发重合</th><th rowspan="2">缺测与不可用说明</th></tr></thead>
+    <tbody>${p.conf.rows.map(r=>`<tr><td class="st2">${r.st}<i>${NAMES[r.st]}</i></td>
+      <td>${r.cv}</td><td class="dim">${r.fr}</td><td class="dim">${r.ag}</td>
+      <td class="lt" style="min-width:260px">${esc(r.gap)}</td></tr>`).join("")}</tbody></table></div>
+`;
 }
 
-/* ---------- 播种表 ---------- */
-function renderSowing(rows) {
-  document.getElementById("tb-sowing").innerHTML = orderRows(rows).map(r => {
-    const j = judgeOf(diffOf(r));
-    const err = num(r.act) - num(r.last);
-    const bd = r.b === "" ? 0 : num(r.b) - num(r.a);
-    let srcNote = r.b === "" ? "遥感无有效观测，B 值不给出" : `遥感 ${r.src}`;
-    if (r.b !== "" && Math.abs(bd) >= 2) srcNote += ` ｜ 遥感修正 ${fmt(bd)}pp`;
-    return `<tr${isCore(r) ? ' class="core"' : ""}>
-      <td class="state">${isCore(r) ? '<em class="star">★</em>' : ""}${esc(r.st)}<i class="cn">${esc(CN[r.st] || "")}</i></td>
-      ${numCell(r.a, "grp-start", true)}
-      ${numCell(r.b, "", true)}
-      <td>${r.b === "" ? "—" : fmt(bd)}</td>
-      <td>${r.m5}%<div class="dim">/ 官方 ${r.offM5}pp</div></td>
-      <td class="judge">
-        <div class="jd"><b>${j.label}</b><span class="vs">较五年同期 ${fmt(diffOf(r))}pp</span></div>
-        <div class="jd-m">${esc(srcNote)}</div>
-      </td>
-      <td class="grp-start">${r.last}%</td>
-      <td>${r.act}%</td>
-      <td>${r.inc}pp</td>
-      <td>${fmt(err)}</td>
-    </tr>`;
-  }).join("");
+function empty(title, body){
+  return `<div class="empty"><b>${esc(title)}</b><br>${esc(body)}</div>`;
 }
 
-function numCell(v, cls, unit) {
-  if (v === "" || v == null) return `<td class="${cls}">—</td>`;
-  return `<td class="${cls}">${v}${unit ? "%" : ""}</td>`;
+const SLIM_ZONES = ["lede","kpis","vigor-zone","couple-zone","zones","rust-zone","conf-zone","tb-sowing","progress","pheno-stack","ccard"];
+function slimAll(){
+  SLIM_ZONES.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = SLIM(el.innerHTML);
+  });
+}
+function renderAll(){
+  renderHead(); renderKpis(); renderMap(); renderCards();
+  renderVigor(); renderCouple(); renderZones(); renderRust(); renderSow(); renderConf();
+  slimAll();
 }
 
-function renderAll() {
-  renderHazard(DATA.hazards);
-  renderKpis(DATA.sowing);
-  renderProgress(DATA.sowing);
-  renderSowing(DATA.sowing);
-  renderPhenoStack(DATA.pheno);
-  renderPheno(DATA.pheno);
-}
-
+renderArch();
 renderAll();
-window.soyPage = { setData(json){ Object.assign(DATA, json); renderAll(); } };
-
 </script>
 </body>
 </html>
