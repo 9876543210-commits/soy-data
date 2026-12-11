@@ -4,7 +4,7 @@
 <title>巴西大豆周度监测 · 2026-12-11</title>
 <style>
   :root{--bg:#f5f6f7;--card:#fff;--line:#e4e6e8;--tx:#22262b;--sub:#7c8288;--sub2:#9aa0a6;
-        --red:#ad514b;--amber:#b98a3e;--green:#4f7d63;--slate:#8a9099;}
+        --red:#ad514b;--amber:#b98a3e;--green:#4f7d63;--slate:#5f8a6c;}
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--tx);
        font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
@@ -62,7 +62,7 @@
   .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
   .bar{position:relative;height:7px;background:#eff1f2;border-radius:4px;min-width:120px;}
   .bar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#3a4a5c;}
-  .bar u{position:absolute;top:-3px;width:1px;height:13px;text-decoration:none;}
+  .bar u{position:absolute;top:-3px;width:2px;height:13px;border-radius:1px;text-decoration:none;}
   .ph{display:flex;height:24px;border-radius:4px;overflow:hidden;margin-top:4px;}
   .ph div{display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#fff;overflow:hidden;
           border-right:1px solid rgba(255,255,255,.55);}
@@ -158,22 +158,9 @@
 </section>
 
 <section>
-  <div class="hd"><span class="n">05</span><h2>灾情跟踪<span>四个重点过程的跨周变化 ｜ 实际淹水 ｜ 其他已报道问题</span></h2></div>
+  <div class="hd"><span class="n">05</span><h2>灾情跟踪</h2></div>
   <div class="card">
-    <div class="cols3">
-      <div>
-        <p class="sub">重点过程 · 上周 → 本周</p>
-        <div class="tw"><table id="track"></table></div>
-      </div>
-      <div>
-        <p class="sub">实际淹水</p>
-        <div class="tw"><table id="flood"></table></div>
-      </div>
-      <div>
-        <p class="sub">其他已报道问题</p>
-        <div class="tw"><table id="other"></table></div>
-      </div>
-    </div>
+    <div class="tw"><table id="track"></table></div>
   </div>
 </section>
 
@@ -273,7 +260,7 @@ const D=[
   y:[83,3856,"+0.2%",320,"+1.2%","暂维持"],harv:"后续入田决定",ybasis:"湿土拖住入田",
   g:[42.2,57.7,0.1],ga:0.5,yoy:"绿度近稳 · 水分偏低",fcst:"无有效像元"},
 ];
-const PRC={"重点关注":"#ad514b","持续跟踪":"#b98a3e","常规观察":"#8a9099"};
+const PRC={"重点关注":"#ad514b","持续跟踪":"#b98a3e","常规观察":"#5f8a6c"};
 const byOrder=a=>a.slice().sort((x,y)=>ORDER.indexOf(x.st)-ORDER.indexOf(y.st));
 
 /* 地图 */
@@ -339,12 +326,12 @@ document.getElementById("yld").innerHTML=
 /* 播种 */
 (function(){
   document.getElementById("sow").innerHTML=
-   `<thead><tr><th>州</th><th style="width:24%">进度（黑＝已播，灰线＝去年同期）</th><th class="num">已播 %</th>
+   `<thead><tr><th>州</th><th style="width:24%">进度（黑＝已播，橙线＝去年同期）</th><th class="num">已播 %</th>
      <th class="num">较上期</th><th class="num">较去年</th><th class="num">较五季中位</th><th>当前物候</th>
      <th style="width:22%">生长状况与主要问题</th><th>12-04 对照</th></tr></thead>
     <tbody>${byOrder(D).map(d=>{const pp=v=>`<span class="${v>0?"up":v<0?"down":"dim"}">${v>0?"+":""}${v.toFixed(1)}</span>`;
       return `<tr><td class="st">${d.st}<i>${NAMES[d.st]}</i></td>
-        <td><div class="bar"><span style="width:${d.sow}%"></span><u style="left:${d.ly}%;background:#9aa0a6"></u></div></td>
+        <td><div class="bar"><span style="width:${d.sow}%"></span><u style="left:${d.ly}%;background:#e09a4e"></u></div></td>
         <td class="num"><b>${d.sow.toFixed(2)}</b></td><td class="num">${pp(d.d1)}</td>
         <td class="num">${pp(d.sow-d.ly)}</td><td class="num">${pp(d.d5)}</td>
         <td class="dim" style="font-size:11px;white-space:nowrap">${d.ph}</td>
@@ -379,42 +366,40 @@ document.getElementById("yld").innerHTML=
 
 /* 灾情跟踪 */
 (function(){
+  const T=[
+   ["北部","BA · PI · MA","重点过程","PI 部分旧干热预警解除，BA、MA 未解除","补雨可改善，否则出苗与余播承压"],
+   ["北部","MA 西侧","重点过程","水面增加，新增多于退水","排水慢，建苗与补种仍受限"],
+   ["中西部","MT · TO","重点过程","MT 落区有增有解，TO 部分预警降级","若进入生殖期持续，影响花荚与粒重"],
+   ["南部","PR · RS","重点过程","PR 低洼预警连第二周，新增强雨落区","低洼苗田与病害压力上升"],
+   ["北部","MA","实际淹水","观测域内低洼积水明显，位置限卫星分块","退水节奏决定补种窗口"],
+   ["南部","RS","实际淹水","零星水面，为后续强雨前的基准","强雨过后需再复核"],
+   ["中西部","MT · Jaciara","已报道问题","局地苗期缺水致重播，两农场不可合并","单点，不代表州级"],
+   ["中西部","MS · 局部","已报道问题","积水并见黄化，范围与损失未量化","需等分级观测定量"],
+   ["南部","RS · Tupanciretã","已报道问题","风暴影响为多作物合计，非纯大豆灾损","不并入大豆灾损"]
+  ];
+  const tc=t=>t==="重点过程"?"a":t==="实际淹水"?"b":"s";
   document.getElementById("track").innerHTML=
-   `<thead><tr><th>过程</th><th>较上周</th><th>后续</th></tr></thead><tbody>
-    <tr><td class="st">MA 西侧积水</td><td class="dim">水面增加，新增多于退水</td><td>排水慢，建苗与补种仍受限</td></tr>
-    <tr><td class="st">南部排水受压</td><td class="dim">PR 低洼预警连第二周，PR、RS 新增强雨落区</td><td>低洼苗田与病害压力上升</td></tr>
-    <tr><td class="st">北部缺水</td><td class="dim">PI 部分旧干热预警解除，BA、MA 未解除</td><td>补雨可改善，否则出苗与余播承压</td></tr>
-    <tr><td class="st">MT、TO 局地干热</td><td class="dim">MT 落区有增有解，TO 部分预警降级</td><td>若进入生殖期持续，影响花荚与粒重</td></tr>
-    </tbody>`;
-
-  document.getElementById("flood").innerHTML=
-   `<thead><tr><th>州</th><th>观测结论</th></tr></thead><tbody>
-    <tr><td class="st">MA</td><td class="dim">观测域内低洼积水明显，位置限于卫星分块</td></tr>
-    <tr><td class="st">RS</td><td class="dim">零星水面，后续强雨前基准</td></tr>
-    </tbody>`;
-
-  document.getElementById("other").innerHTML=
-   `<thead><tr><th>地点</th><th>结论</th></tr></thead><tbody>
-    <tr><td class="st">MT · Jaciara</td><td class="dim">局地苗期缺水致重播，两农场不可合并</td></tr>
-    <tr><td class="st">MS · 局部农田</td><td class="dim">积水并见黄化，范围与损失未量化</td></tr>
-    <tr><td class="st">RS · Tupanciretã</td><td class="dim">风暴影响为多作物合计，非纯大豆灾损</td></tr>
-    </tbody>`;
+   `<thead><tr><th>区域</th><th>州 / 地点</th><th>类型</th><th style="width:34%">本周变化 / 观测</th><th>后续研判</th></tr></thead>
+    <tbody>${T.map(([z,loc,ty,obs,nx])=>`<tr>
+      <td class="dim" style="white-space:nowrap">${z}</td>
+      <td class="st">${loc}</td>
+      <td><span class="tg ${tc(ty)}">${ty}</span></td>
+      <td style="font-size:11.5px;color:#5f656b">${obs}</td>
+      <td class="dim" style="font-size:11.5px">${nx}</td></tr>`).join("")}</tbody>`;
 })();
 
 /* 灾害预警 */
 (function(){
-  const prCls=p=>p==="重点关注"?"r":p==="持续跟踪"?"a":"s";
+  const prCls=p=>p==="重点关注"?"r":p==="持续跟踪"?"a":"g";
   const trCls=t=>/加重|扩大/.test(t)?"r":/收窄|降/.test(t)?"g":"a";
   const scCls=s=>/干热/.test(s)?"a":/湿害/.test(s)?"b":"s";
   document.getElementById("haz").innerHTML=
-   `<thead><tr><th>州</th><th>优先级</th><th>气候信号 · 主要问题</th><th class="num">涉及面积 %</th>
-     <th>窗口 · 信号日数</th><th>趋势</th><th>农业 / 病虫害证据</th><th style="width:22%">研判</th></tr></thead>
+   `<thead><tr><th>州</th><th>优先级</th><th>气候信号 · 主要问题</th><th class="num">涉及面积 %</th><th>趋势</th><th>农业 / 病虫害证据</th><th style="width:22%">研判</th></tr></thead>
     <tbody>${byOrder(D).map(d=>`
       <tr><td class="st">${d.st}<i>${NAMES[d.st]}</i></td>
         <td><span class="tg ${prCls(d.pr)}">${d.pr}</span></td>
         <td class="lt"><b>${d.iss}</b><br><span class="tg ${scCls(d.scen)}" style="margin-top:3px">${d.scen}</span></td>
         <td class="num">${d.area.toFixed(1)}</td>
-        <td class="dim" style="white-space:nowrap">${d.win}<br>${d.days} 天</td>
         <td><span class="tg ${trCls(d.trend)}">${d.trend}</span></td>
         <td class="dim" style="font-size:11.5px">${d.water}</td>
         <td style="font-size:11.5px">${d.concl}</td></tr>`).join("")}</tbody>`;
@@ -423,11 +408,11 @@ document.getElementById("yld").innerHTML=
    `<thead><tr><th>区域</th><th>历史参照</th><th>本次横向判断</th></tr></thead><tbody>
     <tr><td class="st">BA · MA · PI</td><td><span class="tg r">BA 频发</span> <span class="tg a">MA 偶发</span> <span class="tg s">PI 少发</span></td>
       <td class="dim">BA 缺水范围最大，其次 PI、MA；MA 另有积水证据</td></tr>
-    <tr><td class="st">PR · RS · SC</td><td><span class="tg s">/</span></td>
+    <tr><td class="st">PR · RS · SC</td><td><span class="dim">/</span></td>
       <td class="dim">过湿以 SC 最深、PR 次之；非实际淹水严重度排序</td></tr>
-    <tr><td class="st">GO · MG · MS · SP</td><td><span class="tg s">/</span></td>
+    <tr><td class="st">GO · MG · MS · SP</td><td><span class="dim">/</span></td>
       <td class="dim">湿害范围明显小于南部；MS 良好田况提供反向证据</td></tr>
-    <tr><td class="st">MT · TO</td><td><span class="tg s">/</span></td>
+    <tr><td class="st">MT · TO</td><td><span class="dim">/</span></td>
       <td class="dim">干热仅局地高档；MT 权重高，仍列持续跟踪</td></tr>
     </tbody>`;
 })();
